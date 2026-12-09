@@ -9,8 +9,8 @@
       --gold: #f6c453;
       --pw: 86vw;
       /* regiões de texto no pôster: inset(top right bottom left) em % */
-      --txt-main: 41% 7% 23% 7%;
-      --txt-ribbon: 81.5% 6% 11% 6%;
+      --txt-main: 40% 6% 22% 6%;
+      --txt-ribbon: 79.5% 5% 10% 5%;
       background: #04081a;
       overflow: hidden;
     }
@@ -133,12 +133,12 @@
     }
 
     #text-bloom {
-      clip-path: inset(41% 93% 23% 7%);
+      clip-path: inset(40% 94% 22% 6%);
       filter: brightness(1.55) saturate(1.3) drop-shadow(0 0 16px rgba(255, 214, 130, 0.9));
     }
 
     #ribbon-bloom {
-      clip-path: inset(81.5% 94% 11% 6%);
+      clip-path: inset(79.5% 95% 10% 5%);
       filter: brightness(1.5) saturate(1.25) drop-shadow(0 0 14px rgba(255, 214, 130, 0.85));
     }
 
@@ -274,8 +274,8 @@
     /* 6. "VOCÊ GANHOU!" acende da esquerda para a direita */
     tl.fromTo(
       "#text-bloom",
-      { clipPath: "inset(41% 93% 23% 7%)" },
-      { clipPath: "inset(41% 7% 23% 7%)", duration: 0.8, ease: "power2.inOut" },
+      { clipPath: "inset(40% 94% 22% 6%)" },
+      { clipPath: "inset(40% 6% 22% 6%)", duration: 0.8, ease: "power2.inOut" },
       1.5,
     );
     tl.to("#text-bloom", { opacity: 0.2, duration: 1.0, ease: "power1.inOut" }, 2.3);
@@ -283,8 +283,8 @@
     /* 7. a faixa de baixo dá um glint */
     tl.fromTo(
       "#ribbon-bloom",
-      { clipPath: "inset(81.5% 94% 11% 6%)" },
-      { clipPath: "inset(81.5% 6% 11% 6%)", duration: 0.65, ease: "power2.inOut" },
+      { clipPath: "inset(79.5% 95% 10% 5%)" },
+      { clipPath: "inset(79.5% 5% 10% 5%)", duration: 0.65, ease: "power2.inOut" },
       2.25,
     );
     tl.to("#ribbon-bloom", { opacity: 0.15, duration: 0.9, ease: "power1.inOut" }, 2.9);

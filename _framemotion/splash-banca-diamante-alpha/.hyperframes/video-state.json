@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "historyId": "cc1cc5fb-ec68-4d92-ac57-93c38e5712c3",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/banca-diamante.png": {
+      "hash": "2f4afeafc01c9b6fcac901db4670df47a7027bedb1fb071059fd53b3717aebb8",
+      "content": "/Users/teste/.cache/hyperframes/history/cc1cc5fb-ec68-4d92-ac57-93c38e5712c3/blobs/2f/2f4afeafc01c9b6fcac901db4670df47a7027bedb1fb071059fd53b3717aebb8"
+    },
+    "compositions/splash.html": {
+      "hash": "463f74d894f4fe12632444a9d211efacace81266ed10c2a049416751014508c7",
+      "content": "/Users/teste/.cache/hyperframes/history/cc1cc5fb-ec68-4d92-ac57-93c38e5712c3/blobs/46/463f74d894f4fe12632444a9d211efacace81266ed10c2a049416751014508c7"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/teste/.cache/hyperframes/history/cc1cc5fb-ec68-4d92-ac57-93c38e5712c3/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "2aafdd29aab4206ce3e7538293b1813c51c73ee03197412abad460763aa67394",
+      "content": "/Users/teste/.cache/hyperframes/history/cc1cc5fb-ec68-4d92-ac57-93c38e5712c3/blobs/2a/2aafdd29aab4206ce3e7538293b1813c51c73ee03197412abad460763aa67394"
+    },
+    "meta.json": {
+      "hash": "c161333ff8744abeb9ccf3c11a6ad70e048e028a4416bf03e521e0ec5f5a0f87",
+      "content": "/Users/teste/.cache/hyperframes/history/cc1cc5fb-ec68-4d92-ac57-93c38e5712c3/blobs/c1/c161333ff8744abeb9ccf3c11a6ad70e048e028a4416bf03e521e0ec5f5a0f87"
+    },
+    "package.json": {
+      "hash": "75b59db4737af1bb77fa6ecb4dc8ee33843b4f32745e2fba38b333e84c651041",
+      "content": "/Users/teste/.cache/hyperframes/history/cc1cc5fb-ec68-4d92-ac57-93c38e5712c3/blobs/75/75b59db4737af1bb77fa6ecb4dc8ee33843b4f32745e2fba38b333e84c651041"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "888f9c80-07a6-432b-842b-16e41abe9f4e"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "888f9c80-07a6-432b-842b-16e41abe9f4e",
+        "scope": "project",
+        "report": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante-alpha/.hyperframes/artifacts/checks/888f9c80-07a6-432b-842b-16e41abe9f4e.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796847066547,
+        "contentHash": "06503a340ccb9b400317fd66b7ce940151c6b08a0033d087dc74f5c980445699",
+        "revision": null,
+        "inputFingerprint": "31f22ed024ec163bcf4ba05587309a128e880d8db5b8cdd23bedb2787727f48f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "0b6c1a8b-1062-43e0-8e4a-b72b0d5a4bfb",
+      "completedAt": 1796847166402,
+      "output": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante-alpha/renders/banca-diamante-splash-alpha.mov",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

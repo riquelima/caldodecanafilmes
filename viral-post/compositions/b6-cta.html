@@ -10,64 +10,70 @@
     #root {
       position: absolute;
       inset: 0;
-      background: radial-gradient(120% 90% at 80% 100%, #16512f 0%, #0e3521 60%, #0a2a19 100%);
+      background: radial-gradient(120% 90% at 80% 100%, #16512f 0%, #0e3521 60%, #092717 100%);
       font-family: "Barlow Condensed", sans-serif;
+      color: #fff0d4;
       overflow: hidden;
     }
     #b6-stage { position: absolute; inset: 0; }
-    .grain {
-      position: absolute; inset: 0; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay;
+    .b6-grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.1; mix-blend-mode: overlay;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
     }
-    .stamp {
-      position: absolute; left: 270px; top: 96px; width: 540px; height: 600px;
+    .b6-stamp {
+      position: absolute; left: 270px; top: 78px; width: 540px; height: 600px;
       background: #ffffff; border-radius: 28px; padding: 18px 18px 0;
       box-shadow: 0 26px 0 rgba(0, 0, 0, 0.25);
     }
-    .stamp video { width: 504px; height: 504px; object-fit: contain; display: block; border-radius: 16px; }
-    .stamp .strip { margin-top: 10px; text-align: center; font-size: 34px; font-weight: 700; letter-spacing: 0.24em; color: #1c6f45; }
-    .title { position: absolute; left: 68px; top: 776px; font-size: 136px; line-height: 0.9; font-weight: 700; text-transform: uppercase; color: #fff0d4; letter-spacing: -0.01em; }
-    .row { position: absolute; left: 72px; top: 944px; display: flex; align-items: center; gap: 16px; }
-    .row img { height: 52px; width: auto; }
-    .row span { font-size: 54px; font-weight: 500; color: #fff0d4; letter-spacing: 0.04em; }
-    .tel { position: absolute; left: 74px; top: 1030px; font-size: 42px; font-weight: 500; color: #fff0d4; opacity: 0.8; letter-spacing: 0.12em; }
-    .tag { position: absolute; left: 74px; bottom: 96px; font-family: "Source Serif 4", serif; font-style: italic; font-size: 40px; color: #fff0d4; opacity: 0.75; }
+    .b6-stamp video { width: 504px; height: 504px; object-fit: contain; display: block; border-radius: 16px; }
+    .b6-strip { margin-top: 10px; text-align: center; font-size: 33px; font-weight: 700; letter-spacing: 0.24em; color: #1c6f45; }
+    .b6-title { position: absolute; left: 66px; top: 712px; font-size: 120px; line-height: 0.9; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; }
+    .b6-row { position: absolute; left: 70px; top: 952px; display: flex; align-items: center; gap: 16px; }
+    .b6-row img { height: 52px; width: auto; }
+    .b6-row span { font-size: 54px; font-weight: 500; letter-spacing: 0.04em; }
+    .b6-tel { position: absolute; left: 72px; top: 1018px; font-size: 42px; font-weight: 500; letter-spacing: 0.12em; opacity: 0.8; }
+    .b6-tag { position: absolute; left: 72px; bottom: 92px; font-family: "Source Serif 4", serif; font-style: italic; font-size: 40px; opacity: 0.75; }
   </style>
 
   <div id="root" data-composition-id="b6" data-width="1080" data-height="1350">
-    <div id="b6-stage" class="clip" data-start="0" data-duration="4.8" data-track-index="0">
-      <div class="grain" data-layout-ignore></div>
-      <div id="b6-stamp" class="stamp">
+    <div id="b6-stage">
+      <div class="b6-grain" data-layout-ignore></div>
+      <div id="b6-stamp" class="b6-stamp">
         <video
           id="b6-logo"
           class="clip"
           src="assets/video/logo-motion.mp4"
-          data-start="0.2"
+          data-start="0"
           data-duration="3.6"
           data-track-index="1"
           muted
           playsinline
         ></video>
-        <div class="strip">CALDO DE CANA FILMES</div>
+        <div class="b6-strip">CALDO DE CANA FILMES</div>
       </div>
-      <div class="title"><span id="b6-title">CHAMA A<br />CALDO</span></div>
-      <div id="b6-row" class="row">
+      <div class="b6-title"><span id="b6-title">CHAMA A<br />CALDO</span></div>
+      <div id="b6-row" class="b6-row">
         <img src="assets/icons/instagram-creme.png" alt="" />
-        <span data-var-text="handle">@caldodecanafilmes</span>
+        <span>@caldodecanafilmes</span>
       </div>
-      <div id="b6-tel" class="tel" data-var-text="telefone">(81) 99724.4984</div>
-      <div id="b6-tag" class="tag">narrativas que conectam pessoas, cultura e cinema</div>
+      <div id="b6-tel" class="b6-tel">(81) 99724.4984</div>
+      <div id="b6-tag" class="b6-tag">narrativas que conectam pessoas, cultura e cinema</div>
     </div>
   </div>
 
   <script>
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#b6-stamp", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.5, ease: "back.out(1.7)" }, 0);
-    tl.fromTo("#b6-title", { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 3.4);
-    tl.fromTo("#b6-row", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 3.65);
-    tl.fromTo("#b6-tel", { y: 24, opacity: 0 }, { y: 0, opacity: 0.8, duration: 0.35, ease: "power3.out" }, 3.8);
-    tl.fromTo("#b6-tag", { opacity: 0 }, { opacity: 0.75, duration: 0.5 }, 4.1);
-    tl.fromTo("#b6-stamp", { rotation: -3 }, { rotation: -2, duration: 1.4, ease: "sine.inOut" }, 0.6);
-    window.__timelines["b6"] = tl;
+    const b6tl = gsap.timeline({ paused: true });
+    b6tl.fromTo(
+      "#b6-stamp",
+      { opacity: 0, scale: 0.6, rotation: -14 },
+      { opacity: 1, scale: 1, rotation: -3, duration: 0.5, ease: "back.out(1.7)" },
+      0,
+    );
+    b6tl.to("#b6-stamp", { rotation: -2, duration: 1.4, ease: "sine.inOut" }, 0.6);
+    b6tl.fromTo("#b6-title", { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 3.1);
+    b6tl.fromTo("#b6-row", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 3.25);
+    b6tl.fromTo("#b6-tel", { y: 24, opacity: 0 }, { y: 0, opacity: 0.8, duration: 0.35, ease: "power3.out" }, 3.4);
+    b6tl.fromTo("#b6-tag", { opacity: 0 }, { opacity: 0.75, duration: 0.5, ease: "power2.out" }, 3.35);
+    window.__timelines["b6"] = b6tl;
   </script>
 </template>

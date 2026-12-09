@@ -526,14 +526,23 @@ img {
   color: var(--creme);
 }
 
-.login__selo .marca img {
-  mix-blend-mode: normal;
-  width: 46px;
-  height: 46px;
-  object-fit: contain;
-  padding: 5px;
-  background: #fff;
+.marca-animada {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
   border-radius: 50%;
+  overflow: hidden;
+  background: #fdeed1;
+}
+
+.marca-animada__video {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
 }
 
 .login__discurso {

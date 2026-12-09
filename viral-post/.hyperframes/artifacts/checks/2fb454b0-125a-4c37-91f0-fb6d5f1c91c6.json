@@ -1,0 +1,213 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 7.26,
+        "selector": "#b3-prefix",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 62.46,
+          "top": 322,
+          "right": 147.02,
+          "bottom": 432,
+          "width": 84.56,
+          "height": 110
+        },
+        "containerSelector": "#b3-num",
+        "text": "R$",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b3-investimento.html",
+        "bbox": {
+          "x": 62.46,
+          "y": 322,
+          "width": 84.56,
+          "height": 110
+        },
+        "firstSeen": 7.26,
+        "lastSeen": 7.26,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.26
+        ]
+      }
+    ],
+    "duration": 22.8,
+    "samples": [
+      1.267,
+      3.8,
+      6.333,
+      8.867,
+      11.4,
+      13.933,
+      16.467,
+      19,
+      21.533
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.267,
+      6.333,
+      11.4,
+      16.467,
+      21.533
+    ],
+    "checked": 36,
+    "passed": 36
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"narrativas que conectam pessoas, cultura e cinema\" (7 words) is on screen 1.83 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "narrativas que conectam pessoas, cultura e cinema",
+        "selector": "#b6-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b6-cta.html",
+        "bbox": {
+          "x": 74,
+          "y": 1200,
+          "width": 882.81,
+          "height": 54
+        },
+        "time": 20.97,
+        "words": 7,
+        "seconds": 1.834,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 20.682,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.807,
+            "opacity": 0.14,
+            "heightPx": 54
+          },
+          {
+            "time": 20.931,
+            "opacity": 0.38,
+            "heightPx": 54
+          },
+          {
+            "time": 21.056,
+            "opacity": 0.61,
+            "heightPx": 54
+          },
+          {
+            "time": 21.18,
+            "opacity": 0.73,
+            "heightPx": 54
+          },
+          {
+            "time": 21.305,
+            "opacity": 0.75,
+            "heightPx": 54
+          },
+          {
+            "time": 21.43,
+            "opacity": 0.75,
+            "heightPx": 54
+          },
+          {
+            "time": 22.302,
+            "opacity": 0.75,
+            "heightPx": 54
+          },
+          {
+            "time": 22.426,
+            "opacity": 0.75,
+            "heightPx": 54
+          },
+          {
+            "time": 22.551,
+            "opacity": 0.75,
+            "heightPx": 54
+          },
+          {
+            "time": 22.675,
+            "opacity": 0.75,
+            "heightPx": 54
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 183
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

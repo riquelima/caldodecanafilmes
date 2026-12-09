@@ -30,10 +30,10 @@ DURATION = "4.6"
 DURATION_END = "4.599"
 
 # regiões de texto no pôster (inset top right bottom left, %)
-TXT_MAIN_FINAL = "41% 7% 23% 7%"
-TXT_MAIN_START = "41% 93% 23% 7%"
-TXT_RIBBON_FINAL = "81.5% 6% 11% 6%"
-TXT_RIBBON_START = "81.5% 94% 11% 6%"
+TXT_MAIN_FINAL = "40% 6% 22% 6%"
+TXT_MAIN_START = "40% 94% 22% 6%"
+TXT_RIBBON_FINAL = "79.5% 5% 10% 5%"
+TXT_RIBBON_START = "79.5% 95% 10% 5%"
 
 
 def scene(bg, poster_w, img_src, alpha):

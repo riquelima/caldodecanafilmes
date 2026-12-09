@@ -36,6 +36,7 @@
       data-duration="22.8"
       data-width="1080"
       data-height="1350"
+      data-motion-blur="on"
     >
       <div
         id="b1"
@@ -111,7 +112,7 @@
       src="assets/audio/tensao.mp3"
       data-start="0"
       data-duration="22.8"
-      data-volume="0.18"
+      data-volume="0.2"
       data-fade-in="0.6"
       data-fade-out="1.6"
       data-track-index="11"
@@ -120,49 +121,59 @@
       id="sfx-slam"
       class="clip"
       src="assets/audio/slam.mp3"
-      data-start="0.12"
-      data-duration="1.2"
-      data-volume="0.35"
+      data-start="0.08"
+      data-duration="1.1"
+      data-volume="0.3"
       data-track-index="12"
     ></audio>
     <audio
       id="sfx-whoosh-1"
       class="clip"
       src="assets/audio/whoosh.wav"
-      data-start="3.15"
-      data-duration="0.8"
-      data-volume="0.4"
+      data-start="3.2"
+      data-duration="0.7"
+      data-volume="0.35"
       data-track-index="13"
     ></audio>
     <audio
       id="sfx-kaching"
       class="clip"
       src="assets/audio/kaching.mp3"
-      data-start="7.05"
+      data-start="7.1"
       data-duration="1.2"
-      data-volume="0.35"
+      data-volume="0.3"
       data-track-index="14"
     ></audio>
     <audio
       id="sfx-whoosh-2"
       class="clip"
       src="assets/audio/whoosh.wav"
-      data-start="10.45"
-      data-duration="0.8"
-      data-volume="0.35"
+      data-start="10.4"
+      data-duration="0.7"
+      data-volume="0.3"
       data-track-index="15"
+    ></audio>
+    <audio
+      id="sfx-whoosh-3"
+      class="clip"
+      src="assets/audio/whoosh.wav"
+      data-start="13.8"
+      data-duration="0.7"
+      data-volume="0.3"
+      data-track-index="16"
     ></audio>
     <audio
       id="sfx-bell"
       class="clip"
       src="assets/audio/bell.mp3"
-      data-start="19.55"
+      data-start="19.4"
       data-duration="1.6"
-      data-volume="0.3"
-      data-track-index="16"
+      data-volume="0.28"
+      data-track-index="17"
     ></audio>
 
     <script>
+      window.__timelines = window.__timelines || {};
       window.__timelines["main"] = gsap.timeline({ paused: true });
     </script>
   </body>

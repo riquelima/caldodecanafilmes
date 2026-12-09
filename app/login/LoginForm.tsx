@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { ArrowRight, Lock } from "@/components/Icons";
-import { Marca } from "@/components/Marca";
+import { MarcaAnimada } from "@/components/MarcaAnimada";
 import { entrar, type LoginState } from "@/app/actions/auth";
 
 export function LoginForm({ configurado }: { configurado: boolean }) {
@@ -13,7 +13,7 @@ export function LoginForm({ configurado }: { configurado: boolean }) {
     <main className="login">
       <section className="login__marca">
         <div className="login__selo">
-          <Marca tamanho={54} />
+          <MarcaAnimada tamanho={54} />
           <span>Caldo de Cana Filmes</span>
         </div>
 
