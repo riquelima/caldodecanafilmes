@@ -2,7 +2,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { del, get, put } from "@vercel/blob";
-import type { DB, Proposta, Studio } from "./types";
+import type { DB, Equipamento, Profissional, Proposta, Studio } from "./types";
 import { criarProposta, proximoNumero, STUDIO_PADRAO } from "./defaults";
 
 /* ============================================================
@@ -452,10 +452,106 @@ export async function salvarStudio(studio: Studio): Promise<Studio> {
   return obterStudio();
 }
 
+/* ---------- catálogo: equipe e equipamentos ---------- */
+
+export async function listarProfissionais(): Promise<Profissional[]> {
+  if (!usaBanco()) return (await lerDB()).profissionais;
+  const rs = await selecionar("caldo_profissionais?select=*&order=ordem.asc");
+  return rs.map((r) => ({
+    id: r.id,
+    nome: r.nome || "",
+    pronomes: r.pronomes || "",
+    funcao: r.funcao || "",
+    diaria: Number(r.diaria) || 0,
+  }));
+}
+
+export async function salvarProfissional(p: Profissional): Promise<Profissional> {
+  const limpo: Profissional = {
+    id: String(p.id).slice(0, 40),
+    nome: String(p.nome || "").slice(0, 80),
+    pronomes: String(p.pronomes || "").slice(0, 30),
+    funcao: String(p.funcao || "").slice(0, 80),
+    diaria: Math.max(0, Math.round(Number(p.diaria) || 0)),
+  };
+
+  if (!usaBanco()) {
+    const db = await lerDB();
+    const i = db.profissionais.findIndex((x) => x.id === limpo.id);
+    if (i === -1) db.profissionais.push(limpo);
+    else db.profissionais[i] = limpo;
+    await gravarDB(db);
+    return limpo;
+  }
+
+  await api("caldo_profissionais", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify([{ ...limpo, ordem: 0 }]),
+  });
+  return limpo;
+}
+
+export async function excluirProfissional(id: string): Promise<void> {
+  if (!usaBanco()) {
+    const db = await lerDB();
+    db.profissionais = db.profissionais.filter((x) => x.id !== id);
+    await gravarDB(db);
+    return;
+  }
+  await api(`caldo_profissionais?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
+export async function listarEquipamentos(): Promise<Equipamento[]> {
+  if (!usaBanco()) return (await lerDB()).equipamentos;
+  const rs = await selecionar("caldo_equipamentos?select=*&order=ordem.asc");
+  return rs.map((r) => ({ id: r.id, nome: r.nome || "", valor: Number(r.valor) || 0 }));
+}
+
+export async function salvarEquipamento(e: Equipamento): Promise<Equipamento> {
+  const limpo: Equipamento = {
+    id: String(e.id).slice(0, 40),
+    nome: String(e.nome || "").slice(0, 80),
+    valor: Math.max(0, Math.round(Number(e.valor) || 0)),
+  };
+
+  if (!usaBanco()) {
+    const db = await lerDB();
+    const i = db.equipamentos.findIndex((x) => x.id === limpo.id);
+    if (i === -1) db.equipamentos.push(limpo);
+    else db.equipamentos[i] = limpo;
+    await gravarDB(db);
+    return limpo;
+  }
+
+  await api("caldo_equipamentos", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify([{ ...limpo, ordem: 0 }]),
+  });
+  return limpo;
+}
+
+export async function excluirEquipamento(id: string): Promise<void> {
+  if (!usaBanco()) {
+    const db = await lerDB();
+    db.equipamentos = db.equipamentos.filter((x) => x.id !== id);
+    await gravarDB(db);
+    return;
+  }
+  await api(`caldo_equipamentos?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
 /* ---------- fallback local (desenvolvimento) ---------- */
 
 function seed(): DB {
-  return { version: 1, propostas: [], studio: { ...STUDIO_PADRAO } };
+  return {
+    version: 1,
+    propostas: [],
+    studio: { ...STUDIO_PADRAO },
+    profissionais: [],
+    equipamentos: [],
+  };
 }
 
 function normalizar(db: Partial<DB> | null): DB {
@@ -464,6 +560,8 @@ function normalizar(db: Partial<DB> | null): DB {
     version: 1,
     propostas: db.propostas,
     studio: { ...STUDIO_PADRAO, ...(db.studio || {}) },
+    profissionais: Array.isArray(db.profissionais) ? db.profissionais : [],
+    equipamentos: Array.isArray(db.equipamentos) ? db.equipamentos : [],
   };
 }
 

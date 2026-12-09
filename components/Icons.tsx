@@ -177,3 +177,32 @@ export function External({ size = 20, className }: IconProps) {
     </svg>
   );
 }
+
+export function Documento({ size = 20, className }: IconProps) {
+  return (
+    <svg {...base(size, className)}>
+      <path d="M6 3.5h7.2L18.5 8.8V20a.5.5 0 01-.5.5H6a.5.5 0 01-.5-.5V4a.5.5 0 01.5-.5z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M13 3.5v5.5h5.5M8.5 12.5h7M8.5 16h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function Pessoas({ size = 20, className }: IconProps) {
+  return (
+    <svg {...base(size, className)}>
+      <circle cx="9.2" cy="8.5" r="3.2" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M3.5 20c.4-3.4 2.7-5.4 5.7-5.4s5.3 2 5.7 5.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M15.5 5.7a3 3 0 010 5.6M17 14.9c2 .6 3.3 2.4 3.6 5.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function Relogio({ size = 20, className }: IconProps) {
+  return (
+    <svg {...base(size, className)}>
+      <path d="M3.6 12a8.4 8.4 0 108.4-8.4A8.4 8.4 0 005.4 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M3.6 3.2V6.4H6.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12 7.6V12l3 1.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

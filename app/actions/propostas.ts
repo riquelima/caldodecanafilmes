@@ -7,13 +7,17 @@ import {
   aprovarProposta,
   criarRascunho,
   duplicarProposta,
+  excluirEquipamento,
+  excluirProfissional,
   excluirProposta,
   marcarStatus,
+  salvarEquipamento,
   salvarMidia,
+  salvarProfissional,
   salvarProposta,
   salvarStudio,
 } from "@/lib/store";
-import type { Proposta, Studio } from "@/lib/types";
+import type { Equipamento, Profissional, Proposta, Studio } from "@/lib/types";
 
 export async function criarPropostaAction() {
   await exigirSessao();
@@ -76,6 +80,38 @@ export async function salvarStudioAction(studio: Studio) {
   revalidatePath("/");
   revalidatePath("/ajustes");
   return { ok: true as const, studio: salvo };
+}
+
+export async function salvarProfissionalAction(pessoa: Profissional) {
+  await exigirSessao();
+  if (!pessoa?.id) return { ok: false as const };
+  const salvo = await salvarProfissional(pessoa);
+  revalidatePath("/equipe");
+  return { ok: true as const, pessoa: salvo };
+}
+
+export async function excluirProfissionalAction(id: string) {
+  await exigirSessao();
+  if (!id) return { ok: false as const };
+  await excluirProfissional(id);
+  revalidatePath("/equipe");
+  return { ok: true as const };
+}
+
+export async function salvarEquipamentoAction(item: Equipamento) {
+  await exigirSessao();
+  if (!item?.id) return { ok: false as const };
+  const salvo = await salvarEquipamento(item);
+  revalidatePath("/equipe");
+  return { ok: true as const, equipamento: salvo };
+}
+
+export async function excluirEquipamentoAction(id: string) {
+  await exigirSessao();
+  if (!id) return { ok: false as const };
+  await excluirEquipamento(id);
+  revalidatePath("/equipe");
+  return { ok: true as const };
 }
 
 export async function enviarFotoAction(formData: FormData) {

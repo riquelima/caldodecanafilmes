@@ -6,6 +6,8 @@ node_modules
 .DS_Store
 .env*.local
 .playwright-mcp
+_qa
+*.tsbuildinfo
 
 # vídeo pesado de trabalho (regenerável; os web ficam em public/animacao)
 _framemotion/**/renders/*.mov

@@ -9,6 +9,7 @@ import { Duplicate, Search, Settings, Trash } from "@/components/Icons";
 import { Marca } from "@/components/Marca";
 import { BotaoNova } from "@/components/BotaoNova";
 import { BannerInstalar } from "@/components/BannerInstalar";
+import { NavInferior } from "@/components/NavInferior";
 import {
   duplicarPropostaAction,
   excluirPropostaAction,
@@ -29,6 +30,14 @@ const normalizar = (texto: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
+
+const rotuloMes = (chave: string) => {
+  const [ano, mes] = chave.split("-").map(Number);
+  const texto = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" }).format(
+    new Date(ano, (mes || 1) - 1, 2),
+  );
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+};
 
 function Cartao({
   proposta,
@@ -114,10 +123,12 @@ export function Dashboard({
   propostas,
   studio,
   bemVindo = false,
+  modo = "inicio",
 }: {
   propostas: Proposta[];
   studio: Studio;
   bemVindo?: boolean;
+  modo?: "inicio" | "historico";
 }) {
   const [busca, setBusca] = useState("");
   const [filtro, setFiltro] = useState<Filtro>("todas");
@@ -139,6 +150,26 @@ export function Dashboard({
   }, [propostas, busca, filtro]);
 
   const aprovadas = propostas.filter((p) => p.status === "aprovada").length;
+  const totalAprovado = propostas
+    .filter((p) => p.status === "aprovada")
+    .reduce((soma, p) => soma + totalDasLinhas(p.linhas), 0);
+
+  const grupos = useMemo(() => {
+    if (modo !== "historico") return null;
+    const mapa = new Map<string, Proposta[]>();
+    for (const proposta of filtradas) {
+      const iso = proposta.emitidaEm || proposta.criadoEm.slice(0, 10);
+      const chave = iso ? iso.slice(0, 7) : "sem-data";
+      const lista = mapa.get(chave) || [];
+      lista.push(proposta);
+      mapa.set(chave, lista);
+    }
+    return Array.from(mapa.entries()).map(([chave, lista]) => ({
+      chave,
+      lista,
+      rotulo: chave === "sem-data" ? "Sem data" : rotuloMes(chave),
+    }));
+  }, [filtradas, modo]);
 
   const copiarLink = async (proposta: Proposta) => {
     const url = `${window.location.origin}/p/${proposta.slug}`;
@@ -173,6 +204,37 @@ export function Dashboard({
     }
   };
 
+  const renderProposta = (proposta: Proposta) =>
+    confirmando === proposta.slug ? (
+      <article className="cartao cartao--confirmar" key={proposta.slug}>
+        <p className="cartao__confirmar-titulo">
+          Excluir a proposta nº {proposta.numero}?
+        </p>
+        <p className="cartao__confirmar-texto">
+          O link público e as fotos da equipe desta proposta deixam de existir.
+        </p>
+        <div className="cartao__confirmar-acoes">
+          <button type="button" className="botao botao--secundario" onClick={() => setConfirmando(null)}>
+            Cancelar
+          </button>
+          <button type="button" className="botao botao--perigo" onClick={() => excluir(proposta)}>
+            Excluir
+          </button>
+        </div>
+      </article>
+    ) : (
+      <Cartao
+        key={proposta.slug}
+        proposta={proposta}
+        aberto={menu === proposta.slug}
+        onAbrirMenu={() => setMenu(menu === proposta.slug ? null : proposta.slug)}
+        onExcluir={() => excluir(proposta)}
+        onDuplicar={() => duplicar(proposta)}
+        onLink={() => copiarLink(proposta)}
+        copiado={copiado === proposta.slug}
+      />
+    );
+
   return (
     <>
       <SplashInicio ativo={bemVindo} />
@@ -180,7 +242,7 @@ export function Dashboard({
       <header className="topo">
         <Link href="/" className="topo__marca" aria-label="Início">
           <Marca tamanho={26} />
-          <span>Propostas</span>
+          <span>{modo === "historico" ? "Histórico" : "Propostas"}</span>
         </Link>
         <Link href="/ajustes" className="icone-botao" aria-label="Ajustes da produtora">
           <Settings size={22} />
@@ -192,15 +254,19 @@ export function Dashboard({
       <main className="painel">
         <div className="painel__cabecalho">
           <p className="rotulo">Caldo de Cana Filmes</p>
-          <h1>Propostas</h1>
+          <h1>{modo === "historico" ? "Histórico" : "Propostas"}</h1>
           <p className="painel__resumo">
             {propostas.length === 0
               ? "Nada por aqui ainda."
-              : `${propostas.length} ${propostas.length === 1 ? "proposta" : "propostas"} · ${aprovadas} ${aprovadas === 1 ? "aprovada" : "aprovadas"}`}
+              : modo === "historico"
+                ? `${propostas.length} ${propostas.length === 1 ? "proposta guardada" : "propostas guardadas"} · ${brl(totalAprovado)} aprovado`
+                : `${propostas.length} ${propostas.length === 1 ? "proposta" : "propostas"} · ${aprovadas} ${aprovadas === 1 ? "aprovada" : "aprovadas"}`}
           </p>
-          <div className="painel__novo">
-            <BotaoNova />
-          </div>
+          {modo === "inicio" ? (
+            <div className="painel__novo">
+              <BotaoNova />
+            </div>
+          ) : null}
         </div>
 
         {propostas.length > 0 ? (
@@ -265,46 +331,24 @@ export function Dashboard({
               Limpar busca
             </button>
           </section>
-        ) : (
-          <div className="lista">
-            {filtradas.map((proposta) =>
-              confirmando === proposta.slug ? (
-                <article className="cartao cartao--confirmar" key={proposta.slug}>
-                  <p className="cartao__confirmar-titulo">
-                    Excluir a proposta nº {proposta.numero}?
-                  </p>
-                  <p className="cartao__confirmar-texto">
-                    O link público e as fotos da equipe desta proposta deixam de existir.
-                  </p>
-                  <div className="cartao__confirmar-acoes">
-                    <button type="button" className="botao botao--secundario" onClick={() => setConfirmando(null)}>
-                      Cancelar
-                    </button>
-                    <button type="button" className="botao botao--perigo" onClick={() => excluir(proposta)}>
-                      Excluir
-                    </button>
-                  </div>
-                </article>
-              ) : (
-                <Cartao
-                  key={proposta.slug}
-                  proposta={proposta}
-                  aberto={menu === proposta.slug}
-                  onAbrirMenu={() => setMenu(menu === proposta.slug ? null : proposta.slug)}
-                  onExcluir={() => excluir(proposta)}
-                  onDuplicar={() => duplicar(proposta)}
-                  onLink={() => copiarLink(proposta)}
-                  copiado={copiado === proposta.slug}
-                />
-              ),
-            )}
+        ) : modo === "historico" ? (
+          <div className="historico">
+            {grupos!.map(({ chave, rotulo, lista }) => (
+              <section className="historico__grupo" key={chave}>
+                <h2 className="historico__mes">
+                  {rotulo}
+                  <span>{lista.length}</span>
+                </h2>
+                <div className="lista">{lista.map(renderProposta)}</div>
+              </section>
+            ))}
           </div>
+        ) : (
+          <div className="lista">{filtradas.map(renderProposta)}</div>
         )}
       </main>
 
-      <div className="barra-inferior">
-        <BotaoNova largura />
-      </div>
+      <NavInferior />
 
       <footer className="rodape-app">
         <span>{studio.tagline}</span>

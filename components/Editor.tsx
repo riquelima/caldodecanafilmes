@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { Pessoa, Proposta, Studio } from "@/lib/types";
+import type { Equipamento, Pessoa, Profissional, Proposta, Studio } from "@/lib/types";
 import { brl, totalDasLinhas, valorDoSinal } from "@/lib/money";
 import { uid } from "@/lib/defaults";
 import { pontoDate } from "@/lib/dates";
@@ -30,7 +30,17 @@ const horaCurta = (iso: string) =>
     timeZone: "America/Recife",
   }).format(new Date(iso));
 
-export function Editor({ proposta, studio }: { proposta: Proposta; studio: Studio }) {
+export function Editor({
+  proposta,
+  studio,
+  profissionais,
+  equipamentos,
+}: {
+  proposta: Proposta;
+  studio: Studio;
+  profissionais: Profissional[];
+  equipamentos: Equipamento[];
+}) {
   const [p, setP] = useState<Proposta>(proposta);
   const [etapa, setEtapa] = useState(0);
   const [direcao, setDirecao] = useState<"frente" | "tras">("frente");
@@ -191,6 +201,49 @@ export function Editor({ proposta, studio }: { proposta: Proposta; studio: Studi
   };
 
   const completo = (indice: number) => Object.keys(validar(indice)).length === 0;
+
+  const alternarDiaria = (pessoa: Profissional) => {
+    const id = `diaria:${pessoa.id}`;
+    if (p.linhas.some((linha) => linha.id === id)) {
+      alterar("linhas", p.linhas.filter((linha) => linha.id !== id));
+      return;
+    }
+    alterar("linhas", [
+      ...p.linhas,
+      {
+        id,
+        label: "Diária",
+        detalhe: [pessoa.nome, pessoa.funcao].filter(Boolean).join(" · ") || "equipe",
+        valor: pessoa.diaria,
+      },
+    ]);
+  };
+
+  const alternarEquipamento = (item: Equipamento) => {
+    const id = `equip:${item.id}`;
+    if (p.linhas.some((linha) => linha.id === id)) {
+      alterar("linhas", p.linhas.filter((linha) => linha.id !== id));
+      return;
+    }
+    alterar("linhas", [
+      ...p.linhas,
+      { id, label: "Equipamentos", detalhe: item.nome || "item", valor: item.valor },
+    ]);
+  };
+
+  const puxarDaEquipe = (pessoa: Profissional) => {
+    if (p.equipe.length >= 3) return;
+    alterar("equipe", [
+      ...p.equipe,
+      {
+        id: uid(),
+        nome: pessoa.nome,
+        pronomes: pessoa.pronomes,
+        funcao: pessoa.funcao,
+        foto: null,
+      },
+    ]);
+  };
 
   useEffect(() => {
     document
@@ -442,6 +495,61 @@ export function Editor({ proposta, studio }: { proposta: Proposta; studio: Studi
                 </div>
               </section>
 
+              {profissionais.length > 0 || equipamentos.length > 0 ? (
+                <section className="bloco">
+                  <div className="bloco__topo">
+                    <h2>Cálculo automático</h2>
+                    <span>Marque quem vai trabalhar e o que vai usar: os valores entram nas linhas.</span>
+                  </div>
+
+                  {profissionais.length > 0 ? (
+                    <div className="campo">
+                      <span className="campo__rotulo">Quem vai trabalhar</span>
+                      <div className="chips chips--valores">
+                        {profissionais.map((pessoa) => {
+                          const ativo = p.linhas.some((linha) => linha.id === `diaria:${pessoa.id}`);
+                          return (
+                            <button
+                              key={pessoa.id}
+                              type="button"
+                              className={`chip chip--valor ${ativo ? "chip--ativo" : ""}`}
+                              onClick={() => alternarDiaria(pessoa)}
+                              aria-pressed={ativo}
+                            >
+                              <span>{pessoa.nome || "Sem nome"}</span>
+                              <b>{brl(pessoa.diaria)}</b>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {equipamentos.length > 0 ? (
+                    <div className="campo">
+                      <span className="campo__rotulo">Equipamentos</span>
+                      <div className="chips chips--valores">
+                        {equipamentos.map((item) => {
+                          const ativo = p.linhas.some((linha) => linha.id === `equip:${item.id}`);
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              className={`chip chip--valor ${ativo ? "chip--ativo" : ""}`}
+                              onClick={() => alternarEquipamento(item)}
+                              aria-pressed={ativo}
+                            >
+                              <span>{item.nome || "Sem nome"}</span>
+                              <b>{brl(item.valor)}</b>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : null}
+                </section>
+              ) : null}
+
               <section className="bloco">
                 <div className="bloco__topo">
                   <h2>O que compõe o valor</h2>
@@ -674,6 +782,31 @@ export function Editor({ proposta, studio }: { proposta: Proposta; studio: Studi
                 <h2>Equipe</h2>
                 <span>Até três pessoas, com foto, nome, pronomes e função.</span>
               </div>
+
+              {profissionais.length > 0 ? (
+                <div className="campo">
+                  <span className="campo__rotulo">Puxar da equipe da Caldo</span>
+                  <div className="chips">
+                    {profissionais.map((pessoa) => {
+                      const jaEntrou = p.equipe.some(
+                        (integrante) => pessoa.nome !== "" && integrante.nome === pessoa.nome,
+                      );
+                      return (
+                        <button
+                          key={pessoa.id}
+                          type="button"
+                          className="chip"
+                          disabled={jaEntrou || p.equipe.length >= 3}
+                          onClick={() => puxarDaEquipe(pessoa)}
+                        >
+                          {pessoa.nome || "Sem nome"}
+                          {pessoa.funcao ? <em> · {pessoa.funcao}</em> : null}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
 
               {p.equipe.length === 0 ? (
                 <div className="equipe-vazia">

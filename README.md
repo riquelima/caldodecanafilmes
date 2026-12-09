@@ -15,6 +15,9 @@ do navegador a partir de uma página dedicada.
   proposta como enviada.
 - **Cliente aprova com o nome** na página pública; o status vira “Aprovada” com
   data e nome registrados.
+- **Navegar por Proposta · Equipe · Histórico** na barra inferior do app.
+- **Equipe e valores**: catálogo de diárias por pessoa e de equipamentos. Na
+  proposta, marcar quem trabalha e o que entra já soma tudo nas linhas de valor.
 - **Gerar o PDF** pela janela de impressão (Salvar como PDF / Salvar em Arquivos).
 - **Ajustes da produtora**: textos padrão, Pix, validade, contatos, linha do rodapé.
 - **Splash de entrada**: depois do login, roda a animação da marca

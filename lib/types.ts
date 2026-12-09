@@ -52,6 +52,22 @@ export type Proposta = {
   aprovacao: Aprovacao | null;
 };
 
+/** Pessoa do catálogo da produtora, com o valor da diária. */
+export type Profissional = {
+  id: string;
+  nome: string;
+  pronomes: string;
+  funcao: string;
+  diaria: number;
+};
+
+/** Item de equipamento do catálogo, com o valor cobrado. */
+export type Equipamento = {
+  id: string;
+  nome: string;
+  valor: number;
+};
+
 export type Studio = {
   nome: string;
   tagline: string;
@@ -70,4 +86,6 @@ export type DB = {
   version: 1;
   propostas: Proposta[];
   studio: Studio;
+  profissionais: Profissional[];
+  equipamentos: Equipamento[];
 };
