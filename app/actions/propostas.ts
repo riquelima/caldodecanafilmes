@@ -27,7 +27,6 @@ import type { Equipamento, Profissional, Proposta, Studio } from "@/lib/types";
 export async function criarPropostaAction() {
   await exigirSessao();
   const proposta = await criarRascunho();
-  revalidatePath("/");
   redirect(`/propostas/${proposta.slug}`);
 }
 

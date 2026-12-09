@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "historyId": "dc5722fe-d598-432d-840e-b6d3b29248a5",
+  "currentRevision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "/Users/teste/.cache/hyperframes/history/dc5722fe-d598-432d-840e-b6d3b29248a5/blobs/72/729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "/Users/teste/.cache/hyperframes/history/dc5722fe-d598-432d-840e-b6d3b29248a5/blobs/72/729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "assets/banca-diamante.png": {
+      "hash": "2f4afeafc01c9b6fcac901db4670df47a7027bedb1fb071059fd53b3717aebb8",
+      "content": "/Users/teste/.cache/hyperframes/history/dc5722fe-d598-432d-840e-b6d3b29248a5/blobs/2f/2f4afeafc01c9b6fcac901db4670df47a7027bedb1fb071059fd53b3717aebb8"
+    },
+    "compositions/splash.html": {
+      "hash": "d139b39b7149ed2b62d1246a2f96d90db2df9799ed0d1958ca1fb8ab83fb13fe",
+      "content": "/Users/teste/.cache/hyperframes/history/dc5722fe-d598-432d-840e-b6d3b29248a5/blobs/d1/d139b39b7149ed2b62d1246a2f96d90db2df9799ed0d1958ca1fb8ab83fb13fe"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/teste/.cache/hyperframes/history/dc5722fe-d598-432d-840e-b6d3b29248a5/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "90e9437de83f0cc12ef0820744d26a456e6b2573ffdd44ff90212341db35ea02",
+      "content": "/Users/teste/.cache/hyperframes/history/dc5722fe-d598-432d-840e-b6d3b29248a5/blobs/90/90e9437de83f0cc12ef0820744d26a456e6b2573ffdd44ff90212341db35ea02"
+    },
+    "meta.json": {
+      "hash": "c125f49924f383083d9360fbab8639a9e77e895cf37edc5f629f5f700e01a5f3",
+      "content": "/Users/teste/.cache/hyperframes/history/dc5722fe-d598-432d-840e-b6d3b29248a5/blobs/c1/c125f49924f383083d9360fbab8639a9e77e895cf37edc5f629f5f700e01a5f3"
+    },
+    "package.json": {
+      "hash": "889a8d4e166dacfda42445dbc335b90921f0b517fbeecdf4ca6eb801a7150640",
+      "content": "/Users/teste/.cache/hyperframes/history/dc5722fe-d598-432d-840e-b6d3b29248a5/blobs/88/889a8d4e166dacfda42445dbc335b90921f0b517fbeecdf4ca6eb801a7150640"
+    }
+  },
+  "revisions": {
+    "3a0e6285-f89a-485c-b9ab-adbaefec643a": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796846862869,
+      "endedAt": 1796846862871,
+      "files": {
+        "compositions/splash.html": {
+          "before": "/Users/teste/.cache/hyperframes/history/dc5722fe-d598-432d-840e-b6d3b29248a5/blobs/e0/e020da485feaf7f1a0680b6cea7054f99834510f06decbdb2b5c0f2feb043e2c",
+          "after": "/Users/teste/.cache/hyperframes/history/dc5722fe-d598-432d-840e-b6d3b29248a5/blobs/3e/3e914cf34d63e44e3ca33bf4a75fdc9c6c3d68afdaa492ad20f168862fcc2bd6"
+        }
+      }
+    },
+    "b207bbf6-d529-4bcf-b197-b5900147eab9": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796846920283,
+      "endedAt": 1796846920286,
+      "files": {
+        "compositions/splash.html": {
+          "before": "/Users/teste/.cache/hyperframes/history/dc5722fe-d598-432d-840e-b6d3b29248a5/blobs/3e/3e914cf34d63e44e3ca33bf4a75fdc9c6c3d68afdaa492ad20f168862fcc2bd6",
+          "after": "/Users/teste/.cache/hyperframes/history/dc5722fe-d598-432d-840e-b6d3b29248a5/blobs/d1/d139b39b7149ed2b62d1246a2f96d90db2df9799ed0d1958ca1fb8ab83fb13fe"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+      "id": "a1a0a5ec-8769-45a7-8dbc-43128725cd67"
+    },
+    "revisions": {
+      "3a0e6285-f89a-485c-b9ab-adbaefec643a": [
+        {
+          "id": "430e1710-bd01-48ab-9750-4a7b0fb0feff",
+          "scope": "project",
+          "report": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/checks/430e1710-bd01-48ab-9750-4a7b0fb0feff.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796846866263,
+          "contentHash": "f4db5f34e2a5e1a011582d07d1a7ad3febe8e91afb8c16e33bf1223ce84ee7cf",
+          "revision": "3a0e6285-f89a-485c-b9ab-adbaefec643a",
+          "inputFingerprint": "f572761811f157cdb603bbb661484480fd494f9c290e35ad7f01114e86ba9b86",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "b207bbf6-d529-4bcf-b197-b5900147eab9": [
+        {
+          "id": "a1a0a5ec-8769-45a7-8dbc-43128725cd67",
+          "scope": "project",
+          "report": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/checks/a1a0a5ec-8769-45a7-8dbc-43128725cd67.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796846922805,
+          "contentHash": "06503a340ccb9b400317fd66b7ce940151c6b08a0033d087dc74f5c980445699",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "5a4c043c-9d27-4f1a-b39a-ee81f3165f42",
+        "scope": "project",
+        "report": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/checks/5a4c043c-9d27-4f1a-b39a-ee81f3165f42.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796846753763,
+        "contentHash": "15c4fad758cfaa45c2696b1ab826134a79581dffde769ee9874098ae58ae751c",
+        "revision": null,
+        "inputFingerprint": "f0f44e569230bd7e2eccf82ca58fc4809682159ecc01b1c072e31a4d7a71c5a9",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+      "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-12"
+    },
+    "revisions": {
+      "3a0e6285-f89a-485c-b9ab-adbaefec643a": [],
+      "b207bbf6-d529-4bcf-b197-b5900147eab9": [
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-0",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-00-at-0s.png",
+          "time": 0,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "55f3cc856a3e2db3a6ef8fa4c95712a88f89b31faddbb46bfce79cfcb91cf25c",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-1",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-01-at-0.35s.png",
+          "time": 0.35,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "db8e35ef466f93f68c7ef1fdd46772081d5dece683734e583ee3e620b34879c6",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-2",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-02-at-0.7s.png",
+          "time": 0.7,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "1a365c74c06ebaaae2ea982011f4d4f32c6529493750f49164c43ccaa8e99189",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-3",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-03-at-1s.png",
+          "time": 1,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "b38f13f4c7e0621b7563f24689732d1c7c4a16ecfe7f9036b4c357e4deca6952",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-4",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-04-at-1.3s.png",
+          "time": 1.3,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "d7c680ad3cf2d8302bacac366ccf507a284c361fe1bb780f2262ea1d8b699b7c",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-5",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-05-at-1.6s.png",
+          "time": 1.6,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "a8d14137f85aad61de15a0e652fea1c60b6b5149038332f1df05f13b69886047",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-6",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-06-at-1.9s.png",
+          "time": 1.9,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "ea081dbe60de85f1cd9ff2fc13bebf54805c486c06df927955b9fa45092795aa",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-7",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-07-at-2.2s.png",
+          "time": 2.2,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "4cc75a51080f5a88a81c67ca9ec6122c29e32fb8fce7f3d36a2e730d263ae6f0",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-8",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-08-at-2.5s.png",
+          "time": 2.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "b2682646627cc20c715ecfbfc2bad4558ccccc30322d7a55ac2f8c57545dded9",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-9",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-09-at-2.8s.png",
+          "time": 2.8,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "58de34818ba25287ba689f81f0d7d0ef9bb31b471ceb667ab250404d2ccdd559",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-10",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-10-at-3.2s.png",
+          "time": 3.2,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "cd18382efe4928ac139af31edce4e5495cb370f7380c7c00640e6a446cc18567",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-11",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-11-at-4s.png",
+          "time": 4,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "05dff6c60908031fa72ccca2cf3ec2d9a1e5bec45edd650e4aae8623b389df06",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0695c5b4-2204-4973-8367-d7c3a95e1e36-12",
+          "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/splash-banca-diamante/.hyperframes/artifacts/snapshots/55e8fc17-db93-4112-a13b-87f4da4cc1f0/frame-12-at-4.462s.png",
+          "time": 4.462,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796846945991,
+          "contentHash": "05dff6c60908031fa72ccca2cf3ec2d9a1e5bec45edd650e4aae8623b389df06",
+          "revision": "b207bbf6-d529-4bcf-b197-b5900147eab9",
+          "inputFingerprint": "58264207dac4ad6941479af186703bf2fd6d95d6d2d34591ad730fc4bfeb77fc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  }
+}

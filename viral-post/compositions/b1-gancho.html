@@ -1,0 +1,79 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-500.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-400-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 90% at 20% 0%, #16512f 0%, #0e3521 60%, #0a2a19 100%);
+      font-family: "Barlow Condensed", sans-serif;
+      overflow: hidden;
+    }
+    #b1-stage { position: absolute; inset: 0; }
+    .grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    }
+    .top { position: absolute; left: 72px; right: 72px; top: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { height: 84px; width: auto; }
+    .kicker { font-size: 30px; font-weight: 500; letter-spacing: 0.32em; color: #fff0d4; opacity: 0.85; }
+    .headline { position: absolute; left: 68px; top: 300px; width: 940px; }
+    .mask { overflow: hidden; padding: 6px 0; }
+    .line { display: block; font-size: 132px; line-height: 0.9; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; color: #fff0d4; }
+    .accent { color: #f89432; }
+    .sticker {
+      position: absolute; left: 596px; top: 828px; background: #f89432; color: #1f2a24;
+      font-size: 46px; line-height: 0.9; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase;
+      padding: 22px 30px; box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.28); text-align: center;
+    }
+    .foot { position: absolute; left: 72px; right: 72px; bottom: 84px; }
+    .rule { height: 2px; background: #fff0d4; opacity: 0.5; transform-origin: left center; }
+    .foottxt { margin-top: 18px; font-size: 30px; font-weight: 500; letter-spacing: 0.3em; color: #fff0d4; opacity: 0.75; }
+  </style>
+
+  <div id="root" data-composition-id="b1" data-width="1080" data-height="1350">
+    <div id="b1-stage" class="clip" data-start="0" data-duration="3.4" data-track-index="0">
+      <div class="grain" data-layout-ignore></div>
+      <div class="top">
+        <img class="logo" src="assets/logo/logo-creme.png" alt="Caldo de Cana Filmes" />
+        <div class="kicker">PROPOSTA COMERCIAL</div>
+      </div>
+      <div class="headline">
+        <div class="mask" data-layout-allow-overflow><span id="b1-l1" class="line">SUA PROPOSTA</span></div>
+        <div class="mask" data-layout-allow-overflow><span id="b1-l2" class="line">NÃO PRECISA</span></div>
+        <div class="mask" data-layout-allow-overflow><span id="b1-l3" class="line">PARECER UM</span></div>
+        <div class="mask" data-layout-allow-overflow><span id="b1-l4" class="line accent">BOLETO.</span></div>
+      </div>
+      <div id="b1-sticker" class="sticker">AGORA<br />VIRAL ✳</div>
+      <div class="foot">
+        <div id="b1-rule" class="rule"></div>
+        <div id="b1-foottxt" class="foottxt">NARRATIVAS QUE CONECTAM PESSOAS, CULTURA E CINEMA</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      ["#b1-l2", "#b1-l3", "#b1-l4"],
+      { yPercent: 118 },
+      { yPercent: 0, duration: 0.55, ease: "power4.out", stagger: 0.12 },
+      0.35,
+    );
+    tl.fromTo(
+      "#b1-sticker",
+      { scale: 0, rotation: -28, opacity: 0 },
+      { scale: 1, rotation: 8, opacity: 1, duration: 0.5, ease: "back.out(2)" },
+      1.35,
+    );
+    tl.fromTo("#b1-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 1.4);
+    tl.fromTo("#b1-foottxt", { opacity: 0, y: 14 }, { opacity: 0.75, y: 0, duration: 0.4 }, 0.9);
+    tl.fromTo(".headline", { y: 0, opacity: 1 }, { y: -70, opacity: 0, duration: 0.34, ease: "power2.in" }, 3.0);
+    window.__timelines["b1"] = tl;
+  </script>
+</template>

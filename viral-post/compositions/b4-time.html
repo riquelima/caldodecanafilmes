@@ -1,0 +1,75 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-500.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-400-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #fff0d4;
+      font-family: "Barlow Condensed", sans-serif;
+      overflow: hidden;
+    }
+    #b4-stage { position: absolute; inset: 0; }
+    .grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.08; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    }
+    .label { position: absolute; left: 72px; top: 92px; font-size: 32px; font-weight: 600; letter-spacing: 0.3em; color: #1c6f45; }
+    .title { position: absolute; left: 68px; top: 176px; width: 944px; }
+    .mask { overflow: hidden; padding: 6px 0; }
+    .line { display: block; font-size: 166px; line-height: 0.88; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; }
+    .ink { color: #1f2a24; }
+    .green { color: #1c6f45; }
+    .polaroid {
+      position: absolute; width: 380px; background: #ffffff; padding: 16px 16px 64px;
+      box-shadow: 0 22px 0 rgba(31, 42, 36, 0.12);
+    }
+    .polaroid img { width: 348px; height: 340px; object-fit: cover; display: block; background: #e8dcc4; }
+    .cap { margin-top: 16px; text-align: center; font-size: 32px; font-weight: 600; letter-spacing: 0.06em; color: #1f2a24; position: relative; z-index: 2; }
+    .tape { position: absolute; top: -18px; left: 50%; margin-left: -70px; width: 140px; height: 38px; background: rgba(28, 111, 69, 0.55); }
+    .badge {
+      position: absolute; left: 760px; top: 590px; background: #f89432; color: #1f2a24;
+      font-size: 38px; font-weight: 700; letter-spacing: 0.06em; padding: 16px 24px;
+      box-shadow: 8px 8px 0 rgba(31, 42, 36, 0.2);
+    }
+  </style>
+
+  <div id="root" data-composition-id="b4" data-width="1080" data-height="1350">
+    <div id="b4-stage" class="clip" data-start="0" data-duration="3.4" data-track-index="0">
+      <div class="grain" data-layout-ignore></div>
+      <div class="label">03 · QUEM TÁ NISSO</div>
+      <div class="title">
+        <div class="mask" data-layout-allow-overflow><span id="b4-t1" class="line ink">GENTE</span></div>
+        <div class="mask" data-layout-allow-overflow><span id="b4-t2" class="line green">DE VERDADE.</span></div>
+      </div>
+      <div id="b4-pol1" class="polaroid" style="left: 92px; top: 600px">
+        <div class="tape"></div>
+        <img src="assets/team/equipe-1.png" alt="" />
+        <div class="cap">[NOME] · CAPTAÇÃO</div>
+      </div>
+      <div id="b4-pol2" class="polaroid" style="left: 560px; top: 690px">
+        <div class="tape"></div>
+        <img src="assets/team/equipe-2.png" alt="" />
+        <div class="cap">[NOME] · EDIÇÃO</div>
+      </div>
+      <div id="b4-badge" class="badge">CALDO CREW ✳</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b4-t1", { yPercent: 120 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, 0.05);
+    tl.fromTo("#b4-t2", { yPercent: 120 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, 0.2);
+    tl.fromTo("#b4-pol1", { opacity: 0, y: -60, rotation: -18 }, { opacity: 1, y: 0, rotation: -6, duration: 0.55, ease: "back.out(1.5)" }, 0.6);
+    tl.fromTo("#b4-pol2", { opacity: 0, y: 70, rotation: 16 }, { opacity: 1, y: 0, rotation: 5, duration: 0.55, ease: "back.out(1.5)" }, 0.85);
+    tl.fromTo("#b4-badge", { opacity: 0, scale: 0.4, rotation: -18 }, { opacity: 1, scale: 1, rotation: 7, duration: 0.4, ease: "back.out(2)" }, 1.5);
+    tl.fromTo(".polaroid", { opacity: 1 }, { opacity: 0, y: 60, duration: 0.3, ease: "power2.in" }, 3.1);
+    tl.fromTo(".title", { y: 0, opacity: 1 }, { y: -60, opacity: 0, duration: 0.3, ease: "power2.in" }, 3.05);
+    window.__timelines["b4"] = tl;
+  </script>
+</template>

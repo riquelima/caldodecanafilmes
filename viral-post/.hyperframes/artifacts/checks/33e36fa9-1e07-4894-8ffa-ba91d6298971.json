@@ -1,0 +1,885 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#b3-num\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#b3-num",
+        "dataAttributes": {},
+        "sourceFile": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/viral-post/compositions/b3-investimento.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.15s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"b6-logo\"> has data-start=\"0.2\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#b6-logo",
+        "dataAttributes": {},
+        "sourceFile": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/viral-post/compositions/b6-cta.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"0.2\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "video_nested_in_timed_element",
+        "severity": "error",
+        "message": "<video> with data-start is nested inside <div id=\"b6-stage\"> which also has data-start. The frame extractor resolves the video's start from its own data-start without the wrapper's offset, while visibility uses the wrapper's window, so the two disagree: the clip shows the wrong source frames and then disappears partway through its slot.",
+        "selector": "#b6-logo",
+        "dataAttributes": {},
+        "sourceFile": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/viral-post/compositions/b6-cta.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "A <video> takes no timing from its wrapper: time the <video> and leave the wrapper untimed (remove its data-start; it only places or animates), or move the <video> up to be a direct child of the stage."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#b6-stamp\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#b6-stamp",
+        "dataAttributes": {},
+        "sourceFile": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/viral-post/compositions/b6-cta.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      }
+    ],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 2,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 21,
+        "selector": "#b6-title",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 68,
+          "top": 755,
+          "right": 485.25,
+          "bottom": 1040.39,
+          "width": 417.25,
+          "height": 285.39
+        },
+        "containerSelector": "#b6-row > span:nth-of-type(1)",
+        "text": "CHAMA A CALDO",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b6-cta.html",
+        "bbox": {
+          "x": 68,
+          "y": 755,
+          "width": 417.25,
+          "height": 285.39
+        },
+        "firstSeen": 21,
+        "lastSeen": 22,
+        "occurrences": 9,
+        "heldMs": 1000,
+        "times": [
+          21,
+          21.125,
+          21.25,
+          21.375,
+          21.5,
+          21.625,
+          21.75,
+          21.875,
+          22
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 7.25,
+        "selector": "#b3-prefix",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 72.46,
+          "top": 322,
+          "right": 157.02,
+          "bottom": 432,
+          "width": 84.56,
+          "height": 110
+        },
+        "containerSelector": "#b3-num",
+        "text": "R$",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b3-investimento.html",
+        "bbox": {
+          "x": 72.46,
+          "y": 322,
+          "width": 84.56,
+          "height": 110
+        },
+        "firstSeen": 7.25,
+        "lastSeen": 7.25,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.25
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 11,
+        "selector": "#b4-pol1 > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 230.22,
+          "top": 925.34,
+          "right": 479.48,
+          "bottom": 1038.65,
+          "width": 249.25,
+          "height": 113.31
+        },
+        "containerSelector": "#b4-pol1 > img:nth-of-type(1)",
+        "text": "[NOME] · CAPTAÇÃO",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.19,
+        "lifetime": {
+          "start": 10.6,
+          "end": 14
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/b4-time.html",
+        "bbox": {
+          "x": 230.22,
+          "y": 925.34,
+          "width": 249.25,
+          "height": 113.31
+        },
+        "firstSeen": 11,
+        "lastSeen": 11,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11
+        ]
+      }
+    ],
+    "duration": 22,
+    "samples": [
+      1.222,
+      3.667,
+      6.111,
+      8.556,
+      11,
+      13.444,
+      15.889,
+      18.333,
+      20.778
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.99:1; WCAG AA requires 3:1.",
+        "text": "↘",
+        "fg": "rgb(248,148,50)",
+        "bg": "rgb(253,239,211)",
+        "ratio": 1.99,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(199,119,40)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > div:nth-of-type(4) > span",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b2-problema.html",
+        "bbox": {
+          "x": 438.453125,
+          "y": 540,
+          "width": 56,
+          "height": 77
+        },
+        "time": 6.111,
+        "times": [
+          6.111
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.222,
+      6.111,
+      11,
+      15.889,
+      20.778
+    ],
+    "checked": 30,
+    "passed": 29
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"NARRATIVAS QUE CONECTAM PESSOAS, CULTURA E CINEMA\" (7 words) is on screen 0.97 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "NARRATIVAS QUE CONECTAM PESSOAS, CULTURA E CINEMA",
+        "selector": "#b1-foottxt",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b1-gancho.html",
+        "bbox": {
+          "x": 72,
+          "y": 1238.5,
+          "width": 892.75,
+          "height": 31
+        },
+        "time": 2.438,
+        "words": 7,
+        "seconds": 0.969,
+        "floorSeconds": 1.95,
+        "measured": [
+          {
+            "time": 2.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.375,
+            "opacity": 0.31,
+            "heightPx": 31
+          },
+          {
+            "time": 2.5,
+            "opacity": 0.75,
+            "heightPx": 31
+          },
+          {
+            "time": 2.625,
+            "opacity": 0.94,
+            "heightPx": 31
+          },
+          {
+            "time": 2.75,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 2.875,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 3,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 3.125,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 3.25,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 3.375,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 3.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"NARRATIVAS QUE CONECTAM PESSOAS, CULTURA E CI...\" renders at 26 px for 1.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "NARRATIVAS QUE CONECTAM PESSOAS, CULTURA E CINEMA",
+        "selector": "#b1-foottxt",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b1-gancho.html",
+        "bbox": {
+          "x": 72,
+          "y": 1238.5,
+          "width": 892.75,
+          "height": 31
+        },
+        "time": 2.5,
+        "times": [
+          2.5
+        ],
+        "fontPx": 26,
+        "floorPx": 28,
+        "seconds": 1,
+        "elements": [
+          {
+            "selector": "#b1-foottxt",
+            "text": "NARRATIVAS QUE CONECTAM PESSOAS, CULTURA E CINEMA",
+            "fontPx": 26,
+            "time": 2.5,
+            "seconds": 1
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"PROPOSTA QUE DÁ GOSTO DE ABRIR\" (6 words) is on screen 1.00 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "PROPOSTA QUE DÁ GOSTO DE ABRIR",
+        "selector": "#b2-note",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b2-problema.html",
+        "bbox": {
+          "x": 74,
+          "y": 1218,
+          "width": 590.41,
+          "height": 36
+        },
+        "time": 6,
+        "words": 6,
+        "seconds": 1,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 5.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.875,
+            "opacity": 0.22,
+            "heightPx": 36
+          },
+          {
+            "time": 6,
+            "opacity": 0.53,
+            "heightPx": 36
+          },
+          {
+            "time": 6.125,
+            "opacity": 0.64,
+            "heightPx": 36
+          },
+          {
+            "time": 6.25,
+            "opacity": 0.65,
+            "heightPx": 36
+          },
+          {
+            "time": 6.375,
+            "opacity": 0.65,
+            "heightPx": 36
+          },
+          {
+            "time": 6.5,
+            "opacity": 0.65,
+            "heightPx": 36
+          },
+          {
+            "time": 6.625,
+            "opacity": 0.65,
+            "heightPx": 36
+          },
+          {
+            "time": 6.75,
+            "opacity": 0.65,
+            "heightPx": 36
+          },
+          {
+            "time": 6.875,
+            "opacity": 0.65,
+            "heightPx": 36
+          },
+          {
+            "time": 7,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.25,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"EXEMPLO · CADA PROJETO TEM SEU VALOR\" (6 words) is on screen 1.03 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "EXEMPLO · CADA PROJETO TEM SEU VALOR",
+        "selector": "#b3-note",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b3-investimento.html",
+        "bbox": {
+          "x": 74,
+          "y": 1218,
+          "width": 710.2,
+          "height": 36
+        },
+        "time": 9.57,
+        "words": 6,
+        "seconds": 1.031,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 9.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.5,
+            "opacity": 0.34,
+            "heightPx": 36
+          },
+          {
+            "time": 9.625,
+            "opacity": 0.57,
+            "heightPx": 36
+          },
+          {
+            "time": 9.75,
+            "opacity": 0.7,
+            "heightPx": 36
+          },
+          {
+            "time": 9.875,
+            "opacity": 0.7,
+            "heightPx": 36
+          },
+          {
+            "time": 10,
+            "opacity": 0.7,
+            "heightPx": 36
+          },
+          {
+            "time": 10.125,
+            "opacity": 0.7,
+            "heightPx": 36
+          },
+          {
+            "time": 10.25,
+            "opacity": 0.7,
+            "heightPx": 36
+          },
+          {
+            "time": 10.375,
+            "opacity": 0.7,
+            "heightPx": 36
+          },
+          {
+            "time": 10.5,
+            "opacity": 0.7,
+            "heightPx": 36
+          },
+          {
+            "time": 10.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.875,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"CHAMA A CALDO\" (3 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "CHAMA A CALDO",
+        "selector": "#b6-stage > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b6-cta.html",
+        "bbox": {
+          "x": 68,
+          "y": 755,
+          "width": 417.25,
+          "height": 285.3899999999999
+        },
+        "time": 20.672,
+        "words": 3,
+        "seconds": 1.332,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 20.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.75,
+            "opacity": 0.83,
+            "heightPx": 285
+          },
+          {
+            "time": 20.875,
+            "opacity": 0.99,
+            "heightPx": 285
+          },
+          {
+            "time": 21,
+            "opacity": 1,
+            "heightPx": 285
+          },
+          {
+            "time": 21.125,
+            "opacity": 1,
+            "heightPx": 285
+          },
+          {
+            "time": 21.5,
+            "opacity": 1,
+            "heightPx": 285
+          },
+          {
+            "time": 21.625,
+            "opacity": 1,
+            "heightPx": 285
+          },
+          {
+            "time": 21.75,
+            "opacity": 1,
+            "heightPx": 285
+          },
+          {
+            "time": 21.875,
+            "opacity": 1,
+            "heightPx": 285
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"@caldodecanafilmes\" (1 word) is on screen 1.07 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "@caldodecanafilmes",
+        "selector": "#b6-row > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b6-cta.html",
+        "bbox": {
+          "x": 140.11,
+          "y": 947.2,
+          "width": 434.87,
+          "height": 65
+        },
+        "time": 20.938,
+        "words": 1,
+        "seconds": 1.066,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 20.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.875,
+            "opacity": 0.18,
+            "heightPx": 65
+          },
+          {
+            "time": 21,
+            "opacity": 0.89,
+            "heightPx": 65
+          },
+          {
+            "time": 21.125,
+            "opacity": 0.99,
+            "heightPx": 65
+          },
+          {
+            "time": 21.25,
+            "opacity": 1,
+            "heightPx": 65
+          },
+          {
+            "time": 21.375,
+            "opacity": 1,
+            "heightPx": 65
+          },
+          {
+            "time": 21.5,
+            "opacity": 1,
+            "heightPx": 65
+          },
+          {
+            "time": 21.625,
+            "opacity": 1,
+            "heightPx": 65
+          },
+          {
+            "time": 21.75,
+            "opacity": 1,
+            "heightPx": 65
+          },
+          {
+            "time": 21.875,
+            "opacity": 1,
+            "heightPx": 65
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"(81) 99724.4984\" (2 words) is on screen 0.90 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "(81) 99724.4984",
+        "selector": "#b6-tel",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b6-cta.html",
+        "bbox": {
+          "x": 74,
+          "y": 1036.25,
+          "width": 300.89,
+          "height": 50
+        },
+        "time": 21.102,
+        "words": 2,
+        "seconds": 0.902,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 20.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.125,
+            "opacity": 0.59,
+            "heightPx": 50
+          },
+          {
+            "time": 21.25,
+            "opacity": 0.79,
+            "heightPx": 50
+          },
+          {
+            "time": 21.375,
+            "opacity": 0.8,
+            "heightPx": 50
+          },
+          {
+            "time": 21.5,
+            "opacity": 0.8,
+            "heightPx": 50
+          },
+          {
+            "time": 21.625,
+            "opacity": 0.8,
+            "heightPx": 50
+          },
+          {
+            "time": 21.75,
+            "opacity": 0.8,
+            "heightPx": 50
+          },
+          {
+            "time": 21.875,
+            "opacity": 0.8,
+            "heightPx": 50
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"narrativas que conectam pessoas, cultura e cinema\" (7 words) is on screen 0.46 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "narrativas que conectam pessoas, cultura e cinema",
+        "selector": "#b6-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b6-cta.html",
+        "bbox": {
+          "x": 74,
+          "y": 1200,
+          "width": 882.81,
+          "height": 54
+        },
+        "time": 21.539,
+        "words": 7,
+        "seconds": 0.465,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 21.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.375,
+            "opacity": 0.19,
+            "heightPx": 54
+          },
+          {
+            "time": 21.5,
+            "opacity": 0.48,
+            "heightPx": 54
+          },
+          {
+            "time": 21.625,
+            "opacity": 0.63,
+            "heightPx": 54
+          },
+          {
+            "time": 21.75,
+            "opacity": 0.74,
+            "heightPx": 54
+          },
+          {
+            "time": 21.875,
+            "opacity": 0.75,
+            "heightPx": 54
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 176
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

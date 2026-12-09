@@ -141,18 +141,21 @@ export async function listarPropostas(): Promise<Proposta[]> {
 
 export async function obterProposta(slug: string): Promise<Proposta | null> {
   if (!usaBanco()) return (await lerDB()).propostas.find((p) => p.slug === slug) || null;
-  await migrarDeBlob();
 
-  const pais = await selecionar(`caldo_propostas?select=*&slug=eq.${encodeURIComponent(slug)}`);
-  if (pais.length === 0) return null;
-  const id = pais[0].id;
-  const [linhas, servicos, cronograma, equipe] = await Promise.all([
-    selecionar(`caldo_proposta_linhas?select=*&proposta_id=eq.${id}&order=ordem.asc`),
-    selecionar(`caldo_proposta_servicos?select=*&proposta_id=eq.${id}&order=ordem.asc`),
-    selecionar(`caldo_proposta_cronograma?select=*&proposta_id=eq.${id}&order=ordem.asc`),
-    selecionar(`caldo_proposta_equipe?select=*&proposta_id=eq.${id}&order=ordem.asc`),
-  ]);
-  return mapear(pais[0], linhas, servicos, cronograma, equipe);
+  // uma única consulta: proposta + linhas + serviços + cronograma + equipe
+  const rs = await selecionar(
+    `caldo_propostas?select=*,caldo_proposta_linhas(*),caldo_proposta_servicos(*),caldo_proposta_cronograma(*),caldo_proposta_equipe(*)&slug=eq.${encodeURIComponent(slug)}`,
+  );
+  if (rs.length === 0) return null;
+  const r = rs[0];
+  const ordenar = (lista: any[] | undefined) => [...(lista || [])].sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0));
+  return mapear(
+    r,
+    ordenar(r.caldo_proposta_linhas),
+    ordenar(r.caldo_proposta_servicos),
+    ordenar(r.caldo_proposta_cronograma),
+    ordenar(r.caldo_proposta_equipe),
+  );
 }
 
 export async function obterStudio(): Promise<Studio> {
@@ -229,38 +232,21 @@ async function gravarFilhos(id: string, p: Proposta, limpar = true): Promise<voi
 }
 
 async function inserirProposta(p: Proposta, slug = p.slug): Promise<void> {
-  const id = randomUUID();
-  const r = await api("caldo_propostas", {
+  const r = await api("rpc/caldo_criar_proposta", {
     method: "POST",
     body: JSON.stringify({
-      id,
-      slug,
-      numero: p.numero,
-      status: p.status,
-      criado_em: p.criadoEm,
-      atualizado_em: p.atualizadoEm,
-      emitida_em: p.emitidaEm || null,
-      validade_em: p.validadeEm || null,
-      tipo: p.tipo || "",
-      cliente: p.cliente || "",
-      projeto: p.projeto || "",
-      contato: p.contato || "",
-      objetivo: p.objetivo || "",
-      boas_vindas: p.boasVindas || "",
-      sinal_pct: p.sinalPct ?? 20,
-      hora_extra: p.horaExtra ?? 0,
-      parcelas: p.parcelas ?? "",
-      pagamento_quando: p.pagamentoQuando ?? "",
-      pix: p.pix ?? "",
-      aprovada_por: p.aprovacao?.por || null,
-      aprovada_em: p.aprovacao?.em || null,
+      p: {
+        ...p,
+        slug,
+        aprovadaPor: p.aprovacao?.por || null,
+        aprovadaEm: p.aprovacao?.em || null,
+      },
     }),
   });
   if (!r.ok) {
     console.error("[store] inserir", r.status, await r.text());
     throw new Error("Não foi possível criar a proposta.");
   }
-  await gravarFilhos(id, p, false);
 }
 
 async function idDe(slug: string): Promise<string | null> {
@@ -277,7 +263,6 @@ export async function criarRascunho(): Promise<Proposta> {
     await gravarDB(db);
     return proposta;
   }
-  await migrarDeBlob();
   const [rs, studio] = await Promise.all([
     selecionar("caldo_propostas?select=numero"),
     obterStudio(),

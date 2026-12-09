@@ -1,0 +1,71 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-500.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-400-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #fff0d4;
+      font-family: "Barlow Condensed", sans-serif;
+      overflow: hidden;
+    }
+    #b2-stage { position: absolute; inset: 0; }
+    .grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.08; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    }
+    .label { position: absolute; left: 72px; top: 92px; font-size: 32px; font-weight: 600; letter-spacing: 0.3em; color: #1c6f45; }
+    .title { position: absolute; left: 68px; top: 168px; width: 944px; }
+    .mask { overflow: hidden; padding: 6px 0; }
+    .line { display: block; font-size: 150px; line-height: 0.88; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; }
+    .ink { color: #1f2a24; }
+    .green { color: #1c6f45; }
+    .serif { position: absolute; left: 74px; top: 540px; font-family: "Source Serif 4", serif; font-style: italic; font-size: 56px; color: #1c6f45; }
+    .arrow { color: #c0701f; font-style: normal; }
+    .pills { position: absolute; left: 72px; top: 928px; display: flex; gap: 22px; }
+    .pill {
+      display: flex; align-items: center; gap: 14px; background: #1c6f45; color: #fff0d4;
+      border-radius: 999px; padding: 16px 30px; font-size: 46px; font-weight: 600; letter-spacing: 0.04em;
+      box-shadow: 0 10px 0 rgba(28, 111, 69, 0.25);
+    }
+    .pill img { height: 46px; width: auto; }
+    .note { position: absolute; left: 74px; bottom: 96px; font-size: 30px; font-weight: 500; letter-spacing: 0.26em; color: #1f2a24; opacity: 0.65; }
+  </style>
+
+  <div id="root" data-composition-id="b2" data-width="1080" data-height="1350">
+    <div id="b2-stage" class="clip" data-start="0" data-duration="3.6" data-track-index="0">
+      <div class="grain" data-layout-ignore></div>
+      <div class="label">01 · O PROBLEMA</div>
+      <div class="title">
+        <div class="mask" data-layout-allow-overflow><span id="b2-t1" class="line ink">PDF MORTO</span></div>
+        <div class="mask" data-layout-allow-overflow><span id="b2-t2" class="line green">NINGUÉM LÊ.</span></div>
+      </div>
+      <div id="b2-serif" class="serif">a gente resolve <span class="arrow">↘</span></div>
+      <div class="pills">
+        <div id="b2-p1" class="pill"><img src="assets/icons/clapperboard-creme.png" alt="" /><span>CAPTA</span></div>
+        <div id="b2-p2" class="pill"><img src="assets/icons/pen-to-square-creme.png" alt="" /><span>EDITA</span></div>
+        <div id="b2-p3" class="pill"><img src="assets/icons/list-check-creme.png" alt="" /><span>ENTREGA</span></div>
+      </div>
+      <div id="b2-note" class="note">PROPOSTA QUE DÁ GOSTO DE ABRIR</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b2-t1", { yPercent: 120 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, 0.1);
+    tl.fromTo("#b2-t2", { yPercent: 120 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, 0.26);
+    tl.fromTo("#b2-serif", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.75);
+    tl.fromTo("#b2-p1", { opacity: 0, scale: 0.5, rotation: -14 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.45, ease: "back.out(1.8)" }, 1.15);
+    tl.fromTo("#b2-p2", { opacity: 0, scale: 0.5, rotation: 10 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.45, ease: "back.out(1.8)" }, 1.3);
+    tl.fromTo("#b2-p3", { opacity: 0, scale: 0.5, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(1.8)" }, 1.45);
+    tl.fromTo("#b2-note", { opacity: 0 }, { opacity: 0.65, duration: 0.35 }, 1.2);
+    tl.fromTo(".pills", { y: 0, opacity: 1 }, { y: 60, opacity: 0, duration: 0.3, ease: "power2.in" }, 3.3);
+    tl.fromTo(".title", { y: 0, opacity: 1 }, { y: -60, opacity: 0, duration: 0.3, ease: "power2.in" }, 3.35);
+    window.__timelines["b2"] = tl;
+  </script>
+</template>
