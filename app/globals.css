@@ -658,6 +658,22 @@ img {
   border-bottom: 1px solid rgba(28, 111, 69, 0.3);
 }
 
+.dica-app {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px dashed var(--linha-forte);
+  border-radius: 10px;
+  background: rgba(255, 240, 212, 0.4);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+.dica-app strong {
+  font-weight: 600;
+  color: var(--verde-escuro);
+}
+
 /* ---------- topo do app ---------- */
 
 .topo {

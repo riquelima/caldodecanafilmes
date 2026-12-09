@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { ArrowRight, Lock } from "@/components/Icons";
 import { MarcaAnimada } from "@/components/MarcaAnimada";
+import { DicaApp } from "@/components/DicaApp";
 import { entrar, type LoginState } from "@/app/actions/auth";
 
 export function LoginForm({ configurado }: { configurado: boolean }) {
@@ -101,6 +102,8 @@ export function LoginForm({ configurado }: { configurado: boolean }) {
             <br />
             <a href="mailto:caldodecanafilmes@gmail.com">caldodecanafilmes@gmail.com</a>
           </p>
+
+          <DicaApp />
         </div>
       </section>
     </main>
