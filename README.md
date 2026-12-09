@@ -103,3 +103,5 @@ public/
 - O documento é preenchido por dados da proposta: nada de layout paralelo.
 - Rascunhos não abrem pelo link público; só quem está logado vê.
 - Excluir uma proposta apaga também as fotos dela do armazenamento.
+
+Repo: github.com/riquelima/caldodecanafilmes · deploys automáticos a cada push na main.
