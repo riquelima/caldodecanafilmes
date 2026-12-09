@@ -20,6 +20,7 @@ export function MarcaAnimada({ tamanho = 54 }: { tamanho?: number }) {
         autoPlay
         muted
         playsInline
+        loop
         preload="auto"
       />
     </span>
