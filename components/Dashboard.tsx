@@ -8,6 +8,7 @@ import { pontoDate } from "@/lib/dates";
 import { Duplicate, Search, Settings, Trash } from "@/components/Icons";
 import { Marca } from "@/components/Marca";
 import { BotaoNova } from "@/components/BotaoNova";
+import { BannerInstalar } from "@/components/BannerInstalar";
 import {
   duplicarPropostaAction,
   excluirPropostaAction,
@@ -185,6 +186,8 @@ export function Dashboard({
           <Settings size={22} />
         </Link>
       </header>
+
+      <BannerInstalar />
 
       <main className="painel">
         <div className="painel__cabecalho">
