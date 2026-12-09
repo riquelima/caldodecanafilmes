@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Caldo de Cana Filmes · Proposta Editorial</title>
+<style>
+  @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-500.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-400-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+
+  :root {
+    --verde: #1c6f45;
+    --verde-escuro: #0e3521;
+    --creme: #fff0d4;
+    --laranja: #f89432;
+    --tinta: #1f2a24;
+    --fio: rgba(31, 42, 36, 0.22);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: #d9d4c7; }
+  body {
+    font-family: "Source Serif 4", serif;
+    color: var(--tinta);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .hint {
+    max-width: 210mm; margin: 10mm auto 4mm; padding: 3mm 5mm; background: #1f2a24; color: #fff0d4;
+    font-family: "Barlow Condensed", sans-serif; font-size: 10.5pt; letter-spacing: 0.02em; border-radius: 2mm;
+  }
+  .hint b { color: #f89432; }
+  .page {
+    width: 210mm; min-height: 297mm; padding: 14mm 15mm 12mm; margin: 0 auto 8mm; background: var(--creme);
+    box-shadow: 0 2mm 6mm rgba(0, 0, 0, 0.18); position: relative; display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  @media print {
+    html, body { background: #fff; }
+    .hint { display: none; }
+    .page { margin: 0; box-shadow: none; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @page { size: A4 portrait; margin: 0; }
+
+  .rotulo { font-family: "Barlow Condensed", sans-serif; font-size: 8.5pt; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; }
+  .serifa-i { font-style: italic; }
+
+  /* header */
+  .topo { display: flex; justify-content: space-between; align-items: flex-start; }
+  .topo img { height: 22mm; width: auto; }
+  .topo-meta { text-align: right; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; line-height: 1.5; }
+  .topo-meta .n { font-size: 13pt; font-weight: 700; letter-spacing: 0.08em; }
+  .topo-meta .d { font-size: 7.6pt; font-weight: 500; letter-spacing: 0.14em; opacity: 0.75; }
+  .fio { border: 0; border-top: 0.5pt solid var(--fio); margin: 3.5mm 0; }
+  .fio-verde { border-top: 0.8pt solid var(--verde); }
+
+  /* titulo */
+  .tipo { margin-top: 4mm; }
+  .tipo .rotulo { color: var(--verde); margin-bottom: 1.5mm; }
+  .tipo h1 { font-family: "Source Serif 4", serif; font-weight: 400; font-size: 31pt; line-height: 1.05; letter-spacing: -0.01em; }
+  .tipo .cliente { font-family: "Source Serif 4", serif; font-style: italic; font-size: 14pt; color: var(--verde); margin-top: 1.5mm; }
+
+  .objetivo { margin-top: 5mm; font-size: 9.3pt; line-height: 1.45; max-width: 170mm; }
+  .objetivo b { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.12em; font-size: 9pt; }
+
+  .boas-vindas {
+    margin-top: 4mm; background: var(--verde); color: var(--creme); padding: 5mm 6mm; border-radius: 2.5mm;
+    font-style: italic; font-size: 10pt; line-height: 1.45;
+  }
+
+  .grade { display: flex; gap: 6mm; margin-top: 5mm; }
+  .col { flex: 1; }
+  .barra {
+    display: inline-block; background: var(--verde); color: var(--creme); font-family: "Barlow Condensed", sans-serif;
+    font-size: 10pt; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; padding: 1.2mm 3mm; border-radius: 1mm;
+  }
+  .barra.laranja { background: var(--laranja); color: var(--tinta); }
+  .texto { font-size: 8.6pt; line-height: 1.4; margin-top: 2.5mm; }
+  .texto a { color: var(--verde); }
+  .mini { font-family: "Barlow Condensed", sans-serif; font-size: 8.6pt; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2mm; }
+
+  /* investimento */
+  .total-rot { font-family: "Barlow Condensed", sans-serif; font-size: 8pt; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.7; margin-top: 3mm; }
+  .total { font-family: "Source Serif 4", serif; font-size: 30pt; line-height: 1; color: var(--verde); margin: 1mm 0 2.5mm; }
+  .linha { display: flex; justify-content: space-between; gap: 4mm; font-size: 8.4pt; line-height: 1.35; padding: 1.9mm 0; border-bottom: 0.4pt solid var(--fio); }
+  .linha span:last-child { white-space: nowrap; font-weight: 600; }
+  .linha.destaque { background: rgba(248, 148, 50, 0.18); margin: 0 -2mm; padding: 2mm; border: 0; }
+  .inclusos { margin-top: 3mm; font-size: 8.3pt; line-height: 1.45; }
+  .inclusos b { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 8.4pt; }
+  .inclusos ul { list-style: none; margin-top: 1.5mm; }
+  .inclusos li { padding-left: 4mm; position: relative; margin-bottom: 0.8mm; }
+  .inclusos li::before { content: "•"; position: absolute; left: 0.5mm; color: var(--laranja); }
+
+  /* equipe */
+  .equipe { display: flex; gap: 5mm; margin-top: 2.5mm; align-items: flex-start; }
+  .membro { width: 30mm; text-align: center; }
+  .membro .foto { width: 30mm; height: 34mm; object-fit: cover; background: #e6d8bd; border: 0.5pt solid var(--fio); }
+  .membro .nome { font-family: "Barlow Condensed", sans-serif; font-size: 9pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 1.2mm; }
+  .membro .func { font-family: "Barlow Condensed", sans-serif; font-size: 8pt; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+  .nota { font-size: 7.2pt; font-style: italic; opacity: 0.7; margin-top: 1.5mm; }
+
+  .rodape {
+    margin-top: auto; padding-top: 4mm; border-top: 0.8pt solid var(--verde);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: "Barlow Condensed", sans-serif; font-size: 7.4pt; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .rodape .val { letter-spacing: 0.06em; text-transform: none; font-family: "Source Serif 4", serif; font-style: italic; font-size: 8pt; opacity: 0.8; }
+
+  /* pagina 2 */
+  .p2-titulo { font-family: "Source Serif 4", serif; font-size: 20pt; margin: 1mm 0 3mm; }
+  .duas { display: flex; gap: 6mm; }
+  .bloco { margin-bottom: 4mm; }
+  .bloco .barra { font-size: 9pt; letter-spacing: 0.2em; }
+  .bloco p { font-size: 8.4pt; line-height: 1.42; margin-top: 2mm; }
+  .dica { font-style: italic; color: var(--verde); font-size: 8.4pt; margin-top: 1.5mm; }
+
+  .crono { display: flex; gap: 0; margin-top: 3mm; }
+  .etapa { flex: 1; padding: 0 2.5mm; border-left: 0.5pt solid var(--fio); }
+  .etapa:first-child { border-left: 0; padding-left: 0; }
+  .etapa .data { font-family: "Barlow Condensed", sans-serif; font-size: 13pt; font-weight: 700; color: var(--verde); }
+  .etapa .o { font-family: "Barlow Condensed", sans-serif; font-size: 7.6pt; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.25; margin-top: 0.5mm; }
+
+  .fechar { margin-top: 4mm; display: flex; gap: 6mm; }
+  .fechar > div { flex: 1; }
+  .caixa-final { border: 0.5pt solid var(--verde); border-radius: 2mm; padding: 4mm 5mm; }
+  .assinatura { font-family: "Source Serif 4", serif; font-style: italic; font-size: 10pt; color: var(--verde); }
+</style>
+</head>
+<body>
+
+<div class="hint">
+  Para gerar o PDF: <b>Ctrl/Cmd + P</b> → destino “Salvar como PDF” → margens <b>Nenhuma</b> → marcar <b>Gráficos de plano de fundo</b>. O arquivo já está no tamanho A4.
+</div>
+
+<!-- ============================= PÁGINA 1 ============================= -->
+<section class="page">
+  <div class="topo">
+    <img src="assets/marca.png" alt="Caldo de Cana Filmes" />
+    <div class="topo-meta">
+      <div class="n">PROPOSTA Nº [000]</div>
+      <div class="d">AOS CUIDADOS DE: [NOME DO CONTATO]</div>
+      <div class="d">EMITIDA EM: [DD.MM.AAAA]</div>
+    </div>
+  </div>
+  <hr class="fio fio-verde" />
+
+  <div class="tipo">
+    <div class="rotulo">Proposta de produção audiovisual</div>
+    <h1>[TIPO DE TRABALHO]</h1>
+    <div class="cliente">[NOME DO CLIENTE / PROJETO]</div>
+  </div>
+
+  <p class="objetivo">
+    <b>Objetivo:</b> [o que será feito: ex. vídeo de 30s para o Instagram, registro de espetáculo de 1h40].
+    Disponibilizando o conteúdo final editado conforme escolha do cliente.
+  </p>
+
+  <div class="boas-vindas">
+    [Boas-vindas: texto curto e descontraído recebendo o cliente na Caldo, citando a história dele e o que vamos entregar.]
+  </div>
+
+  <div class="grade">
+    <div class="col">
+      <span class="barra">Sobre a Caldo</span>
+      <p class="texto">
+        Desde 2019 a Caldo de Cana Filmes cuida de produções audiovisuais da pré à pós: TV, teatro e dança,
+        curtas e longas, documentários, eventos e conteúdo para redes. Prezamos por imagem e som de qualidade,
+        enquadramentos pensados e cores com intenção. Apostamos em equipes LGBTQIA+, pretas e PCDs,
+        por um audiovisual mais diverso e sem capacitismo.
+      </p>
+      <div class="mini">Veja nossos trabalhos: <a href="https://instagram.com/caldodecanafilmes">@caldodecanafilmes</a></div>
+
+      <div style="margin-top: 6mm;">
+        <span class="barra">Quem vai registrar tudo nesse trampo</span>
+        <div class="equipe">
+          <div class="membro">
+            <img class="foto" src="assets/equipe-1.png" alt="" />
+            <div class="nome">[Nome] - [pronomes]</div>
+            <div class="func">[função]</div>
+          </div>
+          <div class="membro">
+            <img class="foto" src="assets/equipe-2.png" alt="" />
+            <div class="nome">[Nome] - [pronomes]</div>
+            <div class="func">[função]</div>
+          </div>
+        </div>
+        <div class="nota">*sujeito à disponibilidade de agenda; caso a equipe seja alterada, avisaremos.</div>
+      </div>
+    </div>
+
+    <div class="col">
+      <span class="barra laranja">Investimento</span>
+      <div class="total-rot">Total do projeto</div>
+      <div class="total">R$ [TOTAL]</div>
+      <div class="linha"><span>Serviço ([X]h de diária, transporte, alimentação)</span><span>R$[ ]</span></div>
+      <div class="linha"><span>Aluguel de equipamentos ([itens])</span><span>R$[ ]</span></div>
+      <div class="linha destaque"><span>Sinal para reservar a data (20%)</span><span>R$[ ]</span></div>
+      <div class="linha"><span>Hora extra: R$[ ] por hora além da diária</span><span>R$[ ]</span></div>
+
+      <div class="inclusos">
+        <b>Serviços inclusos</b>
+        <ul>
+          <li>Pré-produção (equipamentos, baterias e cartões)</li>
+          <li>Captação: [X] diária(s) de [X] horas</li>
+          <li>Edição: [entregáveis] ou sem edição</li>
+          <li>Entrega: [vertical/horizontal], [duração], [resolução], por link no drive</li>
+          <li>Backup dos arquivos por 3 meses em drive</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="rodape">
+    <span>Barretinho - DOP da Caciliana</span>
+    <span class="val">(81) 99724.4984 · caldodecanafilmes@gmail.com</span>
+  </div>
+</section>
+
+<!-- ============================= PÁGINA 2 ============================= -->
+<section class="page">
+  <div class="topo">
+    <img src="assets/marca.png" alt="Caldo de Cana Filmes" />
+    <div class="topo-meta">
+      <div class="n">PROPOSTA Nº [000]</div>
+      <div class="d">[NOME DO CLIENTE / PROJETO]</div>
+    </div>
+  </div>
+  <hr class="fio fio-verde" />
+
+  <h2 class="p2-titulo">Condições, prazos e próximos passos</h2>
+
+  <div class="duas">
+    <div class="bloco" style="flex: 1;">
+      <span class="barra">Alterações</span>
+      <p>1 rodada de ajustes inclusa: todos os ajustes enviados juntos, numa única mensagem. Cada rodada extra: R$ 100.</p>
+      <p class="dica">Dica: assista com calma e mande tudo de uma vez. Assim o vídeo fica do jeito que você quer, sem vai e volta.</p>
+    </div>
+    <div class="bloco" style="flex: 1;">
+      <span class="barra">Pagamento</span>
+      <p>
+        20% no fechamento reservam a data, já que antes da captação tem toda a pré-produção. O restante é pago
+        [na captação/na entrega]; a partir de R$ 4.000 pode ser dividido em até [2x/3x]. Pix ou transferência bancária.
+        Se precisar, emitimos nota fiscal.
+      </p>
+    </div>
+  </div>
+
+  <div class="bloco">
+    <span class="barra">Cancelamento</span>
+    <p>Em caso de cancelamento, o sinal não é devolvido. Remarcação conforme a agenda da equipe.</p>
+  </div>
+
+  <hr class="fio" />
+
+  <span class="barra">Cronograma</span>
+  <div class="crono">
+    <div class="etapa"><div class="data">[dd.mm]</div><div class="o">Contato com a Caldo</div></div>
+    <div class="etapa"><div class="data">[dd.mm]</div><div class="o">Envio da proposta</div></div>
+    <div class="etapa"><div class="data">[dd.mm]</div><div class="o">Captação</div></div>
+    <div class="etapa"><div class="data">[dd.mm]</div><div class="o">Vídeo para aprovação</div></div>
+    <div class="etapa"><div class="data">[dd.mm]</div><div class="o">Entrega final</div></div>
+  </div>
+
+  <div class="fechar">
+    <div class="caixa-final">
+      <span class="barra laranja">Pra fechar</span>
+      <p style="font-size: 8.8pt; line-height: 1.45; margin-top: 2mm;">
+        É só responder aprovando a proposta e enviar o sinal pelo Pix: <b>[chave Pix]</b>.
+      </p>
+      <p class="assinatura" style="margin-top: 3mm;">Caldo de Cana Filmes</p>
+    </div>
+    <div class="caixa-final" style="border-color: var(--fio);">
+      <span class="barra">Uso e créditos</span>
+      <p style="font-size: 8.8pt; line-height: 1.45; margin-top: 2mm;">
+        Ao publicar, marque @[instagram]. Podemos usar trechos do trabalho no nosso portfólio.
+      </p>
+      <p class="dica" style="margin-top: 3mm;">Essa proposta tem validade até [data].</p>
+    </div>
+  </div>
+
+  <div class="rodape">
+    <span>Barretinho - DOP da Caciliana</span>
+    <span class="val">(81) 99724.4984 · caldodecanafilmes@gmail.com</span>
+  </div>
+</section>
+
+</body>
+</html>

@@ -66,7 +66,9 @@ export function BannerInstalar() {
     // no iPhone só o Safari consegue instalar como app; Chrome e
     // navegadores de dentro de outros apps abrem como aba
     const ua = navigator.userAgent;
-    setSafari(!/CriOS|FxiOS|EdgiOS|OPiOS|Instagram|FBAN|FBAV|Line\\/|WhatsApp/.test(ua));
+    const foraDoSafari =
+      /CriOS|FxiOS|EdgiOS|OPiOS|Instagram|FBAN|FBAV|WhatsApp/.test(ua) || ua.includes("Line/");
+    setSafari(!foraDoSafari);
 
     setPlataforma(plataformaDetectada);
     if (!plataformaDetectada || instaladoAgora || recusou) return;
