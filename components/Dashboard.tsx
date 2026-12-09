@@ -64,7 +64,7 @@ function Cartao({
         <span className={`selo selo--${proposta.status}`}>{ROTULOS[proposta.status]}</span>
       </div>
 
-      <Link href={`/propostas/${proposta.slug}`} className="cartao__corpo">
+      <Link href={`/propostas/${proposta.slug}`} className="cartao__corpo" prefetch={false}>
         <h2>{proposta.cliente || "Sem cliente ainda"}</h2>
         <p className="cartao__tipo">
           {proposta.tipo || "Tipo de trabalho a definir"}
@@ -82,13 +82,13 @@ function Cartao({
       </div>
 
       <div className="cartao__acoes">
-        <Link href={`/p/${proposta.slug}/pdf?auto=1`} target="_blank" className="acao">
+        <Link href={`/p/${proposta.slug}/pdf?auto=1`} target="_blank" className="acao" prefetch={false}>
           PDF
         </Link>
         <button type="button" className="acao" onClick={onLink}>
           {copiado ? "Copiado" : "Link"}
         </button>
-        <Link href={`/propostas/${proposta.slug}/proposta`} className="acao">
+        <Link href={`/propostas/${proposta.slug}/proposta`} className="acao" prefetch={false}>
           Ver
         </Link>
         <button
