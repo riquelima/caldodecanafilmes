@@ -14,6 +14,12 @@ export const metadata: Metadata = {
     title: "Caldo de Cana",
     statusBarStyle: "default",
   },
+  // o Next 15 gera só o "mobile-web-app-capable"; o iOS (Safari antigo e
+  // o web app da tela de início) exige a versão apple para abrir sem a
+  // barra do navegador (sem o botão de fechar)
+  other: {
+    "apple-mobile-web-app-capable": "yes",
+  },
   formatDetection: { telephone: false },
 };
 
