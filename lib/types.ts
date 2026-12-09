@@ -61,7 +61,6 @@ export type Studio = {
   telefone: string;
   rodape: string;
   pix: string;
-  alteracoes: string;
   cancelamento: string;
   pagamentoNota: string;
   validadeDias: number;

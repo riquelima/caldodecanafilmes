@@ -111,14 +111,6 @@ export function Ajustes({ studio }: { studio: Studio }) {
             <span>Entram prontos em cada proposta e podem ser ajustados nela.</span>
           </div>
           <CampoArea
-            id="alteracoes"
-            label="Alterações"
-            hint="uma linha por parágrafo"
-            rows={5}
-            value={s.alteracoes}
-            onChange={(e) => alterar("alteracoes", e.target.value)}
-          />
-          <CampoArea
             id="pagamentoNota"
             label="Observação de pagamento"
             rows={3}

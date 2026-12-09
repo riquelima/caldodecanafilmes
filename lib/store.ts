@@ -5,14 +5,454 @@ import { del, get, put } from "@vercel/blob";
 import type { DB, Proposta, Studio } from "./types";
 import { criarProposta, proximoNumero, STUDIO_PADRAO } from "./defaults";
 
-const DB_PATH = "db.json";
+/* ============================================================
+   Persistência: Postgres do projeto "Intelektus" (Supabase),
+   tabelas caldo_* acessadas pela REST API do próprio projeto.
+   O acesso é liberado por RLS só quando a requisição traz o
+   cabeçalho secreto (CALDO_DB_KEY) — que vive apenas no
+   servidor. As fotos da equipe continuam no Vercel Blob.
+   Em desenvolvimento sem as variáveis, usa .data/ local.
+   ============================================================ */
+
 const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), ".data");
 const MEDIA_DIR = path.join(DATA_DIR, "media");
+const BLOB_DB = "db.json";
 
-function usaBlob() {
-  if (process.env.BLOB_READ_WRITE_TOKEN) return true;
-  return Boolean(process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN);
+const BASE = process.env.SUPABASE_URL || "";
+const KEY = process.env.SUPABASE_KEY || "";
+const CHAVE = process.env.CALDO_DB_KEY || "";
+
+export const usaBanco = () => Boolean(BASE && KEY && CHAVE);
+
+function cabecalhos(): Record<string, string> {
+  return {
+    apikey: KEY,
+    Authorization: `Bearer ${KEY}`,
+    "x-caldo-key": CHAVE,
+    "Content-Type": "application/json",
+  };
 }
+
+async function api(caminho: string, opcoes: RequestInit = {}): Promise<Response> {
+  return fetch(`${BASE}/rest/v1/${caminho}`, {
+    ...opcoes,
+    headers: { ...cabecalhos(), ...(opcoes.headers || {}) },
+    cache: "no-store",
+  });
+}
+
+async function selecionar(caminho: string): Promise<any[]> {
+  const r = await api(caminho);
+  if (!r.ok) {
+    console.error(`[store] ${caminho} -> ${r.status} ${await r.text()}`);
+    return [];
+  }
+  return r.json();
+}
+
+/* ---------- migração única: blob -> postgres ---------- */
+
+let migrado = false;
+
+async function migrarDeBlob(): Promise<void> {
+  if (migrado || !process.env.BLOB_READ_WRITE_TOKEN || !usaBanco()) return;
+  migrado = true;
+  try {
+    const rs = await api("caldo_propostas?select=slug&limit=1");
+    if (rs.ok) {
+      const existentes = await rs.json();
+      if (Array.isArray(existentes) && existentes.length > 0) return;
+    }
+    const resultado = await get(BLOB_DB, { access: "private", useCache: false });
+    if (!resultado || resultado.statusCode !== 200 || !resultado.stream) return;
+    const texto = await new Response(resultado.stream).text();
+    const db = JSON.parse(texto) as DB;
+    if (!Array.isArray(db.propostas) || db.propostas.length === 0) return;
+    for (const p of db.propostas) {
+      await inserirProposta(p, p.slug);
+    }
+    console.log(`[store] ${db.propostas.length} proposta(s) migrada(s) do blob para o postgres`);
+  } catch (erro) {
+    console.error("[store] migracao blob->postgres falhou (segue com o banco vazio)", erro);
+  }
+}
+
+/* ---------- leitura ---------- */
+
+function mapear(r: any, linhas: any[], servicos: any[], cronograma: any[], equipe: any[]): Proposta {
+  return {
+    slug: r.slug,
+    numero: r.numero,
+    status: r.status,
+    criadoEm: r.criado_em,
+    atualizadoEm: r.atualizado_em,
+    emitidaEm: r.emitida_em || "",
+    validadeEm: r.validade_em || "",
+    tipo: r.tipo || "",
+    cliente: r.cliente || "",
+    projeto: r.projeto || "",
+    contato: r.contato || "",
+    objetivo: r.objetivo || "",
+    boasVindas: r.boas_vindas || "",
+    servicos: servicos.map((s) => s.texto),
+    linhas: linhas.map((l) => ({ id: l.id, label: l.label, detalhe: l.detalhe, valor: Number(l.valor) })),
+    sinalPct: r.sinal_pct,
+    horaExtra: Number(r.hora_extra),
+    parcelas: r.parcelas || "",
+    pagamentoQuando: r.pagamento_quando || "",
+    pix: r.pix || "",
+    cronograma: cronograma.map((c) => ({ id: c.id, label: c.etapa, data: c.data || "" })),
+    equipe: equipe.map((e) => ({ id: e.id, nome: e.nome, pronomes: e.pronomes, funcao: e.funcao, foto: e.foto })),
+    aprovacao: r.aprovada_em ? { em: r.aprovada_em, por: r.aprovada_por || "" } : null,
+  };
+}
+
+export async function listarPropostas(): Promise<Proposta[]> {
+  if (!usaBanco()) return (await lerDB()).propostas;
+  await migrarDeBlob();
+
+  const [pais, linhas, servicos, cronograma, equipe] = await Promise.all([
+    selecionar("caldo_propostas?select=*"),
+    selecionar("caldo_proposta_linhas?select=*&order=ordem.asc"),
+    selecionar("caldo_proposta_servicos?select=*&order=ordem.asc"),
+    selecionar("caldo_proposta_cronograma?select=*&order=ordem.asc"),
+    selecionar("caldo_proposta_equipe?select=*&order=ordem.asc"),
+  ]);
+
+  const porId: Record<string, Proposta> = {};
+  for (const r of pais) {
+    porId[r.id] = mapear(r, [], [], [], []);
+  }
+  for (const l of linhas) {
+    porId[l.proposta_id]?.linhas.push({ id: l.id, label: l.label, detalhe: l.detalhe, valor: Number(l.valor) });
+  }
+  for (const s of servicos) {
+    porId[s.proposta_id]?.servicos.push(s.texto);
+  }
+  for (const c of cronograma) {
+    porId[c.proposta_id]?.cronograma.push({ id: c.id, label: c.etapa, data: c.data || "" });
+  }
+  for (const e of equipe) {
+    porId[e.proposta_id]?.equipe.push({ id: e.id, nome: e.nome, pronomes: e.pronomes, funcao: e.funcao, foto: e.foto });
+  }
+
+  return Object.values(porId).sort((a, b) => (a.atualizadoEm < b.atualizadoEm ? 1 : -1));
+}
+
+export async function obterProposta(slug: string): Promise<Proposta | null> {
+  if (!usaBanco()) return (await lerDB()).propostas.find((p) => p.slug === slug) || null;
+  await migrarDeBlob();
+
+  const pais = await selecionar(`caldo_propostas?select=*&slug=eq.${encodeURIComponent(slug)}`);
+  if (pais.length === 0) return null;
+  const id = pais[0].id;
+  const [linhas, servicos, cronograma, equipe] = await Promise.all([
+    selecionar(`caldo_proposta_linhas?select=*&proposta_id=eq.${id}&order=ordem.asc`),
+    selecionar(`caldo_proposta_servicos?select=*&proposta_id=eq.${id}&order=ordem.asc`),
+    selecionar(`caldo_proposta_cronograma?select=*&proposta_id=eq.${id}&order=ordem.asc`),
+    selecionar(`caldo_proposta_equipe?select=*&proposta_id=eq.${id}&order=ordem.asc`),
+  ]);
+  return mapear(pais[0], linhas, servicos, cronograma, equipe);
+}
+
+export async function obterStudio(): Promise<Studio> {
+  if (!usaBanco()) return (await lerDB()).studio;
+  const rs = await selecionar("caldo_studio?select=*&id=eq.1");
+  if (rs.length === 0) return { ...STUDIO_PADRAO };
+  const s = rs[0];
+  return {
+    nome: s.nome,
+    tagline: s.tagline,
+    sobre: s.sobre,
+    instagram: s.instagram,
+    email: s.email,
+    telefone: s.telefone,
+    rodape: s.rodape,
+    pix: s.pix,
+    cancelamento: s.cancelamento,
+    pagamentoNota: s.pagamento_nota,
+    validadeDias: s.validade_dias,
+  };
+}
+
+/* ---------- escrita ---------- */
+
+async function gravarFilhos(id: string, p: Proposta): Promise<void> {
+  for (const tabela of ["caldo_proposta_linhas", "caldo_proposta_servicos", "caldo_proposta_cronograma", "caldo_proposta_equipe"]) {
+    await api(`${tabela}?proposta_id=eq.${id}`, { method: "DELETE" });
+  }
+
+  if (p.linhas.length) {
+    await api("caldo_proposta_linhas", {
+      method: "POST",
+      body: JSON.stringify(
+        p.linhas.map((l, i) => ({ id: l.id, proposta_id: id, ordem: i, label: l.label, detalhe: l.detalhe, valor: l.valor })),
+      ),
+    });
+  }
+  if (p.servicos.length) {
+    await api("caldo_proposta_servicos", {
+      method: "POST",
+      body: JSON.stringify(p.servicos.map((texto, i) => ({ proposta_id: id, ordem: i, texto }))),
+    });
+  }
+  if (p.cronograma.length) {
+    await api("caldo_proposta_cronograma", {
+      method: "POST",
+      body: JSON.stringify(
+        p.cronograma.map((e, i) => ({ id: e.id, proposta_id: id, ordem: i, etapa: e.label, data: e.data || null })),
+      ),
+    });
+  }
+  if (p.equipe.length) {
+    await api("caldo_proposta_equipe", {
+      method: "POST",
+      body: JSON.stringify(
+        p.equipe.map((e, i) => ({ id: e.id, proposta_id: id, ordem: i, nome: e.nome, pronomes: e.pronomes, funcao: e.funcao, foto: e.foto })),
+      ),
+    });
+  }
+}
+
+async function inserirProposta(p: Proposta, slug = p.slug): Promise<void> {
+  await api("caldo_propostas", {
+    method: "POST",
+    body: JSON.stringify({
+      slug,
+      numero: p.numero,
+      status: p.status,
+      criado_em: p.criadoEm,
+      atualizado_em: p.atualizadoEm,
+      emitida_em: p.emitidaEm || null,
+      validade_em: p.validadeEm || null,
+      tipo: p.tipo || "",
+      cliente: p.cliente || "",
+      projeto: p.projeto || "",
+      contato: p.contato || "",
+      objetivo: p.objetivo || "",
+      boas_vindas: p.boasVindas || "",
+      sinal_pct: p.sinalPct ?? 20,
+      hora_extra: p.horaExtra ?? 0,
+      parcelas: p.parcelas ?? "",
+      pagamento_quando: p.pagamentoQuando ?? "",
+      pix: p.pix ?? "",
+      aprovada_por: p.aprovacao?.por || null,
+      aprovada_em: p.aprovacao?.em || null,
+    }),
+  });
+  await gravarFilhos(slug ? (await idDe(slug))! : "", p);
+}
+
+async function idDe(slug: string): Promise<string | null> {
+  const rs = await selecionar(`caldo_propostas?select=id&slug=eq.${encodeURIComponent(slug)}`);
+  return rs[0]?.id || null;
+}
+
+export async function criarRascunho(): Promise<Proposta> {
+  if (!usaBanco()) {
+    const db = await lerDB();
+    const numero = proximoNumero(db.propostas.map((p) => p.numero));
+    const proposta = criarProposta(numero, db.studio);
+    db.propostas.push(proposta);
+    await gravarDB(db);
+    return proposta;
+  }
+  await migrarDeBlob();
+  const rs = await selecionar("caldo_propostas?select=numero");
+  const numero = proximoNumero(rs.map((r) => r.numero));
+  const studio = await obterStudio();
+  const proposta = criarProposta(numero, studio);
+  await inserirProposta(proposta, proposta.slug);
+  return proposta;
+}
+
+export async function salvarProposta(slug: string, entrada: Proposta): Promise<Proposta | null> {
+  if (!usaBanco()) {
+    const db = await lerDB();
+    const indice = db.propostas.findIndex((p) => p.slug === slug);
+    if (indice === -1) return null;
+    const atual = db.propostas[indice];
+    const atualizada: Proposta = {
+      ...atual,
+      ...entrada,
+      slug: atual.slug,
+      status: atual.status,
+      criadoEm: atual.criadoEm,
+      aprovacao: atual.aprovacao,
+      atualizadoEm: new Date().toISOString(),
+    };
+    db.propostas[indice] = atualizada;
+    await gravarDB(db);
+    return atualizada;
+  }
+
+  const id = await idDe(slug);
+  if (!id) return null;
+
+  const r = await api(`caldo_propostas?id=eq.${id}`, {
+    method: "PATCH",
+    body: JSON.stringify({
+      numero: entrada.numero,
+      emitida_em: entrada.emitidaEm || null,
+      validade_em: entrada.validadeEm || null,
+      tipo: entrada.tipo || "",
+      cliente: entrada.cliente || "",
+      projeto: entrada.projeto || "",
+      contato: entrada.contato || "",
+      objetivo: entrada.objetivo || "",
+      boas_vindas: entrada.boasVindas || "",
+      sinal_pct: entrada.sinalPct ?? 20,
+      hora_extra: entrada.horaExtra ?? 0,
+      parcelas: entrada.parcelas ?? "",
+      pagamento_quando: entrada.pagamentoQuando ?? "",
+      pix: entrada.pix ?? "",
+      atualizado_em: new Date().toISOString(),
+    }),
+  });
+  if (!r.ok) {
+    console.error("[store] salvar", r.status, await r.text());
+    return null;
+  }
+
+  await gravarFilhos(id, entrada);
+  return obterProposta(slug);
+}
+
+export async function excluirProposta(slug: string): Promise<boolean> {
+  if (!usaBanco()) {
+    const db = await lerDB();
+    const proposta = db.propostas.find((p) => p.slug === slug);
+    if (!proposta) return false;
+    db.propostas = db.propostas.filter((p) => p.slug !== slug);
+    await gravarDB(db);
+    await apagarFotos(proposta);
+    return true;
+  }
+
+  const proposta = await obterProposta(slug);
+  if (!proposta) return false;
+  const r = await api(`caldo_propostas?slug=eq.${encodeURIComponent(slug)}`, { method: "DELETE" });
+  if (!r.ok) return false;
+  await apagarFotos(proposta);
+  return true;
+}
+
+async function apagarFotos(proposta: Proposta) {
+  for (const pessoa of proposta.equipe) {
+    if (pessoa.foto?.startsWith("/api/media/")) {
+      await removerMidia(pessoa.foto.replace("/api/media/", ""));
+    }
+  }
+}
+
+export async function duplicarProposta(slug: string): Promise<Proposta | null> {
+  const original = await obterProposta(slug);
+  if (!original) return null;
+  if (!usaBanco()) {
+    const db = await lerDB();
+    const copia: Proposta = {
+      ...structuredClone(original),
+      slug: randomUUID().replace(/-/g, "").slice(0, 12),
+      numero: proximoNumero(db.propostas.map((p) => p.numero)),
+      status: "rascunho",
+      criadoEm: new Date().toISOString(),
+      atualizadoEm: new Date().toISOString(),
+      aprovacao: null,
+    };
+    db.propostas.push(copia);
+    await gravarDB(db);
+    return copia;
+  }
+
+  const rs = await selecionar("caldo_propostas?select=numero");
+  const numero = proximoNumero(rs.map((r) => r.numero));
+  const copia: Proposta = {
+    ...structuredClone(original),
+    slug: randomUUID().replace(/-/g, "").slice(0, 12),
+    numero,
+    status: "rascunho",
+    criadoEm: new Date().toISOString(),
+    atualizadoEm: new Date().toISOString(),
+    aprovacao: null,
+  };
+  await inserirProposta(copia, copia.slug);
+  return copia;
+}
+
+export async function marcarStatus(slug: string, status: Proposta["status"]) {
+  if (!usaBanco()) {
+    const db = await lerDB();
+    const proposta = db.propostas.find((p) => p.slug === slug);
+    if (!proposta) return null;
+    proposta.status = status;
+    proposta.atualizadoEm = new Date().toISOString();
+    await gravarDB(db);
+    return proposta;
+  }
+  await api(`caldo_propostas?slug=eq.${encodeURIComponent(slug)}`, {
+    method: "PATCH",
+    body: JSON.stringify({ status, atualizado_em: new Date().toISOString() }),
+  });
+  return obterProposta(slug);
+}
+
+export async function aprovarProposta(slug: string, por: string) {
+  if (!usaBanco()) {
+    const db = await lerDB();
+    const proposta = db.propostas.find((p) => p.slug === slug);
+    if (!proposta) return null;
+    if (proposta.status !== "aprovada") {
+      proposta.status = "aprovada";
+      proposta.aprovacao = { em: new Date().toISOString(), por: por.trim() };
+      proposta.atualizadoEm = new Date().toISOString();
+      await gravarDB(db);
+    }
+    return proposta;
+  }
+  const atual = await obterProposta(slug);
+  if (!atual) return null;
+  if (atual.status !== "aprovada") {
+    await api(`caldo_propostas?slug=eq.${encodeURIComponent(slug)}`, {
+      method: "PATCH",
+      body: JSON.stringify({
+        status: "aprovada",
+        aprovada_por: por.trim(),
+        aprovada_em: new Date().toISOString(),
+        atualizado_em: new Date().toISOString(),
+      }),
+    });
+  }
+  return obterProposta(slug);
+}
+
+export async function salvarStudio(studio: Studio): Promise<Studio> {
+  if (!usaBanco()) {
+    const db = await lerDB();
+    db.studio = { ...db.studio, ...studio };
+    await gravarDB(db);
+    return db.studio;
+  }
+  await api("caldo_studio?id=eq.1", {
+    method: "PATCH",
+    body: JSON.stringify({
+      nome: studio.nome,
+      tagline: studio.tagline,
+      sobre: studio.sobre,
+      instagram: studio.instagram,
+      email: studio.email,
+      telefone: studio.telefone,
+      rodape: studio.rodape,
+      pix: studio.pix,
+      cancelamento: studio.cancelamento,
+      pagamento_nota: studio.pagamentoNota,
+      validade_dias: studio.validadeDias,
+      atualizado_em: new Date().toISOString(),
+    }),
+  });
+  return obterStudio();
+}
+
+/* ---------- fallback local (desenvolvimento) ---------- */
 
 function seed(): DB {
   return { version: 1, propostas: [], studio: { ...STUDIO_PADRAO } };
@@ -28,18 +468,6 @@ function normalizar(db: Partial<DB> | null): DB {
 }
 
 export async function lerDB(): Promise<DB> {
-  if (usaBlob()) {
-    try {
-      const result = await get(DB_PATH, { access: "private", useCache: false });
-      if (!result || result.statusCode !== 200 || !result.stream) return seed();
-      const texto = await new Response(result.stream).text();
-      return normalizar(JSON.parse(texto));
-    } catch (error) {
-      console.error("[store] falha ao ler blob", error);
-      return seed();
-    }
-  }
-
   try {
     const texto = await fs.readFile(path.join(DATA_DIR, "db.json"), "utf8");
     return normalizar(JSON.parse(texto));
@@ -50,157 +478,13 @@ export async function lerDB(): Promise<DB> {
 
 export async function gravarDB(db: DB): Promise<void> {
   const json = JSON.stringify(db, null, 2);
-  if (usaBlob()) {
-    await put(DB_PATH, json, {
-      access: "private",
-      addRandomSuffix: false,
-      allowOverwrite: true,
-      contentType: "application/json",
-      cacheControlMaxAge: 60,
-    });
-    return;
-  }
-
   await fs.mkdir(DATA_DIR, { recursive: true });
   const tmp = path.join(DATA_DIR, `db.${randomUUID()}.tmp`);
   await fs.writeFile(tmp, json, "utf8");
   await fs.rename(tmp, path.join(DATA_DIR, "db.json"));
 }
 
-export const listarPropostas = async () => {
-  const db = await lerDB();
-  return [...db.propostas].sort((a, b) => (a.atualizadoEm < b.atualizadoEm ? 1 : -1));
-};
-
-export const obterProposta = async (slug: string) => {
-  const db = await lerDB();
-  return db.propostas.find((p) => p.slug === slug) || null;
-};
-
-export const obterStudio = async () => (await lerDB()).studio;
-
-export async function criarRascunho(): Promise<Proposta> {
-  const db = await lerDB();
-  const numero = proximoNumero(db.propostas.map((p) => p.numero));
-  const proposta = criarProposta(numero, db.studio);
-  db.propostas.push(proposta);
-  await gravarDB(db);
-  return proposta;
-}
-
-const CAMPOS_EDITAVEIS: (keyof Proposta)[] = [
-  "numero",
-  "emitidaEm",
-  "validadeEm",
-  "tipo",
-  "cliente",
-  "projeto",
-  "contato",
-  "objetivo",
-  "boasVindas",
-  "servicos",
-  "linhas",
-  "sinalPct",
-  "horaExtra",
-  "parcelas",
-  "pagamentoQuando",
-  "pix",
-  "cronograma",
-  "equipe",
-];
-
-export async function salvarProposta(slug: string, entrada: Proposta): Promise<Proposta | null> {
-  const db = await lerDB();
-  const indice = db.propostas.findIndex((p) => p.slug === slug);
-  if (indice === -1) return null;
-
-  const atual = db.propostas[indice];
-  const atualizada: Proposta = { ...atual };
-
-  for (const campo of CAMPOS_EDITAVEIS) {
-    const valor = entrada[campo];
-    if (valor !== undefined) {
-      // @ts-expect-error união de tipos homogênea por campo editável
-      atualizada[campo] = valor;
-    }
-  }
-
-  atualizada.slug = atual.slug;
-  atualizada.status = atual.status;
-  atualizada.criadoEm = atual.criadoEm;
-  atualizada.aprovacao = atual.aprovacao;
-  atualizada.atualizadoEm = new Date().toISOString();
-
-  db.propostas[indice] = atualizada;
-  await gravarDB(db);
-  return atualizada;
-}
-
-export async function excluirProposta(slug: string): Promise<boolean> {
-  const db = await lerDB();
-  const proposta = db.propostas.find((p) => p.slug === slug);
-  if (!proposta) return false;
-
-  db.propostas = db.propostas.filter((p) => p.slug !== slug);
-  await gravarDB(db);
-
-  for (const pessoa of proposta.equipe) {
-    if (pessoa.foto?.startsWith("/api/media/")) {
-      await removerMidia(pessoa.foto.replace("/api/media/", ""));
-    }
-  }
-  return true;
-}
-
-export async function duplicarProposta(slug: string): Promise<Proposta | null> {
-  const db = await lerDB();
-  const original = db.propostas.find((p) => p.slug === slug);
-  if (!original) return null;
-
-  const copia: Proposta = {
-    ...structuredClone(original),
-    slug: randomUUID().replace(/-/g, "").slice(0, 12),
-    numero: proximoNumero(db.propostas.map((p) => p.numero)),
-    status: "rascunho",
-    criadoEm: new Date().toISOString(),
-    atualizadoEm: new Date().toISOString(),
-    aprovacao: null,
-  };
-
-  db.propostas.push(copia);
-  await gravarDB(db);
-  return copia;
-}
-
-export async function marcarStatus(slug: string, status: Proposta["status"]) {
-  const db = await lerDB();
-  const proposta = db.propostas.find((p) => p.slug === slug);
-  if (!proposta) return null;
-  proposta.status = status;
-  proposta.atualizadoEm = new Date().toISOString();
-  await gravarDB(db);
-  return proposta;
-}
-
-export async function aprovarProposta(slug: string, por: string) {
-  const db = await lerDB();
-  const proposta = db.propostas.find((p) => p.slug === slug);
-  if (!proposta) return null;
-  if (proposta.status !== "aprovada") {
-    proposta.status = "aprovada";
-    proposta.aprovacao = { em: new Date().toISOString(), por: por.trim() };
-    proposta.atualizadoEm = new Date().toISOString();
-    await gravarDB(db);
-  }
-  return proposta;
-}
-
-export async function salvarStudio(studio: Studio): Promise<Studio> {
-  const db = await lerDB();
-  db.studio = { ...db.studio, ...studio };
-  await gravarDB(db);
-  return db.studio;
-}
+/* ---------- midia (fotos da equipe) ---------- */
 
 const EXTENSOES: Record<string, string> = {
   "image/webp": "webp",
@@ -213,7 +497,7 @@ export async function salvarMidia(bytes: ArrayBuffer, mime: string): Promise<str
   if (!ext) throw new Error("Formato de imagem não suportado.");
   const nome = `${randomUUID()}.${ext}`;
 
-  if (usaBlob()) {
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
     await put(`media/${nome}`, Buffer.from(bytes), {
       access: "private",
       addRandomSuffix: false,
@@ -231,22 +515,15 @@ export async function salvarMidia(bytes: ArrayBuffer, mime: string): Promise<str
 export async function lerMidia(nome: string) {
   if (!/^[a-z0-9-]+\.(webp|jpg|png)$/i.test(nome)) return null;
 
-  if (usaBlob()) {
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
     const result = await get(`media/${nome}`, { access: "private" });
     if (!result || result.statusCode !== 200 || !result.stream) return null;
-    return {
-      stream: result.stream,
-      contentType: result.blob.contentType || "image/webp",
-    };
+    return { stream: result.stream, contentType: result.blob.contentType || "image/webp" };
   }
 
   try {
     const data = await fs.readFile(path.join(MEDIA_DIR, nome));
-    const contentType = nome.endsWith(".png")
-      ? "image/png"
-      : nome.endsWith(".jpg")
-        ? "image/jpeg"
-        : "image/webp";
+    const contentType = nome.endsWith(".png") ? "image/png" : nome.endsWith(".jpg") ? "image/jpeg" : "image/webp";
     return { stream: data, contentType };
   } catch {
     return null;
@@ -256,7 +533,7 @@ export async function lerMidia(nome: string) {
 export async function removerMidia(nome: string) {
   if (!/^[a-z0-9-]+\.(webp|jpg|png)$/i.test(nome)) return;
   try {
-    if (usaBlob()) {
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
       await del(`media/${nome}`);
     } else {
       await fs.unlink(path.join(MEDIA_DIR, nome));

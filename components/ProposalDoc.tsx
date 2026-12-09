@@ -3,6 +3,11 @@ import { brl, totalDasLinhas, valorDoSinal } from "@/lib/money";
 import { pontoDate } from "@/lib/dates";
 import { textoPagamento } from "@/lib/defaults";
 
+const TEXTO_ALTERACOES = [
+  "1 rodada de ajustes inclusa: todos os ajustes enviados juntos, numa única mensagem. Cada rodada extra: R$ 100.",
+  "Dica: assista com calma e mande tudo de uma vez. Assim o vídeo fica do jeito que você quer, sem vai e volta.",
+];
+
 export function ProposalDoc({ p, studio }: { p: Proposta; studio: Studio }) {
   const total = totalDasLinhas(p.linhas);
   const sinal = valorDoSinal(p.linhas, p.sinalPct);
@@ -105,8 +110,16 @@ export function ProposalDoc({ p, studio }: { p: Proposta; studio: Studio }) {
           <section className="doc-card doc-card--alteracoes">
             <h2 className="doc-pill">Alterações</h2>
             <div className="doc-texto">
-              {studio.alteracoes.split("\n").map((linha, indice) => (
-                <p key={indice}>{linha}</p>
+              {TEXTO_ALTERACOES.map((linha, indice) => (
+                <p key={indice}>
+                  {indice === 0 ? (
+                    <>
+                      <strong>1 rodada de ajustes inclusa:</strong> {linha.slice(28)}
+                    </>
+                  ) : (
+                    linha
+                  )}
+                </p>
               ))}
             </div>
           </section>

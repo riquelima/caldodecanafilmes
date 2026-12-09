@@ -1,6 +1,7 @@
 /* ============================================================
    Documento A4 — Proposta Caldo de Cana Filmes
-   Medidas tiradas do modelo aprovado (A4 794 × 1123 px)
+   Réplica exata do modelo: geometria extraída do PDF
+   (página 794 × 1123 px; todas as medidas em px)
    ============================================================ */
 
 @font-face {
@@ -8,28 +9,28 @@
   src: url("/fonts/barlow-condensed-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: "Barlow Condensed";
   src: url("/fonts/barlow-condensed-500.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: "Barlow Condensed";
   src: url("/fonts/barlow-condensed-600.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: "Barlow Condensed";
   src: url("/fonts/barlow-condensed-700.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: "Source Serif 4";
@@ -48,7 +49,6 @@
 
 .doc {
   --verde: #1c6f45;
-  --verde-escuro: #145233;
   --creme: #fff0d4;
   --laranja: #f89432;
   --amarelo: #f3e3a8;
@@ -59,15 +59,13 @@
   flex-direction: column;
   width: 794px;
   min-height: 1123px;
-  padding: 0 47px;
+  padding: 0 48px;
   background: #fff;
   color: var(--verde);
-  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
-  font-size: 11px;
-  line-height: 1.48;
-  font-variant-ligatures: common-ligatures;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
   -webkit-font-smoothing: antialiased;
-  text-rendering: geometricPrecision;
 }
 
 .doc *,
@@ -76,7 +74,7 @@
   box-sizing: border-box;
 }
 
-.doc p {
+:where(.doc) p {
   margin: 0;
 }
 
@@ -85,92 +83,80 @@
 .doc-topo {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 23px;
 }
 
 .doc-id {
-  width: 290px;
   flex: 0 0 290px;
-  margin: 2px 0 0 24px;
-  padding: 21px 20px 18px;
-  border-radius: 6px 6px 14px 14px;
+  height: 108px;
+  padding: 13px 14px 0 24px;
+  border-radius: 4px 4px 14px 14px;
   background: var(--verde);
   color: var(--creme);
-  text-align: center;
 }
 
 .doc-id__titulo {
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 22px;
+  line-height: 24px;
   font-weight: 600;
-  font-size: 20px;
-  line-height: 1.1;
-  letter-spacing: 0.135em;
+  letter-spacing: 0.128em;
   text-transform: uppercase;
+  text-align: center;
   white-space: nowrap;
 }
 
 .doc-id__meta {
-  margin-top: 13px;
-  padding-left: 4px;
-  text-align: left;
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 500;
-  font-size: 9.2px;
-  line-height: 1.7;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.121em;
   text-transform: uppercase;
-}
-
-.doc-id__meta span {
-  opacity: 0.82;
 }
 
 .doc-marca {
   flex: 1;
   min-width: 0;
-  padding-top: 10px;
+  padding-top: 12px;
 }
 
 .doc-marca__linha {
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
 .doc-marca__copo {
-  width: 42px;
-  height: auto;
+  width: 43px;
+  height: 76px;
   display: block;
-  mix-blend-mode: multiply;
+  object-fit: contain;
 }
 
 .doc-marca__divisor {
   width: 2px;
-  height: 54px;
+  height: 60px;
+  margin-left: 10px;
   background: var(--verde);
   flex: 0 0 2px;
 }
 
 .doc-marca__nome {
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  margin-left: 10px;
+  font-size: 27px;
+  line-height: 30px;
   font-weight: 500;
-  font-size: 25px;
-  line-height: 1;
-  letter-spacing: 0.185em;
+  letter-spacing: 0.141em;
   text-transform: uppercase;
   color: var(--verde);
   white-space: nowrap;
-  margin-left: 4px;
 }
 
 .doc-marca__tagline {
   margin-top: 10px;
-  padding-left: 68px;
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 12px;
+  line-height: 13px;
   font-weight: 600;
-  font-size: 8.2px;
-  line-height: 1.3;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.204em;
   text-transform: uppercase;
   color: var(--laranja);
   white-space: nowrap;
@@ -180,69 +166,58 @@
 
 .doc-hero {
   display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-top: 20px;
-  padding: 20px 28px 18px;
+  align-items: flex-start;
+  margin-top: 18px;
+  padding: 18px 22px 12px 22px;
   border: 1.5px solid var(--laranja);
-  border-radius: 12px;
+  border-radius: 14px;
   background: #fff;
 }
 
 .doc-hero__esq {
-  flex: 0 0 246px;
+  flex: 0 0 226px;
+  padding-top: 4px;
 }
 
-.doc-tipo {
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 1.02;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
-}
-
+.doc-tipo,
 .doc-cliente {
-  margin-top: 2px;
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-  font-weight: 700;
   font-size: 21px;
-  line-height: 1.04;
-  letter-spacing: 0.005em;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
 .doc-projeto {
-  margin-top: 4px;
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-  font-weight: 500;
-  font-size: 13px;
-  line-height: 1.2;
-  letter-spacing: 0.06em;
+  font-size: 21px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  opacity: 0.85;
 }
 
 .doc-hero__regua {
   flex: 0 0 2px;
   align-self: stretch;
-  min-height: 110px;
+  min-height: 105px;
+  margin-top: -2px;
   background: var(--verde);
 }
 
 .doc-hero__dir {
   flex: 1;
   min-width: 0;
-  font-size: 10.9px;
-  line-height: 1.45;
+  margin-left: 20px;
+  font-size: 14.5px;
+  line-height: 20px;
 }
 
 .doc-hero__dir p + p {
-  margin-top: 9px;
+  margin-top: 5px;
 }
 
 .doc-hero__dir strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* ---------- colunas ---------- */
@@ -250,8 +225,8 @@
 .doc-colunas {
   display: flex;
   align-items: flex-start;
-  gap: 18px;
-  margin-top: 24px;
+  gap: 19px;
+  margin-top: 25px;
 }
 
 .doc-coluna {
@@ -259,29 +234,29 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 24.5px;
 }
 
 .doc-card {
   position: relative;
-  padding: 19px 20px 15px;
+  padding: 38px 18px 11px;
   border: 1.5px solid var(--laranja);
-  border-radius: 12px;
+  border-radius: 14px;
   background: #fff;
 }
 
 .doc-pill {
   display: table;
-  margin: -33px auto 11px;
-  padding: 6px 22px 5px;
+  margin: -51px auto 9px;
+  padding: 0 37px;
+  height: 28px;
   border-radius: 999px;
   background: var(--verde);
   color: var(--creme);
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-  font-weight: 600;
-  font-size: 11px;
-  line-height: 1.2;
-  letter-spacing: 0.21em;
+  font-size: 15px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -290,42 +265,43 @@
   background: #fff;
   color: var(--verde);
   border: 1px solid var(--laranja);
-  padding: 6px 22px 5px;
+  font-weight: 700;
+  line-height: 25px;
 }
 
 /* sobre */
 
 .doc-card--sobre .doc-sobre {
   text-align: justify;
-  text-indent: 1.6em;
-  font-size: 10.8px;
-  line-height: 1.46;
-  hyphens: none;
+  text-indent: 20px;
+  line-height: 18.7px;
+  word-spacing: 0.8px;
 }
 
 .doc-instagram {
-  margin-top: 8px;
-  font-size: 10.8px;
-}
-
-.doc-instagram strong {
-  font-weight: 700;
+  margin-top: 7px;
+  line-height: 18.7px;
+  font-weight: 600;
 }
 
 .doc-equipe-intro {
-  margin-top: 10px;
-  font-size: 10.8px;
+  margin-top: 8px;
+  line-height: 18.7px;
 }
 
 .doc-equipe {
   display: flex;
   justify-content: center;
-  gap: 15px;
-  margin-top: 9px;
+  gap: 63px;
+  margin-top: 8px;
+}
+
+.doc-equipe--3 {
+  gap: 19px;
 }
 
 .doc-pessoa {
-  width: 86px;
+  width: 88px;
   text-align: center;
 }
 
@@ -333,70 +309,64 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 86px;
-  height: 112px;
-  border: 2px solid var(--laranja);
-  border-radius: 7px;
+  width: 88px;
+  height: 106px;
+  padding: 5px;
+  border-radius: 8px;
   overflow: hidden;
-  background: var(--creme);
-  color: var(--verde);
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  background: var(--tinta);
+  color: var(--creme);
   font-size: 30px;
   font-weight: 600;
 }
 
 .doc-pessoa__foto img {
-  width: 100%;
-  height: 100%;
+  width: 78px;
+  height: 96px;
   object-fit: cover;
   display: block;
 }
 
 .doc-pessoa__nome {
-  margin-top: 5px;
-  font-size: 9px;
-  line-height: 1.25;
-  font-weight: 600;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 14px;
 }
 
 .doc-pessoa__funcao {
-  font-size: 8.5px;
-  line-height: 1.25;
-  opacity: 0.85;
+  font-size: 12px;
+  line-height: 14px;
 }
 
 .doc-nota {
-  margin-top: 7px;
-  font-size: 8.3px;
-  line-height: 1.35;
-  opacity: 0.8;
+  margin-top: 9px;
+  font-size: 10.5px;
+  line-height: 12px;
+  color: var(--verde);
 }
 
-/* alterações */
+/* alterações (texto fixo do modelo) */
 
-.doc-card--alteracoes .doc-texto {
-  font-size: 10.6px;
-  line-height: 1.46;
+.doc-texto {
+  line-height: 18.9px;
 }
 
 .doc-texto p + p {
-  margin-top: 7px;
+  margin-top: 5px;
 }
 
 .doc-texto strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* investimento */
 
 .doc-total {
-  margin: 2px 0 10px;
+  margin: 0 0 6px;
   text-align: center;
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-  font-weight: 700;
   font-size: 34px;
-  line-height: 1;
-  letter-spacing: 0.01em;
+  line-height: 34px;
+  font-weight: 700;
 }
 
 .doc-linhas {
@@ -409,19 +379,18 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  padding: 2px 0;
-  font-size: 10.2px;
-  line-height: 1.36;
+  gap: 10px;
+  height: 21px;
+  font-size: 13px;
+  line-height: 21px;
 }
 
 .doc-linhas em {
   font-style: normal;
-  opacity: 0.92;
 }
 
 .doc-linhas strong {
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -429,13 +398,15 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  margin: 8px 0 7px;
-  padding: 6px 10px 5px;
-  border-radius: 5px;
+  gap: 10px;
+  margin: 5px 0 0;
+  padding: 0 8px;
+  height: 25px;
+  border-radius: 4px;
   background: var(--creme);
-  font-size: 10.6px;
-  font-weight: 600;
+  font-size: 14px;
+  line-height: 25px;
+  font-weight: 700;
 }
 
 .doc-sinal strong {
@@ -444,72 +415,87 @@
 }
 
 .doc-horaextra {
+  margin-top: 6px;
   text-align: center;
-  font-size: 9.8px;
-  opacity: 0.95;
+  font-size: 12.5px;
+  line-height: 14px;
 }
 
 .doc-subtitulo {
-  margin: 11px 0 5px;
+  margin: 10px 0 0;
   text-align: center;
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 12.5px;
+  line-height: 13px;
   font-weight: 600;
-  font-size: 10px;
-  line-height: 1.2;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .doc-servicos {
-  margin: 0;
-  padding-left: 14px;
-  font-size: 9.8px;
-  line-height: 1.38;
+  margin: 7px 0 0;
+  padding: 0 0 0 20px;
+  list-style: none;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .doc-servicos li {
-  padding-left: 2px;
+  position: relative;
+  padding-left: 0;
 }
 
-.doc-servicos li::marker {
-  color: var(--verde);
-  font-size: 0.9em;
+.doc-servicos li::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--verde);
 }
 
 /* pagamento */
 
+.doc-card--investimento {
+  padding-bottom: 12px;
+}
+
 .doc-card--pagamento {
-  padding: 17px 20px 15px;
+  margin-top: 0;
+  padding: 29px 18px 26px;
   border: none;
+  border-radius: 14px;
   background: var(--verde);
   color: var(--creme);
-  border-radius: 12px;
 }
 
 .doc-card--pagamento .doc-pill {
-  margin-top: -31px;
+  margin: -43.5px auto 10.5px;
 }
 
 .doc-card--pagamento p {
-  font-size: 10.6px;
-  line-height: 1.44;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .doc-card--pagamento .doc-subtitulo {
-  margin: 10px 0 3px;
+  margin-top: 8px;
   text-align: left;
   color: var(--amarelo);
-  font-size: 9.8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.106em;
 }
 
 /* cronograma */
 
 .doc-crono {
   position: relative;
-  margin-top: 31px;
-  padding: 24px 20px 16px;
+  margin-top: 24px;
+  padding: 24px 20px 11px;
   border: 1.5px solid var(--laranja);
-  border-radius: 12px;
+  border-radius: 14px;
   background: #fff;
   text-align: center;
 }
@@ -538,95 +524,85 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
 }
 
 .doc-crono__data {
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 16px;
+  line-height: 20px;
   font-weight: 700;
-  font-size: 14.5px;
-  line-height: 1.1;
   letter-spacing: 0.02em;
 }
 
 .doc-crono__label {
-  font-size: 9.8px;
-  line-height: 1.3;
-}
-
-.doc-crono__seta {
-  display: none;
+  font-size: 12.5px;
+  line-height: 13px;
 }
 
 /* caixas */
 
 .doc-caixas {
   display: flex;
-  gap: 18px;
-  margin-top: 16px;
+  gap: 17.5px;
+  margin-top: 14px;
 }
 
 .doc-caixa {
   flex: 1;
   min-width: 0;
-  padding: 11px 16px 13px;
-  border-radius: 11px;
+  padding: 12px 15px 9px 15.5px;
+  border-radius: 10px;
   background: var(--creme);
 }
 
 .doc-caixa h3 {
-  margin: 0 0 4px;
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-  font-weight: 600;
-  font-size: 10.4px;
-  letter-spacing: 0.16em;
+  margin: 0;
+  font-size: 13px;
+  line-height: 13px;
+  font-weight: 700;
+  letter-spacing: 0.104em;
   text-transform: uppercase;
 }
 
 .doc-caixa p {
-  font-size: 10.4px;
-  line-height: 1.38;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 17px;
 }
 
 .doc-caixa strong {
   font-weight: 700;
-  color: var(--verde);
 }
 
 /* validade + rodapé */
 
 .doc-validade {
-  margin-top: 14px;
+  margin-top: 12.5px;
   text-align: center;
-  font-size: 10.2px;
-  line-height: 1.4;
-}
-
-.doc-validade strong {
-  font-weight: 700;
+  font-size: 12px;
+  line-height: 13px;
 }
 
 .doc-rodape {
   margin-top: auto;
-  padding-top: 16px;
+  padding-top: 62px;
+}
+
+.doc-rodape p {
+  padding-top: 11px;
   border-top: 1px solid var(--laranja);
   text-align: center;
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 12px;
+  line-height: 12px;
   font-weight: 600;
-  font-size: 9.2px;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.207em;
   text-transform: uppercase;
   color: var(--verde);
 }
 
-.doc-rodape p {
-  padding-bottom: 11px;
-}
-
 .doc-faixa {
   display: flex;
-  margin: 0 -47px;
-  height: 20px;
+  margin: 10px -48px 0;
+  height: 18px;
 }
 
 .doc-faixa i {
@@ -681,23 +657,10 @@
     min-height: 297mm;
     box-shadow: none !important;
     margin: 0 !important;
-    page-break-after: avoid;
   }
 
-  .doc-faixa {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .doc-card,
-  .doc-hero,
-  .doc-crono,
-  .doc-card--pagamento,
-  .doc-pill,
-  .doc-sinal,
-  .doc-caixa,
-  .doc-id,
-  .doc-faixa i {
+  .doc,
+  .doc * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

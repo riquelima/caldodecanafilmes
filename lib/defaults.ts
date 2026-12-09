@@ -19,8 +19,6 @@ export const STUDIO_PADRAO: Studio = {
   rodape:
     "Barretinho - DOP da CaldiCana | (81) 99724.4984 | caldodecanafilmes@gmail.com",
   pix: "",
-  alteracoes:
-    "1 rodada de ajustes inclusa: todos os ajustes enviados juntos, numa única mensagem. Cada rodada extra: R$ 100.\nDica: assista com calma e mande tudo de uma vez. Assim o vídeo fica do jeito que você quer, sem vai e volta.",
   cancelamento:
     "Em caso de cancelamento, o sinal não é devolvido. Remarcação conforme a agenda da equipe.",
   pagamentoNota: "Pix ou transferência bancária. Se precisar, emitimos nota fiscal.",
