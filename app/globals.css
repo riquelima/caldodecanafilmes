@@ -36,6 +36,11 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* app travado no mobile: sem zoom, sem arrastar para o lado */
+  touch-action: pan-y;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 body {
@@ -48,6 +53,9 @@ body {
   line-height: 1.5;
   font-variant-ligatures: common-ligatures;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior: none;
 }
 
 h1,
@@ -805,6 +813,7 @@ img {
   margin: 12px -18px 0;
   padding: 2px 18px 4px;
   overflow-x: auto;
+  touch-action: pan-x;
   scrollbar-width: none;
 }
 
@@ -1214,6 +1223,7 @@ img {
   margin: 0 auto;
   padding: 12px 18px 2px;
   overflow-x: auto;
+  touch-action: pan-x;
   scrollbar-width: none;
 }
 
@@ -1940,6 +1950,12 @@ img {
   padding: 16px 8px 0;
 }
 
+.print-folha .doc-preview {
+  width: min(794px, 100%);
+  background: transparent;
+  box-shadow: none;
+}
+
 .print-folha .doc {
   flex: 0 0 794px;
   box-shadow: var(--sombra-alta);
@@ -2397,11 +2413,9 @@ img {
 @keyframes tela-entra {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.995);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
@@ -2853,19 +2867,21 @@ html {
   display: flex;
   gap: 3px;
   padding: 6px;
-  border-radius: 24px;
+  border-radius: 26px;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.82) 0%,
     rgba(255, 240, 212, 0.62) 52%,
-    rgba(243, 227, 168, 0.5) 100%
+    rgba(243, 227, 168, 0.48) 100%
   );
-  backdrop-filter: blur(22px) saturate(1.7);
-  -webkit-backdrop-filter: blur(22px) saturate(1.7);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.9),
-    0 18px 40px -22px rgba(31, 42, 36, 0.6);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.75),
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(28, 111, 69, 0.06),
+    0 20px 44px -24px rgba(31, 42, 36, 0.65);
+  transform: translateZ(0);
 }
 
 .nav-inferior__item {

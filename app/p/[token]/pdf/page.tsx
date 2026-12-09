@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { estaAutenticado } from "@/lib/auth";
 import { obterProposta, obterStudio } from "@/lib/store";
 import { ProposalDoc } from "@/components/ProposalDoc";
+import { DocPreview } from "@/components/DocPreview";
 import { AutoPrint, Imprimir } from "@/components/Imprimir";
 import { ArrowLeft } from "@/components/Icons";
 
@@ -38,7 +39,9 @@ export default async function PdfPage({
       </div>
 
       <div className="print-folha">
-        <ProposalDoc p={proposta} studio={studio} />
+        <DocPreview>
+          <ProposalDoc p={proposta} studio={studio} />
+        </DocPreview>
       </div>
 
       <p className="print-dica">

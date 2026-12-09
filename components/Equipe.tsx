@@ -13,7 +13,6 @@ import {
 } from "@/app/actions/propostas";
 import { Check, Plus, Settings, Trash } from "@/components/Icons";
 import { Marca } from "@/components/Marca";
-import { NavInferior } from "@/components/NavInferior";
 
 type Estado = "parado" | "salvando" | "salvo" | "erro";
 
@@ -332,8 +331,6 @@ export function Equipe({
           diária, mais um dia, desconto) antes de fechar o total.
         </p>
       </main>
-
-      <NavInferior />
     </>
   );
 }

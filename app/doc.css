@@ -636,6 +636,7 @@
     background: #fff !important;
     margin: 0 !important;
     padding: 0 !important;
+    overflow: visible !important;
   }
 
   .print-barra,
@@ -650,6 +651,19 @@
     margin: 0 !important;
     background: #fff !important;
     display: block !important;
+  }
+
+  /* o preview escala o A4 na tela; no papel ele volta ao tamanho real */
+  .doc-preview {
+    height: auto !important;
+    overflow: visible !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  .doc-preview__folha {
+    width: auto !important;
+    transform: none !important;
   }
 
   .doc {

@@ -13,6 +13,10 @@ const ITENS = [
 export function NavInferior() {
   const caminho = usePathname();
 
+  // telas com barra de ação própria no pé (editor, ajustes) não mostram as abas
+  const esconder = caminho.startsWith("/propostas/") || caminho.startsWith("/ajustes");
+  if (esconder) return null;
+
   return (
     <nav className="nav-inferior" aria-label="Navegação principal">
       {ITENS.map(({ href, rotulo, Icone }) => {

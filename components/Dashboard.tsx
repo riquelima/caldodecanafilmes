@@ -9,7 +9,6 @@ import { Duplicate, Search, Settings, Trash } from "@/components/Icons";
 import { Marca } from "@/components/Marca";
 import { BotaoNova } from "@/components/BotaoNova";
 import { BannerInstalar } from "@/components/BannerInstalar";
-import { NavInferior } from "@/components/NavInferior";
 import {
   duplicarPropostaAction,
   excluirPropostaAction,
@@ -347,8 +346,6 @@ export function Dashboard({
           <div className="lista">{filtradas.map(renderProposta)}</div>
         )}
       </main>
-
-      <NavInferior />
 
       <footer className="rodape-app">
         <span>{studio.tagline}</span>
