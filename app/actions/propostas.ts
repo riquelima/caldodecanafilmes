@@ -36,8 +36,8 @@ export async function salvarPropostaAction(entrada: Proposta) {
   const proposta = await salvarProposta(entrada.slug, entrada);
   if (!proposta) return { ok: false as const, erro: "Proposta não encontrada." };
   revalidatePath("/");
-  revalidatePath(`/propostas/${proposta.slug}`);
-  revalidatePath(`/p/${proposta.slug}`);
+  revalidatePath(`/propostas/${entrada.slug}`);
+  revalidatePath(`/p/${entrada.slug}`);
   return { ok: true as const, atualizadoEm: proposta.atualizadoEm };
 }
 

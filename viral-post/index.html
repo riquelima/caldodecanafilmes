@@ -1,0 +1,169 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-variables='[
+    {"id":"handle","type":"string","label":"Instagram","default":"@caldodecanafilmes"},
+    {"id":"telefone","type":"string","label":"Telefone","default":"(81) 99724.4984"},
+    {"id":"total","type":"string","label":"Valor de exemplo","default":"4.800"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+        background: #0e3521;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="22"
+      data-width="1080"
+      data-height="1350"
+    >
+      <div
+        id="b1"
+        data-composition-id="b1"
+        data-composition-src="compositions/b1-gancho.html"
+        data-start="0"
+        data-duration="3.4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1350"
+      ></div>
+      <div
+        id="b2"
+        data-composition-id="b2"
+        data-composition-src="compositions/b2-problema.html"
+        data-start="3.4"
+        data-duration="3.6"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1350"
+      ></div>
+      <div
+        id="b3"
+        data-composition-id="b3"
+        data-composition-src="compositions/b3-investimento.html"
+        data-start="7.0"
+        data-duration="3.6"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1350"
+      ></div>
+      <div
+        id="b4"
+        data-composition-id="b4"
+        data-composition-src="compositions/b4-time.html"
+        data-start="10.6"
+        data-duration="3.4"
+        data-track-index="4"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1350"
+      ></div>
+      <div
+        id="b5"
+        data-composition-id="b5"
+        data-composition-src="compositions/b5-cronograma.html"
+        data-start="14.0"
+        data-duration="3.2"
+        data-track-index="5"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1350"
+      ></div>
+      <div
+        id="b6"
+        data-composition-id="b6"
+        data-composition-src="compositions/b6-cta.html"
+        data-start="17.2"
+        data-duration="4.8"
+        data-track-index="6"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1350"
+      ></div>
+    </div>
+
+    <audio
+      id="trilha"
+      class="clip"
+      src="assets/audio/tensao.mp3"
+      data-start="0"
+      data-duration="22"
+      data-volume="0.18"
+      data-fade-in="0.6"
+      data-fade-out="1.6"
+      data-track-index="11"
+    ></audio>
+    <audio
+      id="sfx-slam"
+      class="clip"
+      src="assets/audio/slam.mp3"
+      data-start="0.12"
+      data-duration="1.2"
+      data-volume="0.35"
+      data-track-index="12"
+    ></audio>
+    <audio
+      id="sfx-whoosh-1"
+      class="clip"
+      src="assets/audio/whoosh.wav"
+      data-start="3.15"
+      data-duration="0.8"
+      data-volume="0.4"
+      data-track-index="13"
+    ></audio>
+    <audio
+      id="sfx-kaching"
+      class="clip"
+      src="assets/audio/kaching.mp3"
+      data-start="7.05"
+      data-duration="1.2"
+      data-volume="0.35"
+      data-track-index="14"
+    ></audio>
+    <audio
+      id="sfx-whoosh-2"
+      class="clip"
+      src="assets/audio/whoosh.wav"
+      data-start="10.45"
+      data-duration="0.8"
+      data-volume="0.35"
+      data-track-index="15"
+    ></audio>
+    <audio
+      id="sfx-bell"
+      class="clip"
+      src="assets/audio/bell.mp3"
+      data-start="19.55"
+      data-duration="1.6"
+      data-volume="0.3"
+      data-track-index="16"
+    ></audio>
+
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

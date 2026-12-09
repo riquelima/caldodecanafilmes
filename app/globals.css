@@ -2964,6 +2964,77 @@ textarea {
   border-radius: var(--r);
 }
 
+/* ---------- abrindo proposta ---------- */
+
+.abrindo {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--papel);
+  animation: abrindo-entra 0.25s ease;
+}
+
+.abrindo__marca {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--creme);
+  border: 1px solid var(--linha);
+}
+
+.abrindo p {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--verde);
+}
+
+.abrindo__barra {
+  display: block;
+  width: min(210px, 52vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(28, 111, 69, 0.14);
+  overflow: hidden;
+}
+
+.abrindo__barra i {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--laranja);
+  animation: abrindo-barra 1s ease-in-out infinite;
+}
+
+@keyframes abrindo-barra {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+
+@keyframes abrindo-entra {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* ---------- abas (pager horizontal entre as telas da navbar) ---------- */
 
 .abas {

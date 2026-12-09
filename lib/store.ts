@@ -177,47 +177,63 @@ export async function obterStudio(): Promise<Studio> {
 
 /* ---------- escrita ---------- */
 
-async function gravarFilhos(id: string, p: Proposta): Promise<void> {
-  for (const tabela of ["caldo_proposta_linhas", "caldo_proposta_servicos", "caldo_proposta_cronograma", "caldo_proposta_equipe"]) {
-    await api(`${tabela}?proposta_id=eq.${id}`, { method: "DELETE" });
+async function gravarFilhos(id: string, p: Proposta, limpar = true): Promise<void> {
+  if (limpar) {
+    await Promise.all(
+      ["caldo_proposta_linhas", "caldo_proposta_servicos", "caldo_proposta_cronograma", "caldo_proposta_equipe"].map(
+        (tabela) => api(`${tabela}?proposta_id=eq.${id}`, { method: "DELETE" }),
+      ),
+    );
   }
 
+  const insercoes: Promise<Response>[] = [];
   if (p.linhas.length) {
-    await api("caldo_proposta_linhas", {
-      method: "POST",
-      body: JSON.stringify(
-        p.linhas.map((l, i) => ({ id: l.id, proposta_id: id, ordem: i, label: l.label, detalhe: l.detalhe, valor: l.valor })),
-      ),
-    });
+    insercoes.push(
+      api("caldo_proposta_linhas", {
+        method: "POST",
+        body: JSON.stringify(
+          p.linhas.map((l, i) => ({ id: l.id, proposta_id: id, ordem: i, label: l.label, detalhe: l.detalhe, valor: l.valor })),
+        ),
+      }),
+    );
   }
   if (p.servicos.length) {
-    await api("caldo_proposta_servicos", {
-      method: "POST",
-      body: JSON.stringify(p.servicos.map((texto, i) => ({ proposta_id: id, ordem: i, texto }))),
-    });
+    insercoes.push(
+      api("caldo_proposta_servicos", {
+        method: "POST",
+        body: JSON.stringify(p.servicos.map((texto, i) => ({ proposta_id: id, ordem: i, texto }))),
+      }),
+    );
   }
   if (p.cronograma.length) {
-    await api("caldo_proposta_cronograma", {
-      method: "POST",
-      body: JSON.stringify(
-        p.cronograma.map((e, i) => ({ id: e.id, proposta_id: id, ordem: i, etapa: e.label, data: e.data || null })),
-      ),
-    });
+    insercoes.push(
+      api("caldo_proposta_cronograma", {
+        method: "POST",
+        body: JSON.stringify(
+          p.cronograma.map((e, i) => ({ id: e.id, proposta_id: id, ordem: i, etapa: e.label, data: e.data || null })),
+        ),
+      }),
+    );
   }
   if (p.equipe.length) {
-    await api("caldo_proposta_equipe", {
-      method: "POST",
-      body: JSON.stringify(
-        p.equipe.map((e, i) => ({ id: e.id, proposta_id: id, ordem: i, nome: e.nome, pronomes: e.pronomes, funcao: e.funcao, foto: e.foto })),
-      ),
-    });
+    insercoes.push(
+      api("caldo_proposta_equipe", {
+        method: "POST",
+        body: JSON.stringify(
+          p.equipe.map((e, i) => ({ id: e.id, proposta_id: id, ordem: i, nome: e.nome, pronomes: e.pronomes, funcao: e.funcao, foto: e.foto })),
+        ),
+      }),
+    );
   }
+  await Promise.all(insercoes);
 }
 
 async function inserirProposta(p: Proposta, slug = p.slug): Promise<void> {
-  await api("caldo_propostas", {
+  const id = randomUUID();
+  const r = await api("caldo_propostas", {
     method: "POST",
     body: JSON.stringify({
+      id,
       slug,
       numero: p.numero,
       status: p.status,
@@ -240,7 +256,11 @@ async function inserirProposta(p: Proposta, slug = p.slug): Promise<void> {
       aprovada_em: p.aprovacao?.em || null,
     }),
   });
-  await gravarFilhos(slug ? (await idDe(slug))! : "", p);
+  if (!r.ok) {
+    console.error("[store] inserir", r.status, await r.text());
+    throw new Error("Não foi possível criar a proposta.");
+  }
+  await gravarFilhos(id, p, false);
 }
 
 async function idDe(slug: string): Promise<string | null> {
@@ -258,15 +278,20 @@ export async function criarRascunho(): Promise<Proposta> {
     return proposta;
   }
   await migrarDeBlob();
-  const rs = await selecionar("caldo_propostas?select=numero");
+  const [rs, studio] = await Promise.all([
+    selecionar("caldo_propostas?select=numero"),
+    obterStudio(),
+  ]);
   const numero = proximoNumero(rs.map((r) => r.numero));
-  const studio = await obterStudio();
   const proposta = criarProposta(numero, studio);
   await inserirProposta(proposta, proposta.slug);
   return proposta;
 }
 
-export async function salvarProposta(slug: string, entrada: Proposta): Promise<Proposta | null> {
+export async function salvarProposta(
+  slug: string,
+  entrada: Proposta,
+): Promise<{ atualizadoEm: string } | null> {
   if (!usaBanco()) {
     const db = await lerDB();
     const indice = db.propostas.findIndex((p) => p.slug === slug);
@@ -283,12 +308,13 @@ export async function salvarProposta(slug: string, entrada: Proposta): Promise<P
     };
     db.propostas[indice] = atualizada;
     await gravarDB(db);
-    return atualizada;
+    return { atualizadoEm: atualizada.atualizadoEm };
   }
 
   const id = await idDe(slug);
   if (!id) return null;
 
+  const agora = new Date().toISOString();
   const r = await api(`caldo_propostas?id=eq.${id}`, {
     method: "PATCH",
     body: JSON.stringify({
@@ -306,7 +332,7 @@ export async function salvarProposta(slug: string, entrada: Proposta): Promise<P
       parcelas: entrada.parcelas ?? "",
       pagamento_quando: entrada.pagamentoQuando ?? "",
       pix: entrada.pix ?? "",
-      atualizado_em: new Date().toISOString(),
+      atualizado_em: agora,
     }),
   });
   if (!r.ok) {
@@ -315,7 +341,7 @@ export async function salvarProposta(slug: string, entrada: Proposta): Promise<P
   }
 
   await gravarFilhos(id, entrada);
-  return obterProposta(slug);
+  return { atualizadoEm: agora };
 }
 
 export async function excluirProposta(slug: string): Promise<boolean> {
