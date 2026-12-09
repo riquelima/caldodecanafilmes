@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Modelos de proposta · Caldo de Cana Filmes</title>
+<style>
+  @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-500.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-400-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+  :root { --verde: #1c6f45; --creme: #fff0d4; --laranja: #f89432; --tinta: #1f2a24; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--creme); color: var(--tinta); font-family: "Source Serif 4", serif;
+    min-height: 100vh; padding: 48px 24px 64px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 20px; margin-bottom: 8px; }
+  header img { height: 64px; }
+  h1 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 44px; letter-spacing: 0.02em; text-transform: uppercase; line-height: 0.95; }
+  .sub { font-family: "Barlow Condensed", sans-serif; font-size: 16px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--verde); margin: 14px 0 34px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  a.card {
+    display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid rgba(31,42,36,.14);
+    border-radius: 10px; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease;
+  }
+  a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(31,42,36,.14); }
+  .thumb { height: 150px; display: flex; align-items: center; justify-content: center; font-family: "Barlow Condensed", sans-serif; font-size: 38px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .t1 { background: var(--creme); color: var(--verde); border-bottom: 1px solid rgba(31,42,36,.1); }
+  .t2 { background: #0e3521; color: var(--creme); }
+  .t2 span { color: var(--laranja); }
+  .t3 { background: #fff; color: var(--tinta); border-bottom: 1px solid rgba(31,42,36,.1); }
+  .t4 { background: var(--laranja); color: var(--tinta); }
+  .meta { padding: 14px 16px 16px; }
+  .meta h2 { font-family: "Barlow Condensed", sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .meta p { font-size: 14px; line-height: 1.4; margin-top: 4px; color: rgba(31,42,36,.75); }
+  .meta .tag { display: inline-block; margin-top: 10px; font-family: "Barlow Condensed", sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--verde); }
+  footer { margin-top: 40px; font-size: 14px; color: rgba(31,42,36,.7); }
+  footer b { font-family: "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="assets/marca.png" alt="Caldo de Cana Filmes" />
+      <div>
+        <h1>Modelos de proposta</h1>
+        <div class="sub">Caldo de Cana Filmes · A4 · Prontos para preencher e imprimir</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <a class="card" href="01-editorial.html">
+        <div class="thumb t1">Aa Editorial</div>
+        <div class="meta">
+          <h2>01 · Editorial</h2>
+          <p>O padrão da casa: creme, verde e laranja, serifada grande e blocos de cor.</p>
+          <span class="tag">Propostas completas</span>
+        </div>
+      </a>
+      <a class="card" href="02-cinema.html">
+        <div class="thumb t2"><span>Cinema</span></div>
+        <div class="meta">
+          <h2>02 · Cinema</h2>
+          <p>Cartaz de cinema: fundo verde profundo, caixa alta gigante e acentos laranja.</p>
+          <span class="tag">Ficção · curtas · festivais</span>
+        </div>
+      </a>
+      <a class="card" href="03-minimal.html">
+        <div class="thumb t3">Minimal</div>
+        <div class="meta">
+          <h2>03 · Minimal</h2>
+          <p>Grid suíço, muito branco, fios finos e numeração de seção. Discreto e direto.</p>
+          <span class="tag">Institucional · corporativo</span>
+        </div>
+      </a>
+      <a class="card" href="04-bloco.html">
+        <div class="thumb t4">Blocos</div>
+        <div class="meta">
+          <h2>04 · Blocos</h2>
+          <p>Cartões de cor, cantos arredondados e tipografia condensada. Energia de social.</p>
+          <span class="tag">Social · eventos · projetos rápidos</span>
+        </div>
+      </a>
+    </div>
+
+    <footer>
+      Abra qualquer modelo, troque os textos entre <b>[colchetes]</b> e imprima com
+      <b>Ctrl/Cmd + P</b> → margens “Nenhuma” → “Gráficos de plano de fundo”.
+    </footer>
+  </div>
+</body>
+</html>

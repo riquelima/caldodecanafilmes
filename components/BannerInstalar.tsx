@@ -8,6 +8,9 @@ type EventoInstalar = Event & { prompt: () => Promise<void>; userChoice: Promise
 type Plataforma = "android" | "iphone" | null;
 
 const CHAVE_RECUSA = "caldo:pwa:recusado";
+// guarda só na sessão: enquanto não instalar, o convite volta na próxima
+const guardarRecusa = () => sessionStorage.setItem(CHAVE_RECUSA, "1");
+const recusouAntes = () => sessionStorage.getItem(CHAVE_RECUSA) === "1";
 
 function detectar(): Plataforma {
   // teste manual (?pwa=android / ?pwa=ios) e detecção real
@@ -61,7 +64,7 @@ export function BannerInstalar() {
 
   useEffect(() => {
     const instaladoAgora = instalado();
-    const recusou = localStorage.getItem(CHAVE_RECUSA) === "1";
+    const recusou = recusouAntes();
     const plataformaDetectada = detectar();
     // no iPhone só o Safari consegue instalar como app; Chrome e
     // navegadores de dentro de outros apps abrem como aba
@@ -96,7 +99,7 @@ export function BannerInstalar() {
   const dispensar = () => {
     if (saindo) return;
     setSaindo(true);
-    localStorage.setItem(CHAVE_RECUSA, "1");
+    guardarRecusa();
     window.setTimeout(() => setVisivel(false), 260);
   };
 
@@ -107,7 +110,7 @@ export function BannerInstalar() {
       await evento.prompt();
       const escolha = await evento.userChoice;
       if (escolha.outcome === "accepted") {
-        localStorage.setItem(CHAVE_RECUSA, "1");
+        guardarRecusa();
         setVisivel(false);
       }
     } catch {

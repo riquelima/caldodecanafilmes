@@ -1,6 +1,8 @@
-const CACHE = "caldo-v3";
+// Só assets estáticos ficam em cache. Páginas e dados vão sempre à rede:
+// HTML velho em cache pode ser capturado na hora de "Adicionar à Tela de
+// Início" e o iPhone acaba criando um atalho que abre com a barra do Safari.
+const CACHE = "caldo-v4";
 const ESTATICOS = [
-  "/",
   "/assets/marca-caldo.png",
   "/fonts/barlow-condensed-400.woff2",
   "/fonts/barlow-condensed-500.woff2",
@@ -14,9 +16,7 @@ const ESTATICOS = [
 
 self.addEventListener("install", (evento) => {
   self.skipWaiting();
-  evento.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ESTATICOS)),
-  );
+  evento.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ESTATICOS)));
 });
 
 self.addEventListener("activate", (evento) => {
@@ -35,7 +35,15 @@ self.addEventListener("fetch", (evento) => {
   const url = new URL(pedido.url);
   if (url.origin !== self.location.origin) return;
 
-  // assets imutáveis: cache primeiro
+  // navegação, RSC e API: rede pura, sem cache
+  if (
+    pedido.mode === "navigate" ||
+    url.pathname.startsWith("/api/") ||
+    url.searchParams.has("_rsc")
+  ) {
+    return;
+  }
+
   if (
     url.pathname.startsWith("/_next/static") ||
     url.pathname.startsWith("/fonts/") ||
@@ -54,19 +62,5 @@ self.addEventListener("fetch", (evento) => {
           }),
       ),
     );
-    return;
   }
-
-  // páginas e dados: rede primeiro, cache de socorro
-  evento.respondWith(
-    fetch(pedido)
-      .then((resposta) => {
-        if (resposta.ok) {
-          const copia = resposta.clone();
-          caches.open(CACHE).then((cache) => cache.put(pedido, copia));
-        }
-        return resposta;
-      })
-      .catch(() => caches.match(pedido).then((salvo) => salvo || caches.match("/"))),
-  );
 });
