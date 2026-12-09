@@ -57,11 +57,16 @@ export function BannerInstalar() {
   const [saindo, setSaindo] = useState(false);
   const [evento, setEvento] = useState<EventoInstalar | null>(null);
   const [instalando, setInstalando] = useState(false);
+  const [safari, setSafari] = useState(true);
 
   useEffect(() => {
     const instaladoAgora = instalado();
     const recusou = localStorage.getItem(CHAVE_RECUSA) === "1";
     const plataformaDetectada = detectar();
+    // no iPhone só o Safari consegue instalar como app; Chrome e
+    // navegadores de dentro de outros apps abrem como aba
+    const ua = navigator.userAgent;
+    setSafari(!/CriOS|FxiOS|EdgiOS|OPiOS|Instagram|FBAN|FBAV|Line\\/|WhatsApp/.test(ua));
 
     setPlataforma(plataformaDetectada);
     if (!plataformaDetectada || instaladoAgora || recusou) return;
@@ -121,12 +126,18 @@ export function BannerInstalar() {
           <p>
             {evento
               ? "Abre na tela de início, cheio e sem navegador."
-              : "No menu do Chrome (⋮), toque em “Instalar aplicativo”."}
+              : "No Chrome: menu ⋮ → “Instalar aplicativo”. Não é “Adicionar à tela inicial”."}
           </p>
-        ) : (
+        ) : safari ? (
           <p>
             No Safari: toque em <Compartilhar /> e escolha{" "}
             <em>“Adicionar à Tela de Início”</em>.
+          </p>
+        ) : (
+          <p>
+            No iPhone só o Safari instala como app: abra{" "}
+            <em>caldicanapropostas.vercel.app</em> no Safari e toque em{" "}
+            <Compartilhar /> → <em>“Adicionar à Tela de Início”</em>.
           </p>
         )}
       </div>
