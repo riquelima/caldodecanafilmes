@@ -2964,6 +2964,27 @@ textarea {
   border-radius: var(--r);
 }
 
+/* ---------- abas (pager horizontal entre as telas da navbar) ---------- */
+
+.abas {
+  position: relative;
+  overflow-x: clip;
+  overflow-y: clip;
+}
+
+.abas__trilho {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  transition: transform 0.36s cubic-bezier(0.32, 0.72, 0.22, 1);
+}
+
+.aba {
+  flex: 0 0 100%;
+  min-width: 0;
+  align-self: flex-start;
+}
+
 /* ---------- navegação inferior (liquid glass) ---------- */
 
 .nav-inferior {

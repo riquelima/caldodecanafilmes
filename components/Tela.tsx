@@ -15,15 +15,21 @@ export function Tela({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const anterior = useRef(pathname);
   const [entra, setEntra] = useState(true);
-  const [movimento, setMovimento] = useState<"frente" | "tras" | "fade">("fade");
+  const [movimento, setMovimento] = useState<"frente" | "tras" | "fade" | "parado">("fade");
 
   useEffect(() => {
     const de = indiceAba(anterior.current);
     const para = indiceAba(pathname);
     anterior.current = pathname;
 
-    // deslize horizontal só entre as abas da navbar; nas outras telas, fade
-    setMovimento(de >= 0 && para >= 0 && de !== para ? (para > de ? "frente" : "tras") : "fade");
+    // entre as abas quem desliza é o pager (<Abas />); aqui não anima
+    if (de >= 0 && para >= 0) {
+      setMovimento("parado");
+      setEntra(true);
+      return;
+    }
+
+    setMovimento("fade");
     setEntra(false);
     const id = requestAnimationFrame(() => setEntra(true));
     return () => cancelAnimationFrame(id);

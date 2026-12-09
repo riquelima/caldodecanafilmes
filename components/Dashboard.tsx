@@ -5,7 +5,7 @@ import { useMemo, useState, useTransition } from "react";
 import type { Proposta, Studio } from "@/lib/types";
 import { brl, totalDasLinhas } from "@/lib/money";
 import { pontoDate } from "@/lib/dates";
-import { Duplicate, Search, Settings, Trash } from "@/components/Icons";
+import { Duplicate, Search, Trash } from "@/components/Icons";
 import { Marca } from "@/components/Marca";
 import { BotaoNova } from "@/components/BotaoNova";
 import { BannerInstalar } from "@/components/BannerInstalar";
@@ -14,7 +14,6 @@ import {
   excluirPropostaAction,
   marcarEnviadaAction,
 } from "@/app/actions/propostas";
-import { SplashInicio } from "@/components/Splash";
 
 type Filtro = "todas" | Proposta["status"];
 
@@ -121,12 +120,10 @@ function Cartao({
 export function Dashboard({
   propostas,
   studio,
-  bemVindo = false,
   modo = "inicio",
 }: {
   propostas: Proposta[];
   studio: Studio;
-  bemVindo?: boolean;
   modo?: "inicio" | "historico";
 }) {
   const [busca, setBusca] = useState("");
@@ -236,19 +233,7 @@ export function Dashboard({
 
   return (
     <>
-      <SplashInicio ativo={bemVindo} />
-
-      <header className="topo">
-        <Link href="/" className="topo__marca" aria-label="Início">
-          <Marca tamanho={26} />
-          <span>{modo === "historico" ? "Histórico" : "Propostas"}</span>
-        </Link>
-        <Link href="/ajustes" className="icone-botao" aria-label="Ajustes da produtora">
-          <Settings size={22} />
-        </Link>
-      </header>
-
-      <BannerInstalar />
+      {modo === "inicio" ? <BannerInstalar /> : null}
 
       <main className="painel">
         <div className="painel__cabecalho">

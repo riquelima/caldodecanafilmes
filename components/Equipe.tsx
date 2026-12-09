@@ -13,7 +13,7 @@ import {
   salvarEquipamentoAction,
   salvarProfissionalAction,
 } from "@/app/actions/propostas";
-import { Camera, Check, Plus, Settings, Trash } from "@/components/Icons";
+import { Camera, Check, Plus, Trash } from "@/components/Icons";
 import { Marca } from "@/components/Marca";
 
 type Estado = "parado" | "salvando" | "salvo" | "erro";
@@ -152,18 +152,7 @@ export function Equipe({
   const somaEquipamentos = itens.reduce((soma, x) => soma + x.valor, 0);
 
   return (
-    <>
-      <header className="topo">
-        <Link href="/" className="topo__marca" aria-label="Início">
-          <Marca tamanho={26} />
-          <span>Equipe</span>
-        </Link>
-        <Link href="/ajustes" className="icone-botao" aria-label="Ajustes da produtora">
-          <Settings size={22} />
-        </Link>
-      </header>
-
-      <main className="painel painel--equipe">
+    <main className="painel painel--equipe">
         <div className="painel__cabecalho">
           <p className="rotulo">Caldo de Cana Filmes</p>
           <h1>Equipe</h1>
@@ -406,7 +395,6 @@ export function Equipe({
           Esses valores são uma base. Na proposta você pode ajustar cada linha (meia
           diária, mais um dia, desconto) antes de fechar o total.
         </p>
-      </main>
-    </>
+    </main>
   );
 }
