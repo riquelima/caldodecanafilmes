@@ -8,7 +8,12 @@ export const metadata: Metadata = {
   title: "Caldo de Cana Filmes · Propostas",
   description:
     "Monte, envie e acompanhe as propostas da Caldo de Cana Filmes.",
-  applicationName: "Propostas Caldo de Cana",
+  applicationName: "Caldo de Cana",
+  appleWebApp: {
+    capable: true,
+    title: "Caldo de Cana",
+    statusBarStyle: "default",
+  },
   formatDetection: { telephone: false },
 };
 

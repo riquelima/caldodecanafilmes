@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Caldo de Cana Filmes · Propostas",
-    short_name: "Propostas Caldo",
+    id: "/",
+    name: "Caldo de Cana Filmes",
+    short_name: "Caldo de Cana",
     description:
       "Monte, envie e acompanhe as propostas da Caldo de Cana Filmes.",
     start_url: "/",
