@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "historyId": "337aa01e-3707-4758-9958-89495a0dac07",
+  "currentRevision": "517491bc-366c-4f1a-8aaf-15dbef7a51db",
+  "pendingChanges": false,
+  "files": {
+    "compositions/logo-motion.html": {
+      "hash": "3af2c5216e90dd57c5ada27457b49e479954a0d03605e5a95986f0f2f1ed2dea",
+      "content": "/Users/teste/.cache/hyperframes/history/337aa01e-3707-4758-9958-89495a0dac07/blobs/3a/3af2c5216e90dd57c5ada27457b49e479954a0d03605e5a95986f0f2f1ed2dea"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/teste/.cache/hyperframes/history/337aa01e-3707-4758-9958-89495a0dac07/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "19a21f76df6de4d8a27636b145d28cabc3edafe9e20e275eaded92b5f5c93e31",
+      "content": "/Users/teste/.cache/hyperframes/history/337aa01e-3707-4758-9958-89495a0dac07/blobs/19/19a21f76df6de4d8a27636b145d28cabc3edafe9e20e275eaded92b5f5c93e31"
+    },
+    "meta.json": {
+      "hash": "a75f779b1ca812893d20b1cb006d6674a006e796831998be676aa38edeaf4b50",
+      "content": "/Users/teste/.cache/hyperframes/history/337aa01e-3707-4758-9958-89495a0dac07/blobs/a7/a75f779b1ca812893d20b1cb006d6674a006e796831998be676aa38edeaf4b50"
+    },
+    "package.json": {
+      "hash": "822dec74499640990d24c5a6de79a4a1176f62959588d7d4656e6564937c5611",
+      "content": "/Users/teste/.cache/hyperframes/history/337aa01e-3707-4758-9958-89495a0dac07/blobs/82/822dec74499640990d24c5a6de79a4a1176f62959588d7d4656e6564937c5611"
+    }
+  },
+  "revisions": {
+    "517491bc-366c-4f1a-8aaf-15dbef7a51db": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796820645879,
+      "endedAt": 1796820645880,
+      "files": {
+        "compositions/logo-motion.html": {
+          "before": "/Users/teste/.cache/hyperframes/history/337aa01e-3707-4758-9958-89495a0dac07/blobs/11/11777d64b5c68de38e896fa3959dac8aeba483c7f327e197512c0dd1867c03a8",
+          "after": "/Users/teste/.cache/hyperframes/history/337aa01e-3707-4758-9958-89495a0dac07/blobs/3a/3af2c5216e90dd57c5ada27457b49e479954a0d03605e5a95986f0f2f1ed2dea"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "517491bc-366c-4f1a-8aaf-15dbef7a51db",
+      "id": "b9820d08-5e28-4cbd-a63e-3ce96b3f37a7"
+    },
+    "revisions": {
+      "517491bc-366c-4f1a-8aaf-15dbef7a51db": [
+        {
+          "id": "b9820d08-5e28-4cbd-a63e-3ce96b3f37a7",
+          "scope": "project",
+          "report": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/logo-motion-alpha/.hyperframes/artifacts/checks/b9820d08-5e28-4cbd-a63e-3ce96b3f37a7.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796820647464,
+          "contentHash": "d2f24cb65997b41295ebbed1eaf7a85834eb80a42b4d3234ac355b2191064a43",
+          "revision": "517491bc-366c-4f1a-8aaf-15dbef7a51db",
+          "inputFingerprint": "b72789ad5d1f78be2018b2428ca0d9e67305375ed5770243b4018f8934555268",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "9a5eb2ed-48ba-46bf-8453-c99a22c0cb43",
+        "scope": "project",
+        "report": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/logo-motion-alpha/.hyperframes/artifacts/checks/9a5eb2ed-48ba-46bf-8453-c99a22c0cb43.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796820308203,
+        "contentHash": "d2f24cb65997b41295ebbed1eaf7a85834eb80a42b4d3234ac355b2191064a43",
+        "revision": null,
+        "inputFingerprint": "b1f870586be654f536981551858ab0ec09bc154bed4c839f6ff4d4ccce607837",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "10cc756b-7c71-4d6d-8b72-f86bc1f8f633",
+      "completedAt": 1796820696614,
+      "output": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/logo-motion-alpha/renders/caldo-logo-alpha.mov",
+      "status": "completed",
+      "revision": "517491bc-366c-4f1a-8aaf-15dbef7a51db"
+    },
+    "retainedRevisions": [
+      "517491bc-366c-4f1a-8aaf-15dbef7a51db"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

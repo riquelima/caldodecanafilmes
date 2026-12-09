@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "historyId": "7eeedba6-1fff-4445-8338-e8e290cd3c86",
+  "currentRevision": "373228e8-bf39-4465-8fba-8fce49216eae",
+  "pendingChanges": false,
+  "files": {
+    "compositions/logo-motion.html": {
+      "hash": "fe56846d291457eb4c0e38b79c136e8a78a811521ef0186de9d7567e274603f1",
+      "content": "/Users/teste/.cache/hyperframes/history/7eeedba6-1fff-4445-8338-e8e290cd3c86/blobs/fe/fe56846d291457eb4c0e38b79c136e8a78a811521ef0186de9d7567e274603f1"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/teste/.cache/hyperframes/history/7eeedba6-1fff-4445-8338-e8e290cd3c86/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "f735d3b37328094c3ca2207dd3e1a971dd71853170a7d8fed815010a261acc74",
+      "content": "/Users/teste/.cache/hyperframes/history/7eeedba6-1fff-4445-8338-e8e290cd3c86/blobs/f7/f735d3b37328094c3ca2207dd3e1a971dd71853170a7d8fed815010a261acc74"
+    },
+    "meta.json": {
+      "hash": "d47847648e214203569117708bff482ac6b8913ed31bfe09242ec3a38b19c45a",
+      "content": "/Users/teste/.cache/hyperframes/history/7eeedba6-1fff-4445-8338-e8e290cd3c86/blobs/d4/d47847648e214203569117708bff482ac6b8913ed31bfe09242ec3a38b19c45a"
+    },
+    "package.json": {
+      "hash": "98561eb88703fffea214bc38ca5b98aa1c9f7b75edf11df7fb744a02eecd52f2",
+      "content": "/Users/teste/.cache/hyperframes/history/7eeedba6-1fff-4445-8338-e8e290cd3c86/blobs/98/98561eb88703fffea214bc38ca5b98aa1c9f7b75edf11df7fb744a02eecd52f2"
+    }
+  },
+  "revisions": {
+    "373228e8-bf39-4465-8fba-8fce49216eae": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796820648534,
+      "endedAt": 1796820648535,
+      "files": {
+        "compositions/logo-motion.html": {
+          "before": "/Users/teste/.cache/hyperframes/history/7eeedba6-1fff-4445-8338-e8e290cd3c86/blobs/ec/ecde836df2d343ede62c884d7bc8d3f16de1d52e39f62d7e49c5f7f6c9cb417d",
+          "after": "/Users/teste/.cache/hyperframes/history/7eeedba6-1fff-4445-8338-e8e290cd3c86/blobs/fe/fe56846d291457eb4c0e38b79c136e8a78a811521ef0186de9d7567e274603f1"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "373228e8-bf39-4465-8fba-8fce49216eae",
+      "id": "7ed7d38f-5226-4b27-9cd1-1291315c478f"
+    },
+    "revisions": {
+      "373228e8-bf39-4465-8fba-8fce49216eae": [
+        {
+          "id": "7ed7d38f-5226-4b27-9cd1-1291315c478f",
+          "scope": "project",
+          "report": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/logo-motion-9x16/.hyperframes/artifacts/checks/7ed7d38f-5226-4b27-9cd1-1291315c478f.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796820650153,
+          "contentHash": "d2f24cb65997b41295ebbed1eaf7a85834eb80a42b4d3234ac355b2191064a43",
+          "revision": "373228e8-bf39-4465-8fba-8fce49216eae",
+          "inputFingerprint": "45ba4239ff1fc3d687a28ad275b2da8b453345320af896e9e5df8f5f0a3f797c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "0b86070d-2620-41bc-b95d-cb09b2dfb664",
+        "scope": "project",
+        "report": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/logo-motion-9x16/.hyperframes/artifacts/checks/0b86070d-2620-41bc-b95d-cb09b2dfb664.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796820310887,
+        "contentHash": "d2f24cb65997b41295ebbed1eaf7a85834eb80a42b4d3234ac355b2191064a43",
+        "revision": null,
+        "inputFingerprint": "7f0c6b72374f5de4cc30a4291352168a57139b39df04ca0b0fe36b957ac2f26d",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "21f98978-f1cc-467a-8ef1-c67d4e794d5d-2"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "21f98978-f1cc-467a-8ef1-c67d4e794d5d-0",
+        "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/logo-motion-9x16/.hyperframes/artifacts/snapshots/95a18ad3-85a5-494b-854a-e2c5c1b64ace/frame-00-at-0.9s.png",
+        "time": 0.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796820321666,
+        "contentHash": "d2f96d29afef2f440c56f8d3db56fce0f5db6b58fbf737ccd8d8dedf8cbd5f25",
+        "revision": null,
+        "inputFingerprint": "7f0c6b72374f5de4cc30a4291352168a57139b39df04ca0b0fe36b957ac2f26d",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "21f98978-f1cc-467a-8ef1-c67d4e794d5d-1",
+        "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/logo-motion-9x16/.hyperframes/artifacts/snapshots/95a18ad3-85a5-494b-854a-e2c5c1b64ace/frame-01-at-2.2s.png",
+        "time": 2.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796820321667,
+        "contentHash": "f83dcbe5b8c5128adb7ad8b5871dad2870016207e348e14fb90c8beceecd19cc",
+        "revision": null,
+        "inputFingerprint": "7f0c6b72374f5de4cc30a4291352168a57139b39df04ca0b0fe36b957ac2f26d",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "21f98978-f1cc-467a-8ef1-c67d4e794d5d-2",
+        "image": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/logo-motion-9x16/.hyperframes/artifacts/snapshots/95a18ad3-85a5-494b-854a-e2c5c1b64ace/frame-02-at-3.5s.png",
+        "time": 3.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796820321667,
+        "contentHash": "b50a51a63ab2d08b35383b76b0a514f1bd5e0be82ca66ff319a365790485e4a6",
+        "revision": null,
+        "inputFingerprint": "7f0c6b72374f5de4cc30a4291352168a57139b39df04ca0b0fe36b957ac2f26d",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "67314dc4-f1f4-40fc-b923-24f2df88a496",
+      "completedAt": 1796820708323,
+      "output": "/Users/teste/Documents/Projetos Sistemas/Caldo de Cana Filmes/_framemotion/logo-motion-9x16/renders/caldo-logo-9x16.mp4",
+      "status": "completed",
+      "revision": "373228e8-bf39-4465-8fba-8fce49216eae"
+    },
+    "retainedRevisions": [
+      "373228e8-bf39-4465-8fba-8fce49216eae"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

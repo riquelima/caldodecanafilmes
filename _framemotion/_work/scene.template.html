@@ -1,0 +1,242 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      --cream: #FFF0D4;
+      --sun: #F89432;
+      --green: #1F6E45;
+      --u: {{U}};
+      --lh: {{LOGO_H}};
+      background: {{BG}};
+      overflow: hidden;
+    }
+
+    /* palco quadrado, centrado em qualquer proporção de canvas */
+    #stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #camera {
+      position: relative;
+      width: var(--u);
+      height: var(--u);
+      transform-origin: 50% 54%;
+      will-change: transform;
+    }
+
+    /* luz quente que se acende quando o sol chega */
+    #light {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 44.2% {{LIGHT_Y}},
+          rgba(248, 148, 50, 0.22) 0%,
+          rgba(248, 148, 50, 0.09) 26%,
+          rgba(248, 148, 50, 0.03) 48%,
+          rgba(248, 148, 50, 0) 66%);
+      opacity: 0;
+      display: {{LIGHT_DISPLAY}};
+    }
+
+    #object {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: calc(var(--u) * var(--lh) * 0.55039);
+      height: calc(var(--u) * var(--lh));
+      transform: translate(-50%, -50%);
+    }
+
+    #sun-anchor {
+      position: absolute;
+      left: 31.13%;
+      top: 13.54%;
+      width: 0;
+      height: 0;
+    }
+
+    /* halo do sol: atrás da marca, acompanha a subida */
+    #halo {
+      position: absolute;
+      left: calc(var(--u) * var(--lh) * -0.431);
+      top: calc(var(--u) * var(--lh) * -0.431);
+      width: calc(var(--u) * var(--lh) * 0.862);
+      height: calc(var(--u) * var(--lh) * 0.862);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle,
+          rgba(248, 148, 50, 0.44) 0%,
+          rgba(248, 148, 50, 0.21) 22%,
+          rgba(248, 148, 50, 0.07) 46%,
+          rgba(248, 148, 50, 0) 70%);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    #logo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* sombra de contato: aparece quando o copo pousa */
+    #contact {
+      position: absolute;
+      left: 50%;
+      bottom: -2.4%;
+      width: 62%;
+      height: 3.4%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 50%,
+        rgba(31, 110, 69, 0.20) 0%,
+        rgba(31, 110, 69, 0.07) 55%,
+        rgba(31, 110, 69, 0) 100%);
+      opacity: 0;
+      display: {{LIGHT_DISPLAY}};
+    }
+  </style>
+
+  <div id="root" data-composition-id="logo-motion" data-duration="3.6">
+    <div id="stage">
+      <div id="camera">
+        <div id="light"></div>
+        <div id="object" data-layout-allow-overflow>
+          <div id="sun-anchor"><div id="halo"></div></div>
+          <div id="contact"></div>
+          <svg id="logo" viewBox="0 0 142 258" preserveAspectRatio="xMidYMid meet" data-layout-allow-overflow>
+            <defs>
+              <linearGradient id="sweep-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#FFF6E2" stop-opacity="0" />
+                <stop offset="0.40" stop-color="#FFFCF2" stop-opacity="0.5" />
+                <stop offset="0.60" stop-color="#FFFCF2" stop-opacity="0.5" />
+                <stop offset="1" stop-color="#FFF6E2" stop-opacity="0" />
+              </linearGradient>
+              <clipPath id="marca-clip">
+                <path d="{{CUP_D}}" transform="translate(0 258) scale(0.00625 -0.00625)" />
+                <path d="{{LEAVES_D}}" transform="translate(0 258) scale(0.00625 -0.00625)" />
+              </clipPath>
+            </defs>
+
+            <!-- SOL: atrás de tudo -->
+            <g id="sun-wrap">
+              <path id="sun-shape" d="{{SUN_D}}" fill="#F89432" />
+            </g>
+
+            <!-- OBJETO: copo + canudo/folhas -->
+            <g id="object-wrap">
+              <g id="cup-wrap">
+                <path id="cup-shape" d="{{CUP_D}}" fill="#1F6E45"
+                  transform="translate(0 258) scale(0.00625 -0.00625)" />
+              </g>
+              <g id="leaves-wrap">
+                <path id="leaves-shape" d="{{LEAVES_D}}" fill="#1F6E45"
+                  transform="translate(0 258) scale(0.00625 -0.00625)" />
+              </g>
+              <!-- brilho de sol passando sobre a silhueta -->
+              <g clip-path="url(#marca-clip)">
+                <rect id="sweep" x="0" y="-70" width="54" height="400"
+                  fill="url(#sweep-grad)" transform="rotate(14 0 0)" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    /* 1. câmera abre em 0.94 e chega em 1 quando o sol pousa */
+    tl.fromTo("#camera", { scale: 0.94 }, { scale: 1, duration: 1.75, ease: "power2.out" }, 0);
+
+    /* 2. o copo sobe do rodapé do quadro e pousa */
+    tl.fromTo(
+      "#object-wrap",
+      { y: 350, scale: 0.97 },
+      { y: 0, scale: 1, duration: 0.55, ease: "power2.out" },
+      0,
+    );
+
+    /* 3. reação ao pouso: esmaga e volta (só o copo) */
+    tl.fromTo(
+      "#cup-wrap",
+      { scaleX: 1, scaleY: 1 },
+      { scaleX: 1.036, scaleY: 0.954, duration: 0.08, ease: "power2.out", svgOrigin: "71 258" },
+      0.55,
+    );
+    tl.to(
+      "#cup-wrap",
+      { scaleX: 1, scaleY: 1, duration: 0.62, ease: "elastic.out(1, 0.5)", svgOrigin: "71 258" },
+      0.63,
+    );
+
+    /* 4. inércia do canudo/folhas: chicote curto e assenta */
+    tl.fromTo(
+      "#leaves-wrap",
+      { rotation: 0 },
+      { rotation: -2.8, duration: 0.1, ease: "power2.out", svgOrigin: "72 118" },
+      0.55,
+    );
+    tl.to(
+      "#leaves-wrap",
+      { rotation: 0, duration: 0.85, ease: "elastic.out(1, 0.42)", svgOrigin: "72 118" },
+      0.65,
+    );
+
+    /* 5. o sol brota de trás do copo */
+    tl.fromTo(
+      "#sun-wrap",
+      { y: 24, scale: 0.66, opacity: 0 },
+      { y: 0, scale: 1, duration: 0.78, ease: "power2.out" },
+      0.8,
+    );
+    tl.to("#sun-wrap", { opacity: 1, duration: 0.2, ease: "power1.out" }, 0.8);
+    tl.fromTo(
+      "#halo",
+      { yPercent: 10, scale: 0.55 },
+      { yPercent: 0, scale: 1, duration: 0.78, ease: "power2.out" },
+      0.8,
+    );
+
+    /* 6. o halo abre e a cena se acende */
+    tl.fromTo("#halo", { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power1.out" }, 1.1);
+    tl.to("#halo", { scale: 1.16, duration: 1.05, ease: "power2.out" }, 1.6);
+    tl.to("#halo", { opacity: 0.62, duration: 0.6, ease: "power1.inOut" }, 1.52);
+    tl.fromTo("#light", { opacity: 0 }, { opacity: 0.9, duration: 1.1, ease: "power2.inOut" }, 1.52);
+
+    /* 7. sombra de contato quando o copo pousa */
+    tl.to("#contact", { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.55);
+
+    /* 8. o brilho do sol corre sobre a silhueta */
+    tl.fromTo("#sweep", { x: -120 }, { x: 200, duration: 0.58, ease: "power2.inOut" }, 1.8);
+
+    /* 9. as folhas se viram para o sol e voltam */
+    tl.to(
+      "#leaves-wrap",
+      { rotation: -3.4, duration: 0.42, ease: "back.out(1.7)", svgOrigin: "72 118" },
+      1.6,
+    );
+    tl.to(
+      "#leaves-wrap",
+      { rotation: 0, duration: 1.0, ease: "elastic.out(1, 0.35)", svgOrigin: "72 118" },
+      2.03,
+    );
+
+    /* respiro final: mantém a timeline com 3.6s para casar com a duração do frame */
+    tl.to({}, { duration: 0.001 }, 3.599);
+
+    window.__timelines["logo-motion"] = tl;
+    tl.seek(0);
+  </script>
+</template>

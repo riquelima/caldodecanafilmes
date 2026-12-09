@@ -1,0 +1,11 @@
+node_modules
+.next
+.data
+.vercel
+*.log
+.DS_Store
+.env*.local
+.playwright-mcp
+
+# vídeo pesado de trabalho (regenerável; os web ficam em public/animacao)
+_framemotion/**/renders/*.mov
