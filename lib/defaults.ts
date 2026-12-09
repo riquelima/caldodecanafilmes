@@ -34,7 +34,7 @@ export const SERVICOS_PADRAO = [
 ];
 
 export const BOAS_VINDAS_PADRAO =
-  "Que bom ter você aqui. A Caldo existe para contar histórias como a sua, com cuidado de cinema e jeito de gente. A gente combina tudo antes de gravar, para o resultado chegar do jeito que você imaginou.";
+  "Que bom ter você aqui! A Caldo cuida do seu vídeo do início ao fim, com cuidado de cinema e jeito de gente.";
 
 export const CRONOGRAMA_PADRAO = [
   "contato com a Caldo",
