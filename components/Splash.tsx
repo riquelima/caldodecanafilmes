@@ -1,11 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 export function SplashInicio({ ativo }: { ativo: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const [visivel, setVisivel] = useState(true);
   const [saindo, setSaindo] = useState(false);
+  const [montado, setMontado] = useState(false);
+
+  useEffect(() => {
+    setMontado(true);
+  }, []);
 
   useEffect(() => {
     if (!ativo) return;
@@ -24,9 +30,12 @@ export function SplashInicio({ ativo }: { ativo: boolean }) {
     }, 380);
   }
 
-  if (!ativo || !visivel) return null;
+  if (!ativo || !visivel || !montado) return null;
 
-  return (
+  // fora do <Tela>: a animação de entrada da tela cria um contexto de
+  // transform que quebraria o position: fixed da splash (ela esticava
+  // junto com o documento inteiro).
+  return createPortal(
     <div
       className={`splash ${saindo ? "splash--saindo" : ""}`}
       role="status"
@@ -50,6 +59,7 @@ export function SplashInicio({ ativo }: { ativo: boolean }) {
         <source src="/animacao/caldo-logo-1080.mp4" />
       </video>
       <p className="splash__pular">toque para entrar</p>
-    </div>
+    </div>,
+    document.body,
   );
 }

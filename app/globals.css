@@ -2557,6 +2557,9 @@ html {
   position: fixed;
   inset: 0;
   z-index: 90;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2573,14 +2576,8 @@ html {
 .splash__video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
-}
-
-@media (min-aspect-ratio: 4/5) {
-  .splash__video {
-    object-fit: contain;
-  }
 }
 
 .splash__pular {
