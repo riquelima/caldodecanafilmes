@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Equipamento, Pessoa, Profissional, Proposta, Studio } from "@/lib/types";
+import type { MudancasIA, ResumoIA } from "@/lib/ia";
 import { brl, totalDasLinhas, valorDoSinal } from "@/lib/money";
 import { uid } from "@/lib/defaults";
 import { pontoDate } from "@/lib/dates";
 import { comprimirImagem } from "@/lib/imagem";
-import { salvarPropostaAction, enviarFotoAction } from "@/app/actions/propostas";
+import { salvarPropostaAction, enviarFotoAction, gerarComIAAction } from "@/app/actions/propostas";
 import { Campo, CampoArea, CampoData, CampoDinheiro, CampoTexto } from "@/components/Campos";
-import { ArrowLeft, ArrowRight, Camera, Close, Eye, Plus, Trash } from "@/components/Icons";
+import { ArrowLeft, ArrowRight, Camera, Check, ChevronDown, Close, Eye, Plus, Sparkles, Trash } from "@/components/Icons";
 import { Marca } from "@/components/Marca";
 
 const ETAPAS = [
@@ -49,6 +50,11 @@ export function Editor({
   const [erros, setErros] = useState<Record<string, string>>({});
   const [aviso, setAviso] = useState("");
   const [enviandoFoto, setEnviandoFoto] = useState<string | null>(null);
+  const [iaAberta, setIaAberta] = useState(true);
+  const [textoIA, setTextoIA] = useState("");
+  const [gerandoIA, setGerandoIA] = useState(false);
+  const [erroIA, setErroIA] = useState("");
+  const [previaIA, setPreviaIA] = useState<{ mudancas: MudancasIA; resumo: ResumoIA[] } | null>(null);
 
   const pRef = useRef(p);
   pRef.current = p;
@@ -245,6 +251,40 @@ export function Editor({
     ]);
   };
 
+  const gerarIA = async () => {
+    if (!textoIA.trim() || gerandoIA) return;
+    setGerandoIA(true);
+    setErroIA("");
+    setPreviaIA(null);
+    try {
+      const resposta = await gerarComIAAction(p.slug, textoIA);
+      if (resposta.ok) {
+        setPreviaIA({ mudancas: resposta.mudancas, resumo: resposta.resumo });
+      } else {
+        setErroIA(resposta.erro);
+      }
+    } catch {
+      setErroIA("Não foi possível falar com a IA agora. Tente de novo.");
+    } finally {
+      setGerandoIA(false);
+    }
+  };
+
+  const aplicarIA = () => {
+    if (!previaIA) return;
+    setP((atual) => ({ ...atual, ...previaIA.mudancas }));
+    sujo.current = true;
+    setEstado("salvando");
+    setErros({});
+    setPreviaIA(null);
+    setTextoIA("");
+  };
+
+  const descartarIA = () => {
+    setPreviaIA(null);
+    setErroIA("");
+  };
+
   useEffect(() => {
     document
       .querySelector(".passo-botao--ativo")
@@ -298,6 +338,98 @@ export function Editor({
           <h1>{ETAPAS[etapa].titulo}</h1>
           <p className="passo-cabecalho__desc">{ETAPAS[etapa].desc}</p>
         </div>
+
+        <section className={`ia ${iaAberta ? "ia--aberta" : ""}`}>
+          <button
+            type="button"
+            className="ia__cabeca"
+            onClick={() => setIaAberta((atual) => !atual)}
+            aria-expanded={iaAberta}
+          >
+            <span className="ia__marca">
+              <Sparkles size={17} />
+              Monte com a IA
+            </span>
+            <span className="ia__seta" aria-hidden>
+              <ChevronDown size={16} />
+            </span>
+          </button>
+
+          {iaAberta ? (
+            <div className="ia__corpo">
+              <textarea
+                className="ia__texto"
+                rows={3}
+                maxLength={2000}
+                placeholder='Escreva do seu jeito: "video 30s insta padaria do ze, 1 diaria dia 15, henrique e barretinho, entrega dia 20"'
+                value={textoIA}
+                onChange={(evento) => {
+                  setTextoIA(evento.target.value);
+                  setErroIA("");
+                }}
+              />
+              <div className="ia__acoes">
+                <span className="ia__contador">{textoIA.length}/2000</span>
+                <button
+                  type="button"
+                  className="botao botao--primario"
+                  onClick={gerarIA}
+                  disabled={gerandoIA || !textoIA.trim()}
+                >
+                  {gerandoIA ? "Montando" : "Montar proposta"}
+                  {gerandoIA ? null : <Sparkles size={18} />}
+                </button>
+              </div>
+
+              {erroIA ? (
+                <p className="aviso aviso--erro" role="alert">
+                  {erroIA}
+                </p>
+              ) : null}
+
+              {previaIA ? (
+                <div className="ia__previa">
+                  <p className="ia__previa-titulo">
+                    A IA preparou
+                    <span>
+                      {previaIA.resumo.length
+                        ? `${previaIA.resumo.length} ${previaIA.resumo.length === 1 ? "mudança" : "mudanças"}`
+                        : "sem mudanças"}
+                    </span>
+                  </p>
+                  {previaIA.resumo.length ? (
+                    <ul className="ia__lista">
+                      {previaIA.resumo.map((item) => (
+                        <li key={item.campo}>
+                          <span>{item.campo}</span>
+                          <strong>{item.valor}</strong>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="ia__nada">
+                      A IA não encontrou nada para mudar. Tente escrever mais detalhes.
+                    </p>
+                  )}
+                  <div className="ia__botoes">
+                    <button type="button" className="botao botao--fantasma" onClick={descartarIA}>
+                      Descartar
+                    </button>
+                    <button
+                      type="button"
+                      className="botao botao--primario"
+                      onClick={aplicarIA}
+                      disabled={!previaIA.resumo.length}
+                    >
+                      <Check size={18} />
+                      Aplicar na proposta
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+        </section>
 
         {aviso ? (
           <p className="aviso aviso--erro" role="alert">

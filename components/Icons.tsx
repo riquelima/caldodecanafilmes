@@ -206,3 +206,18 @@ export function Relogio({ size = 20, className }: IconProps) {
     </svg>
   );
 }
+
+export function Sparkles({ size = 20, className }: IconProps) {
+  return (
+    <svg {...base(size, className)}>
+      <path
+        d="M12 3.2l1.7 4.6 4.6 1.7-4.6 1.7L12 15.8l-1.7-4.6-4.6-1.7 4.6-1.7L12 3.2z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path d="M18.7 14.6l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M5 15.5l.7 1.8 1.8.7-1.8.7L5 20.5l-.7-1.8-1.8-.7 1.8-.7.7-1.8z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+    </svg>
+  );
+}

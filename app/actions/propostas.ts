@@ -10,13 +10,18 @@ import {
   excluirEquipamento,
   excluirProfissional,
   excluirProposta,
+  listarEquipamentos,
+  listarProfissionais,
   marcarStatus,
+  obterProposta,
+  obterStudio,
   salvarEquipamento,
   salvarMidia,
   salvarProfissional,
   salvarProposta,
   salvarStudio,
 } from "@/lib/store";
+import { gerarComIA } from "@/lib/ia";
 import type { Equipamento, Profissional, Proposta, Studio } from "@/lib/types";
 
 export async function criarPropostaAction() {
@@ -80,6 +85,19 @@ export async function salvarStudioAction(studio: Studio) {
   revalidatePath("/");
   revalidatePath("/ajustes");
   return { ok: true as const, studio: salvo };
+}
+
+export async function gerarComIAAction(slug: string, texto: string) {
+  await exigirSessao();
+  if (!slug) return { ok: false as const, erro: "Proposta não encontrada." };
+  const [proposta, studio, profissionais, equipamentos] = await Promise.all([
+    obterProposta(slug),
+    obterStudio(),
+    listarProfissionais(),
+    listarEquipamentos(),
+  ]);
+  if (!proposta) return { ok: false as const, erro: "Proposta não encontrada." };
+  return gerarComIA(proposta, studio, profissionais, equipamentos, texto);
 }
 
 export async function salvarProfissionalAction(pessoa: Profissional) {

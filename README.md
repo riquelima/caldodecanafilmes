@@ -18,6 +18,9 @@ do navegador a partir de uma página dedicada.
 - **Navegar por Proposta · Equipe · Histórico** na barra inferior do app.
 - **Equipe e valores**: catálogo de diárias por pessoa e de equipamentos. Na
   proposta, marcar quem trabalha e o que entra já soma tudo nas linhas de valor.
+- **Monte com a IA**: escreva do seu jeito (caixa baixa, com erros, abreviado) e a
+  IA preenche cliente, tipo, objetivo, boas-vindas, serviços e valores — com
+  preview antes de aplicar. Modelo: SubQ Savant 1.4 (OpenCode Go).
 - **Gerar o PDF** pela janela de impressão (Salvar como PDF / Salvar em Arquivos).
 - **Ajustes da produtora**: textos padrão, Pix, validade, contatos, linha do rodapé.
 - **Splash de entrada**: depois do login, roda a animação da marca
@@ -29,9 +32,12 @@ do navegador a partir de uma página dedicada.
 - Next.js 15.5 (App Router) + React 19 + TypeScript, sem bibliotecas de UI.
 - CSS próprio com tokens da marca (`app/globals.css` para o sistema,
   `app/doc.css` para o documento A4).
-- Persistência em **Vercel Blob** (privado): um `db.json` versionado + fotos da
-  equipe. Em desenvolvimento local usa `.data/` no disco.
+- Persistência em **Postgres do projeto Intelektus (Supabase)**, tabelas
+  `caldo_*` no schema `public`, acessadas por RLS com um cabeçalho secreto.
+  Fotos da equipe e mídia ficam no **Vercel Blob** privado.
 - Login por `APP_PASSWORD` com cookie assinado por HMAC (`AUTH_SECRET`).
+- IA da proposta via **OpenCode Go** (`OPENCODE_API_KEY`, modelo
+  `subq-savant-1.4-free`), chamada só no servidor.
 - Fontes self-hosted em `public/fonts/`: Barlow Condensed (400–700) e
   Source Serif 4 (variável 400–700 + itálica).
 
@@ -47,15 +53,20 @@ Crie `.env.local` (já existe na máquina local):
 ```
 APP_PASSWORD=uma-senha-da-produtora
 AUTH_SECRET=hex-aleatorio-de-32-bytes
+SUPABASE_URL=https://SEU-PROJETO.supabase.co
+SUPABASE_KEY=chave-publica-anon-do-projeto
+CALDO_DB_KEY=chave-secreta-enviada-no-cabecalho-x-caldo-key
+OPENCODE_API_KEY=oc_sk_...
 ```
 
-Os dados ficam em `.data/db.json` (propostas) e `.data/media/` (fotos). O banco
-local de exemplo já vem com duas propostas de demonstração (nº 014 e 013).
+Sem as variáveis do Supabase o app cai no `.data/db.json` local (e `.data/media/`
+para as fotos). A IA só funciona com `OPENCODE_API_KEY` configurada.
 
 ## Deploy na Vercel
 
 Projeto já criado na conta: **propostas-caldo-de-cana**
-(`prj_TxTNyHiSZEM1bFSMvToFL5ho84hj`, time de Henrique), região **gru1**.
+(`prj_TxTNyHiSZEM1bFSMvToFL5ho84hj`, time de Henrique), região **gru1**, ligado
+ao repositório do GitHub.
 
 Variáveis já configuradas:
 
@@ -64,13 +75,11 @@ Variáveis já configuradas:
 - `AUTH_SECRET` — chave que assina o cookie de sessão.
 - `BLOB_READ_WRITE_TOKEN` — injetado ao conectar o store privado
   **propostas-caldo-dados** (`store_KgflEAvK2d4iBD3S`).
+- `SUPABASE_URL`, `SUPABASE_KEY`, `CALDO_DB_KEY` — banco do projeto Intelektus.
+- `OPENCODE_API_KEY` — chave da IA (OpenCode Go).
 
-Para publicar uma nova versão:
-
-```bash
-pnpm dlx vercel login   # uma vez
-pnpm dlx vercel --prod  # dentro desta pasta
-```
+Para publicar: `git push` na `main` (deploy automático). Fallback pela CLI:
+`pnpm dlx vercel --prod`.
 
 O armazenamento é o Blob privado; as fotos da equipe sobem comprimidas (WebP,
 máx. ~1000px) pelo editor e são servidas por `/api/media/...` (rota própria, sem
@@ -80,20 +89,22 @@ expor o store).
 
 ```
 app/
-  (painel)/            # telas que exigem sessão (dashboard, editor, ver, ajustes)
+  (painel)/            # telas que exigem sessão (dashboard, editor, ver, equipe, histórico, ajustes)
   login/               # tela de entrada
   p/[token]/           # página pública do cliente + /pdf (impressão A4)
-  actions/             # server actions (auth, propostas)
+  actions/             # server actions (auth, propostas, IA)
   api/media/           # proxy das fotos guardadas no Blob
   doc.css              # documento A4 (réplica do modelo)
   globals.css          # sistema (tokens, componentes)
 components/
   ProposalDoc.tsx      # o documento em si
-  Editor.tsx           # formulário em 5 etapas com autosave
+  Editor.tsx           # formulário em 5 etapas com autosave e IA
   Dashboard.tsx        # lista, busca, filtros, status
+  Equipe.tsx           # catálogo de diárias e equipamentos
+  NavInferior.tsx      # abas Proposta · Equipe · Histórico
   ...
 lib/
-  types.ts  defaults.ts  store.ts  auth.ts  money.ts  dates.ts  imagem.ts
+  types.ts  defaults.ts  store.ts  auth.ts  money.ts  dates.ts  imagem.ts  ia.ts
 public/
   assets/marca-caldo.png   # marca extraída do modelo
   fonts/                   # Barlow Condensed + Source Serif 4

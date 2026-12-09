@@ -8,6 +8,7 @@ import {
 import { Editor } from "@/components/Editor";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export default async function EditarPage({
   params,
