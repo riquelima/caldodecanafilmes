@@ -1306,19 +1306,8 @@ img {
 
 .passo-conteudo {
   margin-top: 16px;
-  animation: entra 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@keyframes entra {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 
 .bloco {
   margin-bottom: 14px;
@@ -2414,6 +2403,170 @@ img {
     max-width: 480px;
     margin: 14px auto 0;
   }
+}
+
+/* ---------- transições de app ---------- */
+
+.tela--entra {
+  animation: tela-entra 0.3s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+@keyframes tela-entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.passo-conteudo {
+  animation: passo-entra 0.3s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+.passo-conteudo--tras {
+  animation-name: passo-entra-tras;
+}
+
+@keyframes passo-entra {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes passo-entra-tras {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* press: tudo que é tocável afunda um tiquinho */
+.cartao:has(.cartao__corpo:active),
+.cartao__corpo:active,
+.botao:active,
+.acao:active,
+.chip:active,
+.filtro:active,
+.passo-botao:active,
+.icone-botao:active,
+.adicionar:active,
+.foto-botao:active,
+.gerir summary:active {
+  transform: scale(0.98);
+}
+
+.botao,
+.acao,
+.chip,
+.filtro,
+.passo-botao,
+.icone-botao,
+.adicionar,
+.foto-botao,
+.gerir summary,
+.cartao__corpo,
+.cartao {
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+a,
+button,
+summary,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* cartões da lista entram em cascata */
+.lista .cartao {
+  animation: cartao-entra 0.42s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+.lista .cartao:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.lista .cartao:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.lista .cartao:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.lista .cartao:nth-child(5) {
+  animation-delay: 0.16s;
+}
+.lista .cartao:nth-child(6) {
+  animation-delay: 0.2s;
+}
+
+@keyframes cartao-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* barras fixas deslizam quando a tela abre */
+.barra-inferior,
+.editor__barra,
+.ajustes__barra {
+  animation: barra-sobe 0.42s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+@keyframes barra-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* gerenciar proposta abre com deslize */
+.gerir[open] .gerir__corpo {
+  animation: gerir-abre 0.28s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+@keyframes gerir-abre {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* passos: rolagem com snap, como um seletor de app */
+.passos {
+  scroll-snap-type: x proximity;
+}
+
+.passo-botao {
+  scroll-snap-align: center;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 /* ---------- splash de entrada ---------- */

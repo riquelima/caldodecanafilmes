@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { estaAutenticado, senhaConfigurada } from "@/lib/auth";
+import { Tela } from "@/components/Tela";
 import { LoginForm } from "./LoginForm";
 
 export const metadata: Metadata = {
@@ -11,5 +12,9 @@ export const dynamic = "force-dynamic";
 
 export default async function LoginPage() {
   if (await estaAutenticado()) redirect("/");
-  return <LoginForm configurado={senhaConfigurada()} />;
+  return (
+    <Tela>
+      <LoginForm configurado={senhaConfigurada()} />
+    </Tela>
+  );
 }

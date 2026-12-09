@@ -33,6 +33,7 @@ const horaCurta = (iso: string) =>
 export function Editor({ proposta, studio }: { proposta: Proposta; studio: Studio }) {
   const [p, setP] = useState<Proposta>(proposta);
   const [etapa, setEtapa] = useState(0);
+  const [direcao, setDirecao] = useState<"frente" | "tras">("frente");
   const [estado, setEstado] = useState<"salvo" | "salvando" | "erro">("salvo");
   const [salvoEm, setSalvoEm] = useState(proposta.atualizadoEm);
   const [erros, setErros] = useState<Record<string, string>>({});
@@ -131,6 +132,7 @@ export function Editor({ proposta, studio }: { proposta: Proposta; studio: Studi
   };
 
   const irPara = async (indice: number) => {
+    setDirecao(indice >= etapa ? "frente" : "tras");
     await salvarAgora();
     setEtapa(Math.max(0, Math.min(ETAPAS.length - 1, indice)));
     setErros({});
@@ -190,6 +192,12 @@ export function Editor({ proposta, studio }: { proposta: Proposta; studio: Studi
 
   const completo = (indice: number) => Object.keys(validar(indice)).length === 0;
 
+  useEffect(() => {
+    document
+      .querySelector(".passo-botao--ativo")
+      ?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [etapa]);
+
   return (
     <div className="editor">
       <header className="editor__topo">
@@ -244,7 +252,7 @@ export function Editor({ proposta, studio }: { proposta: Proposta; studio: Studi
           </p>
         ) : null}
 
-        <div className="passo-conteudo" key={ETAPAS[etapa].chave}>
+        <div className={`passo-conteudo passo-conteudo--${direcao}`} key={ETAPAS[etapa].chave}>
           {etapa === 0 ? (
             <>
               <section className="bloco">
