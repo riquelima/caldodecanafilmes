@@ -59,6 +59,7 @@ export type Profissional = {
   pronomes: string;
   funcao: string;
   diaria: number;
+  foto: string | null;
 };
 
 /** Item de equipamento do catálogo, com o valor cobrado. */

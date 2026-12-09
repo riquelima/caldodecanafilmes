@@ -338,8 +338,25 @@ export async function excluirProposta(slug: string): Promise<boolean> {
 }
 
 async function apagarFotos(proposta: Proposta) {
+  // a mesma foto pode estar no catálogo da equipe ou em outra proposta
+  // (ao puxar uma pessoa do catálogo a URL é reaproveitada): só apaga
+  // a mídia que ninguém mais usa.
+  const emUso = new Set<string>();
+  if (usaBanco()) {
+    const [catalogo, restantes] = await Promise.all([
+      selecionar("caldo_profissionais?select=foto"),
+      selecionar("caldo_proposta_equipe?select=foto"),
+    ]);
+    for (const r of catalogo) if (r.foto) emUso.add(r.foto);
+    for (const r of restantes) if (r.foto) emUso.add(r.foto);
+  } else {
+    const db = await lerDB();
+    for (const p of db.profissionais) if (p.foto) emUso.add(p.foto);
+    for (const p of db.propostas) for (const e of p.equipe) if (e.foto) emUso.add(e.foto);
+  }
+
   for (const pessoa of proposta.equipe) {
-    if (pessoa.foto?.startsWith("/api/media/")) {
+    if (pessoa.foto?.startsWith("/api/media/") && !emUso.has(pessoa.foto)) {
       await removerMidia(pessoa.foto.replace("/api/media/", ""));
     }
   }
@@ -463,6 +480,7 @@ export async function listarProfissionais(): Promise<Profissional[]> {
     pronomes: r.pronomes || "",
     funcao: r.funcao || "",
     diaria: Number(r.diaria) || 0,
+    foto: r.foto || null,
   }));
 }
 
@@ -473,6 +491,7 @@ export async function salvarProfissional(p: Profissional): Promise<Profissional>
     pronomes: String(p.pronomes || "").slice(0, 30),
     funcao: String(p.funcao || "").slice(0, 80),
     diaria: Math.max(0, Math.round(Number(p.diaria) || 0)),
+    foto: p.foto ? String(p.foto).slice(0, 500) : null,
   };
 
   if (!usaBanco()) {

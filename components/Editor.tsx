@@ -246,7 +246,7 @@ export function Editor({
         nome: pessoa.nome,
         pronomes: pessoa.pronomes,
         funcao: pessoa.funcao,
-        foto: null,
+        foto: pessoa.foto,
       },
     ]);
   };

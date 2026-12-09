@@ -3064,12 +3064,14 @@ html {
 }
 
 .ficha__avatar {
-  flex: 0 0 40px;
+  position: relative;
+  flex: 0 0 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
   border: 1px solid var(--linha);
   border-radius: 50%;
   background: var(--creme);
@@ -3078,6 +3080,62 @@ html {
   font-weight: 600;
   font-size: 13px;
   letter-spacing: 0.05em;
+}
+
+.ficha__identidade {
+  flex: 0 0 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.ficha__avatar--foto {
+  cursor: pointer;
+}
+
+.ficha__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ficha__avatar--enviando {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ficha__camera {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--verde);
+  color: #fff8e9;
+  box-shadow: 0 0 0 1.5px var(--branco);
+  font-style: normal;
+}
+
+.ficha__avatar--foto:hover .ficha__camera {
+  background: var(--verde-escuro);
+}
+
+.ficha__remover-foto {
+  font-family: var(--fonte-titulo);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.ficha__remover-foto:hover {
+  color: var(--perigo);
 }
 
 .ficha__nome {

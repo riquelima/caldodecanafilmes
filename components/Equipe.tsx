@@ -5,13 +5,15 @@ import { useRef, useState } from "react";
 import type { Equipamento, Profissional } from "@/lib/types";
 import { brl, digitsToCents, maskCents } from "@/lib/money";
 import { uid } from "@/lib/defaults";
+import { comprimirImagem } from "@/lib/imagem";
 import {
+  enviarFotoAction,
   excluirEquipamentoAction,
   excluirProfissionalAction,
   salvarEquipamentoAction,
   salvarProfissionalAction,
 } from "@/app/actions/propostas";
-import { Check, Plus, Settings, Trash } from "@/components/Icons";
+import { Camera, Check, Plus, Settings, Trash } from "@/components/Icons";
 import { Marca } from "@/components/Marca";
 
 type Estado = "parado" | "salvando" | "salvo" | "erro";
@@ -34,6 +36,7 @@ export function Equipe({
   const [estado, setEstado] = useState<Estado>("parado");
   const [removendoPessoa, setRemovendoPessoa] = useState<string | null>(null);
   const [removendoItem, setRemovendoItem] = useState<string | null>(null);
+  const [enviandoFoto, setEnviandoFoto] = useState<string | null>(null);
 
   const pessoasRef = useRef(pessoas);
   pessoasRef.current = pessoas;
@@ -56,11 +59,48 @@ export function Equipe({
   };
 
   const adicionarPessoa = async () => {
-    const nova: Profissional = { id: uid(), nome: "", pronomes: "", funcao: "", diaria: 0 };
+    const nova: Profissional = {
+      id: uid(),
+      nome: "",
+      pronomes: "",
+      funcao: "",
+      diaria: 0,
+      foto: null,
+    };
     setPessoas((atual) => [...atual, nova]);
     setEstado("salvando");
     const resposta = await salvarProfissionalAction(nova);
     marcar(resposta.ok);
+  };
+
+  const persistirPessoa = async (pessoa: Profissional) => {
+    setPessoas((atual) => atual.map((p) => (p.id === pessoa.id ? pessoa : p)));
+    setEstado("salvando");
+    const resposta = await salvarProfissionalAction(pessoa);
+    marcar(resposta.ok);
+  };
+
+  const subirFoto = async (arquivo: File, pessoa: Profissional) => {
+    setEnviandoFoto(pessoa.id);
+    try {
+      const comprimida = await comprimirImagem(arquivo, 600);
+      const dados = new FormData();
+      dados.append("foto", new File([comprimida], "equipe.webp", { type: "image/webp" }));
+      const resposta = await enviarFotoAction(dados);
+      if (!resposta.ok) {
+        setEstado("erro");
+        return;
+      }
+      await persistirPessoa({ ...pessoa, foto: resposta.url });
+    } catch {
+      setEstado("erro");
+    } finally {
+      setEnviandoFoto(null);
+    }
+  };
+
+  const removerFoto = async (pessoa: Profissional) => {
+    await persistirPessoa({ ...pessoa, foto: null });
   };
 
   const removerPessoa = async (id: string) => {
@@ -179,9 +219,45 @@ export function Equipe({
               {pessoas.map((pessoa) => (
                 <div className="ficha" key={pessoa.id}>
                   <div className="ficha__topo">
-                    <span className="ficha__avatar" aria-hidden>
-                      {iniciais(pessoa.nome)}
-                    </span>
+                    <div className="ficha__identidade">
+                      <label
+                        className={`ficha__avatar ficha__avatar--foto ${
+                          enviandoFoto === pessoa.id ? "ficha__avatar--enviando" : ""
+                        }`}
+                        htmlFor={`foto-${pessoa.id}`}
+                        title={pessoa.foto ? "Trocar foto" : "Colocar foto"}
+                      >
+                        {pessoa.foto ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={pessoa.foto} alt="" />
+                        ) : (
+                          <span aria-hidden>{iniciais(pessoa.nome)}</span>
+                        )}
+                        <em className="ficha__camera" aria-hidden>
+                          <Camera size={12} />
+                        </em>
+                      </label>
+                      <input
+                        id={`foto-${pessoa.id}`}
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        className="sr-only"
+                        onChange={(evento) => {
+                          const arquivo = evento.target.files?.[0];
+                          if (arquivo) void subirFoto(arquivo, pessoa);
+                          evento.currentTarget.value = "";
+                        }}
+                      />
+                      {pessoa.foto ? (
+                        <button
+                          type="button"
+                          className="ficha__remover-foto"
+                          onClick={() => void removerFoto(pessoa)}
+                        >
+                          remover
+                        </button>
+                      ) : null}
+                    </div>
                     <input
                       className="entrada ficha__nome"
                       placeholder="Nome"
