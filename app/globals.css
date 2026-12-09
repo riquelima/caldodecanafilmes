@@ -2406,16 +2406,51 @@ img {
 
 /* ---------- transições de app ---------- */
 
-.tela--entra {
-  animation: tela-entra 0.3s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+.tela {
+  min-height: 100dvh;
 }
 
-@keyframes tela-entra {
+.tela--entra.tela--fade {
+  animation: tela-fade 0.26s ease backwards;
+}
+
+.tela--entra.tela--frente {
+  animation: tela-frente 0.36s cubic-bezier(0.22, 0.8, 0.28, 1) backwards;
+}
+
+.tela--entra.tela--tras {
+  animation: tela-tras 0.36s cubic-bezier(0.22, 0.8, 0.28, 1) backwards;
+}
+
+@keyframes tela-fade {
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
+  }
+}
+
+/* deslize horizontal entre as abas da navbar */
+@keyframes tela-frente {
+  from {
+    opacity: 0.45;
+    transform: translate3d(46px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tela-tras {
+  from {
+    opacity: 0.45;
+    transform: translate3d(-46px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -2856,6 +2891,84 @@ html {
   flex: 1.4;
 }
 
+/* ---------- carregamento das telas ---------- */
+
+.esqueleto {
+  min-height: 100dvh;
+  padding: 0 18px 140px;
+  background: var(--papel);
+}
+
+.esqueleto__barra {
+  height: var(--topo);
+  margin: 0 -18px;
+  background: rgba(251, 243, 228, 0.9);
+  border-bottom: 1px solid rgba(229, 212, 183, 0.8);
+}
+
+.esqueleto__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 720px;
+  margin: 26px auto 0;
+}
+
+.esqueleto__rotulo,
+.esqueleto__titulo,
+.esqueleto__linha,
+.esqueleto__cartao {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--papel-2);
+}
+
+.esqueleto__rotulo::after,
+.esqueleto__titulo::after,
+.esqueleto__linha::after,
+.esqueleto__cartao::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 253, 248, 0.75) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: esqueleto-brilho 1.2s ease-in-out infinite;
+}
+
+@keyframes esqueleto-brilho {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.esqueleto__rotulo {
+  width: 96px;
+  height: 9px;
+}
+
+.esqueleto__titulo {
+  width: 56%;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.esqueleto__linha {
+  width: 78%;
+  height: 12px;
+}
+
+.esqueleto__cartoes {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.esqueleto__cartao {
+  height: 148px;
+  border-radius: var(--r);
+}
+
 /* ---------- navegação inferior (liquid glass) ---------- */
 
 .nav-inferior {
@@ -2884,7 +2997,24 @@ html {
   transform: translateZ(0);
 }
 
+.nav-inferior__pilula {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 18px) / 3);
+  border-radius: 18px;
+  background: var(--verde);
+  box-shadow: 0 10px 20px -14px rgba(20, 82, 51, 0.9);
+  transition:
+    transform 0.38s cubic-bezier(0.32, 0.72, 0.22, 1),
+    opacity 0.2s ease;
+  pointer-events: none;
+}
+
 .nav-inferior__item {
+  position: relative;
+  z-index: 1;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -2902,13 +3032,13 @@ html {
   text-transform: uppercase;
   color: var(--tinta-suave);
   transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
+    color 0.24s ease,
     transform 0.16s ease;
 }
 
 .nav-inferior__item svg {
   opacity: 0.75;
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.32, 0.72, 0.22, 1);
 }
 
 .nav-inferior__item:active {
@@ -2916,13 +3046,12 @@ html {
 }
 
 .nav-inferior__item--ativo {
-  background: var(--verde);
   color: #fff8e9;
-  box-shadow: 0 10px 20px -14px rgba(20, 82, 51, 0.9);
 }
 
 .nav-inferior__item--ativo svg {
   opacity: 1;
+  transform: translateY(-1px) scale(1.04);
 }
 
 /* ---------- histórico ---------- */

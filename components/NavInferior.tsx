@@ -17,16 +17,26 @@ export function NavInferior() {
   const esconder = caminho.startsWith("/propostas/") || caminho.startsWith("/ajustes");
   if (esconder) return null;
 
+  const ativo = ITENS.findIndex(({ href }) =>
+    href === "/" ? caminho === "/" : caminho.startsWith(href),
+  );
+
   return (
     <nav className="nav-inferior" aria-label="Navegação principal">
-      {ITENS.map(({ href, rotulo, Icone }) => {
-        const ativo = href === "/" ? caminho === "/" : caminho.startsWith(href);
+      <span
+        className="nav-inferior__pilula"
+        style={{ transform: `translateX(calc(${Math.max(0, ativo)} * (100% + 3px)))`, opacity: ativo >= 0 ? 1 : 0 }}
+        aria-hidden
+      />
+      {ITENS.map(({ href, rotulo, Icone }, indice) => {
+        const ativoAgora = indice === ativo;
         return (
           <Link
             key={href}
             href={href}
-            className={`nav-inferior__item ${ativo ? "nav-inferior__item--ativo" : ""}`}
-            aria-current={ativo ? "page" : undefined}
+            prefetch
+            className={`nav-inferior__item ${ativoAgora ? "nav-inferior__item--ativo" : ""}`}
+            aria-current={ativoAgora ? "page" : undefined}
           >
             <Icone size={21} />
             <span>{rotulo}</span>

@@ -1,22 +1,35 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
-/**
- * Entrada de tela estilo app: quando a rota muda, o conteúdo
- * entra com um fade-through suave (Material) — funciona no
- * toque de qualquer navegador e respeita reduced-motion.
- */
+/** Ordem das abas da navbar: define o lado de onde a tela desliza. */
+const ABAS = ["/", "/equipe", "/historico"];
+
+function indiceAba(caminho: string): number {
+  if (caminho === "/") return 0;
+  return ABAS.findIndex((aba, i) => i > 0 && caminho.startsWith(aba));
+}
+
 export function Tela({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const anterior = useRef(pathname);
   const [entra, setEntra] = useState(true);
+  const [movimento, setMovimento] = useState<"frente" | "tras" | "fade">("fade");
 
   useEffect(() => {
+    const de = indiceAba(anterior.current);
+    const para = indiceAba(pathname);
+    anterior.current = pathname;
+
+    // deslize horizontal só entre as abas da navbar; nas outras telas, fade
+    setMovimento(de >= 0 && para >= 0 && de !== para ? (para > de ? "frente" : "tras") : "fade");
     setEntra(false);
     const id = requestAnimationFrame(() => setEntra(true));
     return () => cancelAnimationFrame(id);
   }, [pathname]);
 
-  return <div className={`tela ${entra ? "tela--entra" : ""}`}>{children}</div>;
+  return (
+    <div className={`tela tela--${movimento} ${entra ? "tela--entra" : ""}`}>{children}</div>
+  );
 }
