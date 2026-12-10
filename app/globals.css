@@ -1529,31 +1529,51 @@ img {
 }
 
 .cronograma-campo {
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "numero campos remover";
+  align-items: start;
   gap: 8px;
-  padding: 10px 6px 2px 10px;
+  padding: 10px 8px 12px 12px;
   border: 1px solid var(--linha);
   border-radius: 12px;
   background: var(--papel);
 }
 
 .cronograma-campo__numero {
-  padding-top: 12px;
+  grid-area: numero;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: var(--creme);
+  border: 1px solid var(--linha);
   font-family: var(--fonte-titulo);
   font-weight: 600;
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
   color: var(--verde);
-  opacity: 0.7;
 }
 
 .cronograma-campo__campos {
-  flex: 1;
+  grid-area: campos;
   min-width: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 8px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+
+.cronograma-campo__campos .campo,
+.cronograma-campo__campos .entrada {
+  min-width: 0;
+}
+
+.cronograma-campo > .icone-botao {
+  grid-area: remover;
+  margin-top: 8px;
 }
 
 .resumo-datas {
@@ -1578,12 +1598,22 @@ img {
 
 .equipe-campos {
   display: flex;
-  flex-direction: column;
   gap: 12px;
+  padding: 2px 2px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.equipe-campos::-webkit-scrollbar {
+  display: none;
 }
 
 .pessoa-campo {
   position: relative;
+  flex: 0 0 86%;
+  max-width: 340px;
+  scroll-snap-align: start;
   display: flex;
   gap: 12px;
   padding: 12px;
@@ -3576,6 +3606,22 @@ textarea {
 
   .grade--documento > :nth-child(3) {
     grid-column: auto;
+  }
+
+  .cronograma-campo__campos {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 8px;
+  }
+
+  .equipe-campos {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .pessoa-campo {
+    flex: 1 1 300px;
+    max-width: none;
   }
 
   .editor__assinatura {
