@@ -220,11 +220,13 @@ export function Equipe({
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={pessoa.foto} alt="" />
                         ) : (
-                          <span aria-hidden>{iniciais(pessoa.nome)}</span>
+                          <>
+                            <span aria-hidden>{iniciais(pessoa.nome)}</span>
+                            <em className="ficha__camera" aria-hidden>
+                              <Camera size={12} />
+                            </em>
+                          </>
                         )}
-                        <em className="ficha__camera" aria-hidden>
-                          <Camera size={12} />
-                        </em>
                       </label>
                       <input
                         id={`foto-${pessoa.id}`}
