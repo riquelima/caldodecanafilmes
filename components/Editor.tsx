@@ -642,17 +642,6 @@ export function Editor({
 
           {etapa === 2 ? (
             <>
-              <section className="resumo-valores">
-                <div>
-                  <span>Total da proposta</span>
-                  <strong>{brl(total)}</strong>
-                </div>
-                <div>
-                  <span>Sinal para reservar ({p.sinalPct}%)</span>
-                  <strong>{brl(sinal)}</strong>
-                </div>
-              </section>
-
               {profissionais.length > 0 || equipamentos.length > 0 ? (
                 <section className="bloco">
                   <div className="bloco__topo">
@@ -854,6 +843,17 @@ export function Editor({
                     Usar o Pix padrão da produtora
                   </button>
                 ) : null}
+              </section>
+
+              <section className="resumo-valores" aria-live="polite">
+                <div>
+                  <span>Total da proposta</span>
+                  <strong>{brl(total)}</strong>
+                </div>
+                <div>
+                  <span>Sinal para reservar ({p.sinalPct}%)</span>
+                  <strong>{brl(sinal)}</strong>
+                </div>
               </section>
             </>
           ) : null}
