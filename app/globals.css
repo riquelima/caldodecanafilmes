@@ -1143,7 +1143,7 @@ img {
 
 .editor {
   min-height: 100dvh;
-  padding-bottom: 196px;
+  padding-bottom: 104px;
 }
 
 .editor__topo {
@@ -1677,19 +1677,17 @@ img {
 }
 
 .editor__barra {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--nav-altura) + 18px + env(safe-area-inset-bottom));
-  z-index: 35;
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 16px;
+  width: 100%;
+  max-width: 720px;
+  margin: 22px auto 0;
+  padding: 14px 18px;
   background: rgba(251, 243, 228, 0.95);
-  backdrop-filter: blur(14px) saturate(1.2);
   border-top: 1px solid rgba(229, 212, 183, 0.9);
-  transition: bottom 0.28s cubic-bezier(0.32, 0.72, 0.22, 1);
 }
 
 .editor__avancar {
@@ -3560,7 +3558,7 @@ textarea {
   }
 
   .editor {
-    padding-bottom: 196px;
+    padding-bottom: 104px;
   }
 
   .grade--documento {
@@ -3569,18 +3567,6 @@ textarea {
 
   .grade--documento > :nth-child(3) {
     grid-column: auto;
-  }
-
-  .editor__barra {
-    left: 50%;
-    right: auto;
-    bottom: calc(var(--nav-altura) + 26px + env(safe-area-inset-bottom));
-    width: min(660px, calc(100% - 36px));
-    transform: translateX(-50%);
-    border: 1px solid var(--linha);
-    border-radius: var(--r);
-    padding: 10px 12px;
-    box-shadow: var(--sombra-alta);
   }
 
   .editor__assinatura {
