@@ -402,7 +402,14 @@ export function Editor({
 
               {erroIA ? (
                 <p className="aviso aviso--erro" role="alert">
-                  {erroIA}
+                  {erroIA}{" "}
+                  <button
+                    type="button"
+                    className="aviso__acao"
+                    onClick={() => window.location.reload()}
+                  >
+                    Recarregar
+                  </button>
                 </p>
               ) : null}
 

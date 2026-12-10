@@ -1,4 +1,4 @@
-import type { Equipamento, Etapa, Linha, Profissional, Proposta, Studio } from "./types";
+import type { Equipamento, Etapa, Linha, Pessoa, Profissional, Proposta, Studio } from "./types";
 import { brl, totalDasLinhas } from "./money";
 import { pontoDate, todayISO } from "./dates";
 import { uid } from "./defaults";
@@ -24,6 +24,7 @@ export type MudancasIA = {
   servicos?: string[];
   linhas?: Linha[];
   cronograma?: Etapa[];
+  equipe?: Pessoa[];
 };
 
 export type ResumoIA = { campo: string; valor: string };
@@ -104,6 +105,7 @@ CAMPOS QUE VOCÊ PODE DEVOLVER (só os que devem mudar)
 - servicos: lista de 3 a 6 itens na ordem da casa: pré-produção, captação, edição, entrega, backup.
 - linhas: itens de investimento [{"label","detalhe","valor"}], com valor em CENTAVOS inteiros.
 - cronograma: [{"label","data"}] com data AAAA-MM-DD. Só devolva se o texto falar de datas.
+- equipeNomes: nomes das pessoas do catálogo que vão trabalhar no projeto, como no catálogo. Só devolva se o texto citar alguém.
 
 VALORES
 - Use o catálogo abaixo quando o texto citar pessoas ou equipamentos que estão nele.
@@ -128,7 +130,7 @@ ${propostaAtual(p)}
 
 SAÍDA
 Devolva APENAS JSON válido, sem comentários, sem markdown, neste formato:
-{"tipo":"...","cliente":"...","projeto":"...","contato":"...","objetivo":"...","boasVindas":"...","servicos":["..."],"linhas":[{"label":"...","detalhe":"...","valor":12345}],"cronograma":[{"label":"...","data":"2026-12-20"}]}
+{"tipo":"...","cliente":"...","projeto":"...","contato":"...","objetivo":"...","boasVindas":"...","servicos":["..."],"linhas":[{"label":"...","detalhe":"...","valor":12345}],"cronograma":[{"label":"...","data":"2026-12-20"}],"equipeNomes":["Nome completo"]}
 Inclua apenas as chaves que vão mudar. Nunca devolva numero, slug, status, aprovação, emitidaEm, validadeEm ou pix.`;
 }
 
@@ -212,6 +214,7 @@ function extrairJSON(texto: string): Record<string, unknown> {
 function validar(
   bruto: Record<string, unknown>,
   p: Proposta,
+  profissionais: Profissional[],
 ): { mudancas: MudancasIA; resumo: ResumoIA[] } {
   const m: MudancasIA = {};
   const resumo: ResumoIA[] = [];
@@ -284,6 +287,43 @@ function validar(
     }
   }
 
+  // equipe do documento: a IA só devolve nomes; a foto e os pronomes
+  // vêm do catálogo da produtora (nunca inventados)
+  const nomesEquipe = listaTexto(bruto.equipeNomes, 3, 80);
+  if (nomesEquipe?.length) {
+    const normal = (s: string) =>
+      s
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    const equipe: Pessoa[] = [];
+    for (const nome of nomesEquipe) {
+      const alvo = normal(nome);
+      const achado =
+        profissionais.find((prof) => normal(prof.nome) === alvo) ||
+        profissionais.find((prof) => normal(prof.nome).startsWith(alvo)) ||
+        profissionais.find((prof) => normal(prof.nome).includes(alvo));
+      if (!achado || equipe.some((e) => e.nome === achado.nome)) continue;
+      equipe.push({
+        id: uid(),
+        nome: achado.nome,
+        pronomes: achado.pronomes,
+        funcao: achado.funcao,
+        foto: achado.foto,
+      });
+    }
+    if (equipe.length) {
+      m.equipe = equipe;
+      resumo.push({
+        campo: "Equipe",
+        valor: `${equipe.length} ${equipe.length === 1 ? "pessoa" : "pessoas"} · ${equipe
+          .map((e) => e.nome.split(" ")[0])
+          .join(", ")}`,
+      });
+    }
+  }
+
   return { mudancas: m, resumo };
 }
 
@@ -308,7 +348,7 @@ export async function gerarComIA(
   try {
     const resposta = await conversar(montarPrompt(p, studio, profissionais, equipamentos), pedido);
     const bruto = extrairJSON(resposta);
-    const { mudancas, resumo } = validar(bruto, p);
+    const { mudancas, resumo } = validar(bruto, p, profissionais);
     return { ok: true, mudancas, resumo };
   } catch (erro) {
     const mensagem = erro instanceof Error ? erro.message : String(erro);
