@@ -64,7 +64,10 @@ export function Abas({
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (window.location.pathname === "/" && params.get("bem-vindo") === "1") {
+    const bruto = sessionStorage.getItem("caldo:bem-vindo");
+    if (bruto) sessionStorage.removeItem("caldo:bem-vindo");
+    const recente = bruto ? Date.now() - Number(bruto) < 120_000 : false;
+    if (window.location.pathname === "/" && (recente || params.get("bem-vindo") === "1")) {
       setBemVindo(true);
     }
   }, []);

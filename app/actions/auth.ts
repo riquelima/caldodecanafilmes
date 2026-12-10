@@ -12,7 +12,7 @@ import {
   senhaConfigurada,
 } from "@/lib/auth";
 
-export type LoginState = { erro?: string } | null;
+export type LoginState = { erro?: string; ok?: boolean } | null;
 
 export async function entrar(_estado: LoginState, formData: FormData): Promise<LoginState> {
   const senha = String(formData.get("senha") || "");
@@ -33,8 +33,9 @@ export async function entrar(_estado: LoginState, formData: FormData): Promise<L
 
   limparTentativas(ip);
   await abrirSessao();
-  // a splash roda na chegada ao painel (?bem-vindo=1)
-  redirect("/?bem-vindo=1");
+  // a navegação para o painel é feita pelo cliente (soft navigation):
+  // no iPhone, um redirect de servidor pode tirar o app do modo standalone
+  return { ok: true };
 }
 
 export async function sair() {
