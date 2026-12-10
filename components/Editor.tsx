@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Equipamento, Pessoa, Profissional, Proposta, Studio } from "@/lib/types";
 import type { MudancasIA, ResumoIA } from "@/lib/ia";
@@ -42,6 +43,7 @@ export function Editor({
   profissionais: Profissional[];
   equipamentos: Equipamento[];
 }) {
+  const router = useRouter();
   const [p, setP] = useState<Proposta>(proposta);
   const [etapa, setEtapa] = useState(0);
   const [direcao, setDirecao] = useState<"frente" | "tras">("frente");
@@ -71,14 +73,19 @@ export function Editor({
     }
     emVoo.current = true;
     setEstado("salvando");
-    const resposta = await salvarPropostaAction(pRef.current);
-    emVoo.current = false;
-    if (resposta.ok) {
-      sujo.current = false;
-      setEstado("salvo");
-      setSalvoEm(resposta.atualizadoEm);
-    } else {
+    try {
+      const resposta = await salvarPropostaAction(pRef.current);
+      if (resposta.ok) {
+        sujo.current = false;
+        setEstado("salvo");
+        setSalvoEm(resposta.atualizadoEm);
+      } else {
+        setEstado("erro");
+      }
+    } catch {
       setEstado("erro");
+    } finally {
+      emVoo.current = false;
     }
     if (pendente.current) {
       pendente.current = false;
@@ -148,11 +155,23 @@ export function Editor({
   };
 
   const irPara = async (indice: number) => {
-    setDirecao(indice >= etapa ? "frente" : "tras");
-    await salvarAgora();
-    setEtapa(Math.max(0, Math.min(ETAPAS.length - 1, indice)));
+    const destino = Math.max(0, Math.min(ETAPAS.length - 1, indice));
+    if (destino === etapa) return;
+    setDirecao(destino >= etapa ? "frente" : "tras");
+    // muda de etapa na hora; o salvamento segue em segundo plano
+    setEtapa(destino);
     setErros({});
     window.scrollTo({ top: 0, behavior: "smooth" });
+    void salvarAgora();
+  };
+
+  const voltar = () => {
+    if (etapa === 0) {
+      void salvarAgora();
+      router.push("/");
+      return;
+    }
+    void irPara(etapa - 1);
   };
 
   const continuar = async () => {
@@ -1065,8 +1084,7 @@ export function Editor({
         <button
           type="button"
           className="botao botao--fantasma"
-          onClick={() => irPara(etapa - 1)}
-          disabled={etapa === 0}
+          onClick={voltar}
         >
           <ArrowLeft size={18} />
           Voltar
