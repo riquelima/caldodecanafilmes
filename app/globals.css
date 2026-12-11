@@ -2274,7 +2274,7 @@ img {
   width: 100%;
   max-width: 660px;
   margin: 0 auto;
-  padding: 18px 18px 196px;
+  padding: 18px 18px 104px;
 }
 
 .ajustes__cabecalho h1 {
@@ -2293,19 +2293,14 @@ img {
 }
 
 .ajustes__barra {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--nav-altura) + 18px + env(safe-area-inset-bottom));
-  z-index: 35;
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 16px;
-  background: rgba(251, 243, 228, 0.95);
-  backdrop-filter: blur(14px) saturate(1.2);
+  margin-top: 22px;
+  padding: 14px 0 0;
   border-top: 1px solid rgba(229, 212, 183, 0.9);
-  transition: bottom 0.28s cubic-bezier(0.32, 0.72, 0.22, 1);
 }
 
 .ajustes__barra .botao {
@@ -2650,8 +2645,7 @@ textarea {
 }
 
 /* barras fixas deslizam quando a tela abre */
-.editor__barra,
-.ajustes__barra {
+.editor__barra {
   animation: barra-sobe 0.42s cubic-bezier(0.22, 0.8, 0.28, 1) both;
 }
 
