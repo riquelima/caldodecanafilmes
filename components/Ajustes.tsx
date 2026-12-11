@@ -1,14 +1,23 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import type { Studio } from "@/lib/types";
+import type { Passkey, Studio } from "@/lib/types";
 import { salvarStudioAction } from "@/app/actions/propostas";
 import { sair } from "@/app/actions/auth";
 import { Campo, CampoArea, CampoTexto } from "@/components/Campos";
 import { AtivarNotificacoes } from "@/components/AtivarNotificacoes";
+import { GerenciarPasskeys } from "@/components/GerenciarPasskeys";
 import { Check } from "@/components/Icons";
 
-export function Ajustes({ studio, chavePush }: { studio: Studio; chavePush: string }) {
+export function Ajustes({
+  studio,
+  chavePush,
+  passkeys,
+}: {
+  studio: Studio;
+  chavePush: string;
+  passkeys: Passkey[];
+}) {
   const [s, setS] = useState<Studio>(studio);
   const [estado, setEstado] = useState<"parado" | "salvo" | "erro">("parado");
   const [salvando, iniciar] = useTransition();
@@ -169,6 +178,14 @@ export function Ajustes({ studio, chavePush }: { studio: Studio; chavePush: stri
             <span>Avisamos no celular quando o cliente aprovar uma proposta.</span>
           </div>
           <AtivarNotificacoes chavePublica={chavePush} />
+        </section>
+
+        <section className="bloco">
+          <div className="bloco__topo">
+            <h2>Face ID</h2>
+            <span>Entre sem digitar a senha, com o rosto ou a impressão digital.</span>
+          </div>
+          <GerenciarPasskeys passkeys={passkeys} />
         </section>
 
         <section className="bloco">

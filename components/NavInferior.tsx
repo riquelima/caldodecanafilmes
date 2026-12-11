@@ -38,10 +38,30 @@ export function NavInferior() {
     return () => observador.disconnect();
   }, []);
 
+  // teclado aberto: a nav sobe junto e os campos ganham folga embaixo
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const medir = () => {
+      const bruto = Math.max(0, window.innerHeight - vv.height);
+      const teclado = bruto > 80 ? bruto : 0;
+      document.documentElement.style.setProperty("--teclado", `${Math.round(teclado)}px`);
+      document.documentElement.classList.toggle("teclado-aberto", teclado > 120);
+    };
+    medir();
+    vv.addEventListener("resize", medir);
+    vv.addEventListener("scroll", medir);
+    return () => {
+      vv.removeEventListener("resize", medir);
+      vv.removeEventListener("scroll", medir);
+      document.documentElement.style.removeProperty("--teclado");
+      document.documentElement.classList.remove("teclado-aberto");
+    };
+  }, []);
+
   useEffect(() => {
     let anterior = window.scrollY;
-    let acumulado = 0;
-    const aoRolar = () => {
+    let acumulado = 0;    const aoRolar = () => {
       const y = window.scrollY;
       const delta = y - anterior;
       anterior = y;

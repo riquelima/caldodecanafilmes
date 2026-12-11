@@ -8,6 +8,7 @@ import type { MudancasIA, ResumoIA } from "@/lib/ia";
 import { brl, totalDasLinhas, valorDoSinal } from "@/lib/money";
 import { uid } from "@/lib/defaults";
 import { lerTema } from "@/lib/modelos";
+import { vibrar } from "@/lib/feedback";
 import { pontoDate } from "@/lib/dates";
 import { comprimirImagem } from "@/lib/imagem";
 import { salvarPropostaAction, enviarFotoAction, gerarComIAAction, sortearModeloAction } from "@/app/actions/propostas";
@@ -70,7 +71,7 @@ export function Editor({
   const [listaModelos, setListaModelos] = useState<ModeloTema[]>(modelos);
   const [etapa, setEtapa] = useState(0);
   const [direcao, setDirecao] = useState<"frente" | "tras">("frente");
-  const [estado, setEstado] = useState<"salvo" | "salvando" | "erro">("salvo");
+  const [estado, setEstado] = useState<"salvo" | "salvando" | "erro" | "offline">("salvo");
   const [salvoEm, setSalvoEm] = useState(proposta.atualizadoEm);
   const [erros, setErros] = useState<Record<string, string>>({});
   const [aviso, setAviso] = useState("");
@@ -89,10 +90,25 @@ export function Editor({
   const pendente = useRef(false);
   const primeira = useRef(true);
 
+  const chavePendente = () => `caldo:pendente:${proposta.slug}`;
+
+  const guardarPendente = () => {
+    try {
+      localStorage.setItem(chavePendente(), JSON.stringify(pRef.current));
+    } catch {
+      /* armazenamento cheio/bloqueado: segue o fluxo normal */
+    }
+  };
+
   const salvarAgora = async () => {
     if (!sujo.current) return;
     if (emVoo.current) {
       pendente.current = true;
+      return;
+    }
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      guardarPendente();
+      setEstado("offline");
       return;
     }
     emVoo.current = true;
@@ -101,13 +117,21 @@ export function Editor({
       const resposta = await salvarPropostaAction(pRef.current);
       if (resposta.ok) {
         sujo.current = false;
+        try {
+          localStorage.removeItem(chavePendente());
+        } catch {
+          /* ok */
+        }
         setEstado("salvo");
         setSalvoEm(resposta.atualizadoEm);
+        vibrar(6);
       } else {
-        setEstado("erro");
+        guardarPendente();
+        setEstado(typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "erro");
       }
     } catch {
-      setEstado("erro");
+      guardarPendente();
+      setEstado(typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "erro");
     } finally {
       emVoo.current = false;
     }
@@ -117,6 +141,31 @@ export function Editor({
       await salvarAgora();
     }
   };
+
+  // fila offline: restaura o que ficou salvo neste aparelho e sincroniza
+  // assim que a conexão voltar
+  useEffect(() => {
+    try {
+      const bruto = localStorage.getItem(`caldo:pendente:${proposta.slug}`);
+      if (bruto) {
+        const restaurada = JSON.parse(bruto) as Proposta;
+        if (restaurada && restaurada.slug === proposta.slug) {
+          setP(restaurada);
+          sujo.current = true;
+          setEstado(navigator.onLine ? "salvando" : "offline");
+          window.setTimeout(() => void salvarAgora(), 600);
+        }
+      }
+    } catch {
+      /* pendência inválida é ignorada */
+    }
+    const aoVoltar = () => {
+      if (sujo.current) void salvarAgora();
+    };
+    window.addEventListener("online", aoVoltar);
+    return () => window.removeEventListener("online", aoVoltar);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (primeira.current) {
@@ -177,6 +226,30 @@ export function Editor({
       if (p.cronograma.some((etapa) => !etapa.data)) problemas.cronograma = "Preencha todas as datas.";
     }
     return problemas;
+  };
+
+  const deslize = useRef<{ x: number; y: number } | null>(null);
+
+  const aoDeslizarInicio = (evento: React.TouchEvent) => {
+    const alvo = evento.target as HTMLElement;
+    if (alvo.closest("input, textarea, select, .passos, .modelos, .chips, .ia__texto")) {
+      deslize.current = null;
+      return;
+    }
+    const toque = evento.touches[0];
+    deslize.current = { x: toque.clientX, y: toque.clientY };
+  };
+
+  const aoDeslizarFim = (evento: React.TouchEvent) => {
+    const inicio = deslize.current;
+    deslize.current = null;
+    if (!inicio) return;
+    const toque = evento.changedTouches[0];
+    const dx = toque.clientX - inicio.x;
+    const dy = Math.abs(toque.clientY - inicio.y);
+    if (Math.abs(dx) < 64 || dy > 48) return;
+    vibrar(8);
+    void irPara(dx < 0 ? etapa + 1 : etapa - 1);
   };
 
   const irPara = async (indice: number) => {
@@ -316,6 +389,7 @@ export function Editor({
 
   const aplicarIA = () => {
     if (!previaIA) return;
+    vibrar([25, 40, 25]);
     setP((atual) => ({ ...atual, ...previaIA.mudancas }));
     sujo.current = true;
     setEstado("salvando");
@@ -352,7 +426,11 @@ export function Editor({
   }, [etapa]);
 
   return (
-    <div className="editor">
+    <div
+      className="editor"
+      onTouchStart={aoDeslizarInicio}
+      onTouchEnd={aoDeslizarFim}
+    >
       <header className="editor__topo">
         <Link href="/" className="icone-botao" aria-label="Voltar para as propostas">
           <ArrowLeft size={22} />
@@ -360,7 +438,13 @@ export function Editor({
         <div className="editor__identidade">
           <p>Proposta nº {p.numero}</p>
           <span className={`editor__salvo editor__salvo--${estado}`}>
-            {estado === "salvando" ? "Salvando" : estado === "erro" ? "Não salvo" : "Salvo"}
+            {estado === "salvando"
+              ? "Salvando"
+              : estado === "offline"
+                ? "Sem conexão"
+                : estado === "erro"
+                  ? "Não salvo"
+                  : "Salvo"}
             {estado === "salvo" ? ` às ${horaCurta(salvoEm)}` : ""}
           </span>
         </div>

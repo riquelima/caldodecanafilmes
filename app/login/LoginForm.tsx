@@ -2,20 +2,55 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Lock } from "@/components/Icons";
+import { ArrowRight, Biometria, Lock } from "@/components/Icons";
 import { MarcaAnimada } from "@/components/MarcaAnimada";
 import { DicaApp } from "@/components/DicaApp";
-import { entrar, type LoginState } from "@/app/actions/auth";
+import {
+  comecarLoginPasskeyAction,
+  entrar,
+  terminarLoginPasskeyAction,
+  type LoginState,
+} from "@/app/actions/auth";
+import { autenticarPasskey, suportaPasskey } from "@/lib/passkey-client";
+import { vibrar } from "@/lib/feedback";
 
-export function LoginForm({ configurado }: { configurado: boolean }) {
+export function LoginForm({ configurado, temPasskey }: { configurado: boolean; temPasskey: boolean }) {
   const router = useRouter();
   const [estado, acao, pendente] = useActionState<LoginState, FormData>(entrar, null);
   const [visivel, setVisivel] = useState(false);
+  const [erroFace, setErroFace] = useState("");
+  const [entrandoFace, setEntrandoFace] = useState(false);
+  const [suportaFace, setSuportaFace] = useState(false);
+
+  useEffect(() => {
+    setSuportaFace(temPasskey && configurado && suportaPasskey());
+  }, [temPasskey, configurado]);
 
   useEffect(() => {
     if (estado?.erro) sessionStorage.removeItem("caldo:bem-vindo");
     if (estado?.ok) router.push("/");
   }, [estado, router]);
+
+  const entrarComFace = async () => {
+    if (entrandoFace) return;
+    setEntrandoFace(true);
+    setErroFace("");
+    try {
+      const opcoes = await comecarLoginPasskeyAction();
+      const credencial = await autenticarPasskey(opcoes);
+      const resultado = await terminarLoginPasskeyAction(credencial);
+      if (resultado?.ok) {
+        vibrar([20, 40, 20]);
+        router.push("/");
+      } else {
+        setErroFace(resultado?.erro || "Não foi possível entrar com Face ID. Use a senha.");
+      }
+    } catch {
+      setErroFace("Não foi possível entrar com Face ID. Use a senha.");
+    } finally {
+      setEntrandoFace(false);
+    }
+  };
 
   return (
     <main className="login">
@@ -115,6 +150,25 @@ export function LoginForm({ configurado }: { configurado: boolean }) {
               <ArrowRight size={20} />
             </button>
           </form>
+
+          {suportaFace ? (
+            <div className="login__face">
+              <button
+                type="button"
+                className="botao botao--secundario botao--largo"
+                onClick={entrarComFace}
+                disabled={entrandoFace || pendente}
+              >
+                <Biometria size={20} />
+                <span>{entrandoFace ? "Aguardando Face ID…" : "Entrar com Face ID"}</span>
+              </button>
+              {erroFace ? (
+                <p className="erro" role="alert">
+                  {erroFace}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
 
           <p className="login__pe">
             Caldo de Cana Filmes · uso interno

@@ -1,7 +1,7 @@
 // Só assets estáticos ficam em cache. Páginas e dados vão sempre à rede:
 // HTML velho em cache pode ser capturado na hora de "Adicionar à Tela de
 // Início" e o iPhone acaba criando um atalho que abre com a barra do Safari.
-const CACHE = "caldo-v4";
+const CACHE = "caldo-v5";
 const ESTATICOS = [
   "/assets/marca-caldo.png",
   "/fonts/barlow-condensed-400.woff2",
@@ -15,8 +15,13 @@ const ESTATICOS = [
 ];
 
 self.addEventListener("install", (evento) => {
-  self.skipWaiting();
+  // sem skipWaiting: a versão nova só assume quando a pessoa tocar em
+  // "Recarregar" no aviso (evita misturar HTML novo com JS antigo)
   evento.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ESTATICOS)));
+});
+
+self.addEventListener("message", (evento) => {
+  if (evento.data && evento.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", (evento) => {
@@ -49,6 +54,7 @@ self.addEventListener("fetch", (evento) => {
     url.pathname.startsWith("/fonts/") ||
     url.pathname.startsWith("/assets/") ||
     url.pathname.startsWith("/icones/") ||
+    url.pathname.startsWith("/screenshots/") ||
     url.pathname.startsWith("/animacao/")
   ) {
     evento.respondWith(

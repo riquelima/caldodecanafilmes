@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { exigirSessao } from "@/lib/auth";
 import { Tela } from "@/components/Tela";
 import { NavInferior } from "@/components/NavInferior";
+import { IndicadorConexao } from "@/components/IndicadorConexao";
+import { Atualizacao } from "@/components/Atualizacao";
 
 export default async function PainelLayout({ children }: { children: ReactNode }) {
   await exigirSessao();
@@ -11,6 +13,8 @@ export default async function PainelLayout({ children }: { children: ReactNode }
     <>
       <Tela>{children}</Tela>
       <NavInferior />
+      <IndicadorConexao />
+      <Atualizacao />
     </>
   );
 }

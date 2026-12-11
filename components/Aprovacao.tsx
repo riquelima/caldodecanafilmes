@@ -1,5 +1,6 @@
 "use client";
 
+import { vibrar } from "@/lib/feedback";
 import { useActionState, useState } from "react";
 import { useRouter } from "next/navigation";
 import { aprovarAction } from "@/app/actions/propostas";
@@ -19,6 +20,7 @@ export function Aprovacao({
     const nome = String(dados.get("nome") || "").trim();
     const resposta = await aprovarAction(slug, nome);
     if (!resposta.ok) return { ok: false, erro: "Não foi possível registrar agora. Tente de novo." };
+    vibrar([25, 40, 25]);
     router.refresh();
     return { ok: true };
   }, null);

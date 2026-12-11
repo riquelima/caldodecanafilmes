@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { obterStudio } from "@/lib/store";
+import { listarPasskeys, obterStudio } from "@/lib/store";
 import { Ajustes } from "@/components/Ajustes";
 import { ArrowLeft } from "@/components/Icons";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function AjustesPage() {
-  const studio = await obterStudio();
+  const [studio, passkeys] = await Promise.all([obterStudio(), listarPasskeys()]);
 
   return (
     <>
@@ -25,7 +25,7 @@ export default async function AjustesPage() {
         </div>
         <span style={{ width: 44 }} aria-hidden />
       </header>
-      <Ajustes studio={studio} chavePush={process.env.VAPID_PUBLICO || ""} />
+      <Ajustes studio={studio} chavePush={process.env.VAPID_PUBLICO || ""} passkeys={passkeys} />
     </>
   );
 }

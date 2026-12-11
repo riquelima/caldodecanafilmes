@@ -24,6 +24,7 @@
   --r: 16px;
   --topo: 58px;
   --nav-altura: 70px;
+  --teclado: 0px;
   --fonte-titulo: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
   --fonte-texto: "Source Serif 4", Georgia, "Times New Roman", serif;
   --fonte-marca: "Barlow Condensed", "Arial Narrow", sans-serif;
@@ -318,6 +319,7 @@ img {
   min-width: 0;
   min-height: 48px;
   padding: 11px 14px;
+  scroll-margin-bottom: calc(var(--nav-altura, 62px) + var(--teclado, 0px) + 16px);
   border: 1px solid var(--linha-forte);
   border-radius: 10px;
   background: var(--branco);
@@ -668,6 +670,13 @@ img {
   border-bottom: 1px solid rgba(28, 111, 69, 0.3);
 }
 
+.login__face {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .dica-app {
   margin-top: 14px;
   padding: 10px 12px;
@@ -713,6 +722,57 @@ img {
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--verde-escuro);
+}
+
+.passkeys {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passkeys li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--branco);
+}
+
+.passkeys__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--creme);
+  color: var(--verde-escuro);
+}
+
+.passkeys__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.passkeys__info strong {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--verde-escuro);
+}
+
+.passkeys__info small {
+  font-size: 11.5px;
+  color: var(--tinta-suave);
 }
 
 /* ---------- topo do app ---------- */
@@ -1244,6 +1304,90 @@ img {
 
 .editor__salvo--erro::before {
   background: var(--perigo);
+}
+
+.editor__salvo--offline {
+  color: var(--laranja-escuro);
+}
+
+.editor__salvo--offline::before {
+  background: var(--laranja);
+}
+
+/* ---------- avisos do sistema (versão nova / sem conexão) ---------- */
+
+.aviso-versao {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--nav-altura, 62px) + 26px + env(safe-area-inset-bottom));
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 24px);
+  padding: 10px 10px 10px 14px;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 240, 212, 0.7)
+  );
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 16px 36px -20px rgba(31, 42, 36, 0.6);
+  font-family: var(--fonte-texto);
+  font-size: 13px;
+  color: var(--tinta);
+  animation: aviso-versao-entra 0.35s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+.aviso-versao button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--verde);
+  color: #fff8e9;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@keyframes aviso-versao-entra {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.sem-conexao {
+  position: fixed;
+  top: calc(var(--topo) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(31, 42, 36, 0.92);
+  color: #fff8e9;
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  box-shadow: 0 12px 28px -16px rgba(31, 42, 36, 0.7);
+  animation: aviso-versao-entra 0.3s ease both;
 }
 
 .editor__ver {
@@ -3245,6 +3389,24 @@ textarea {
 
 /* ---------- abas (pager horizontal entre as telas da navbar) ---------- */
 
+.puxar {
+  position: fixed;
+  top: calc(var(--topo) + 6px);
+  left: 50%;
+  z-index: 45;
+  margin-left: -22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  box-shadow: var(--sombra-alta);
+  pointer-events: none;
+}
+
 .abas {
   position: relative;
   overflow-x: clip;
@@ -3289,7 +3451,7 @@ textarea {
     inset 0 1.5px 0.5px rgba(255, 255, 255, 0.95),
     inset 0 -1px 1px rgba(28, 111, 69, 0.06),
     0 20px 44px -24px rgba(31, 42, 36, 0.65);
-  transform: translateZ(0);
+  transform: translateZ(0) translateY(calc(-1 * var(--teclado, 0px)));
 }
 
 .nav-inferior__pilula {
@@ -3712,7 +3874,7 @@ textarea {
     right: auto;
     bottom: 18px;
     width: min(420px, calc(100% - 32px));
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateY(calc(-1 * var(--teclado, 0px)));
   }
 
   .painel__novo .botao--largo {

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { salvarPushAction, testarPushAction } from "@/app/actions/propostas";
 import { Check, Relogio } from "@/components/Icons";
+import { vibrar } from "@/lib/feedback";
 
 type Estado = "verificando" | "indisponivel" | "instalar" | "inativo" | "ativo" | "ocupado" | "erro";
 
@@ -84,6 +85,7 @@ export function AtivarNotificacoes({ chavePublica }: { chavePublica: string }) {
         }));
       const resposta = await salvarPushAction(daInscricao(inscricao));
       if (!resposta.ok) throw new Error(resposta.erro);
+      vibrar([20, 40, 20]);
       setEstado("ativo");
     } catch {
       setEstado("erro");

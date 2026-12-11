@@ -6,6 +6,8 @@ import type {
   DB,
   Equipamento,
   ModeloTema,
+  Passkey,
+  PasskeyCompleta,
   Profissional,
   Proposta,
   PushInscricao,
@@ -655,6 +657,92 @@ export async function excluirPushInscricao(endpoint: string): Promise<void> {
   await api(`caldo_push_inscricoes?endpoint=eq.${encodeURIComponent(endpoint)}`, { method: "DELETE" });
 }
 
+/* ---------- passkeys (Face ID / impressão digital) ---------- */
+
+export async function listarPasskeys(): Promise<Passkey[]> {
+  if (!usaBanco()) return (await lerDB()).passkeys;
+  const rs = await selecionar("caldo_passkeys?select=id,nome,criado_em&order=criado_em.asc");
+  return rs.map((r) => ({
+    id: r.id,
+    nome: r.nome || "Face ID",
+    criadoEm: r.criado_em,
+  }));
+}
+
+export async function existePasskey(): Promise<boolean> {
+  if (!usaBanco()) return (await lerDB()).passkeys.length > 0;
+  const rs = await selecionar("caldo_passkeys?select=id&limit=1");
+  return rs.length > 0;
+}
+
+export async function obterPasskey(id: string): Promise<PasskeyCompleta | null> {
+  if (!usaBanco()) {
+    const achada = (await lerDB()).passkeys.find((p) => p.id === id);
+    return achada || null;
+  }
+  const rs = await selecionar(
+    `caldo_passkeys?select=*&id=eq.${encodeURIComponent(id)}`,
+  );
+  if (rs.length === 0) return null;
+  const r = rs[0];
+  return {
+    id: r.id,
+    publicKey: r.public_key,
+    counter: Number(r.counter) || 0,
+    transports: r.transports ? String(r.transports).split(",").filter(Boolean) : undefined,
+    nome: r.nome || "Face ID",
+    criadoEm: r.criado_em,
+  };
+}
+
+export async function salvarPasskey(p: PasskeyCompleta): Promise<void> {
+  if (!usaBanco()) {
+    const db = await lerDB();
+    db.passkeys = [p, ...db.passkeys.filter((x) => x.id !== p.id)];
+    await gravarDB(db);
+    return;
+  }
+  await api("caldo_passkeys", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify([
+      {
+        id: p.id,
+        public_key: p.publicKey,
+        counter: p.counter,
+        transports: p.transports?.join(",") || null,
+        nome: p.nome,
+      },
+    ]),
+  });
+}
+
+export async function atualizarContadorPasskey(id: string, counter: number): Promise<void> {
+  if (!usaBanco()) {
+    const db = await lerDB();
+    const achada = db.passkeys.find((p) => p.id === id);
+    if (achada) {
+      achada.counter = counter;
+      await gravarDB(db);
+    }
+    return;
+  }
+  await api(`caldo_passkeys?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify({ counter }),
+  });
+}
+
+export async function excluirPasskey(id: string): Promise<void> {
+  if (!usaBanco()) {
+    const db = await lerDB();
+    db.passkeys = db.passkeys.filter((p) => p.id !== id);
+    await gravarDB(db);
+    return;
+  }
+  await api(`caldo_passkeys?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
 /* ---------- fallback local (desenvolvimento) ---------- */
 
 function seed(): DB {
@@ -665,6 +753,7 @@ function seed(): DB {
     profissionais: [],
     equipamentos: [],
     modelos: [],
+    passkeys: [],
   };
 }
 
@@ -677,6 +766,7 @@ function normalizar(db: Partial<DB> | null): DB {
     profissionais: Array.isArray(db.profissionais) ? db.profissionais : [],
     equipamentos: Array.isArray(db.equipamentos) ? db.equipamentos : [],
     modelos: Array.isArray(db.modelos) ? db.modelos : [],
+    passkeys: Array.isArray(db.passkeys) ? db.passkeys : [],
   };
 }
 

@@ -11,7 +11,8 @@ import {
   excluirPropostaAction,
   marcarEnviadaAction,
 } from "@/app/actions/propostas";
-import { Check, Copy, Download, Duplicate, External, Trash, WhatsApp } from "@/components/Icons";
+import { Check, Copy, Download, Duplicate, External, Share, Trash, WhatsApp } from "@/components/Icons";
+import { vibrar } from "@/lib/feedback";
 
 const ROTULOS = { rascunho: "Rascunho", enviada: "Enviada", aprovada: "Aprovada" } as const;
 
@@ -52,6 +53,27 @@ export function AcoesProposta({ proposta }: { proposta: Proposta }) {
   const pdf = async () => {
     await marcarEnviada();
     window.open(`/p/${proposta.slug}/pdf?auto=1`, "_blank", "noopener");
+  };
+
+  /** Folha de compartilhamento do sistema (WhatsApp, e-mail etc.);
+      sem suporte, copia o link. */
+  const compartilhar = async () => {
+    await marcarEnviada();
+    const dados = {
+      title: `Proposta nº ${proposta.numero} · Caldo de Cana Filmes`,
+      text: mensagemWhatsApp(proposta),
+      url: url(),
+    };
+    if (typeof navigator !== "undefined" && "share" in navigator) {
+      try {
+        await navigator.share(dados);
+        vibrar(10);
+        return;
+      } catch (erro) {
+        if ((erro as Error)?.name === "AbortError") return;
+      }
+    }
+    await copiar();
   };
 
   const duplicar = async () => {
@@ -133,6 +155,10 @@ export function AcoesProposta({ proposta }: { proposta: Proposta }) {
           <button type="button" className="botao botao--secundario" onClick={whatsapp}>
             <WhatsApp size={19} />
             WhatsApp
+          </button>
+          <button type="button" className="botao botao--secundario" onClick={() => void compartilhar()}>
+            <Share size={19} />
+            Compartilhar
           </button>
           <a href={`/p/${proposta.slug}`} target="_blank" rel="noopener" className="botao botao--fantasma">
             <External size={18} />

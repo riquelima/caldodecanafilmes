@@ -109,6 +109,19 @@ export type Studio = {
   validadeDias: number;
 };
 
+/** Chave de acesso (passkey) registrada neste aparelho/servidor. */
+export type Passkey = {
+  id: string;
+  nome: string;
+  criadoEm: string;
+};
+
+export type PasskeyCompleta = Passkey & {
+  publicKey: string;
+  counter: number;
+  transports?: string[];
+};
+
 export type DB = {
   version: 1;
   propostas: Proposta[];
@@ -116,4 +129,5 @@ export type DB = {
   profissionais: Profissional[];
   equipamentos: Equipamento[];
   modelos: ModeloTema[];
+  passkeys: PasskeyCompleta[];
 };

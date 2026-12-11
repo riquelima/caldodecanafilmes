@@ -221,3 +221,33 @@ export function Sparkles({ size = 20, className }: IconProps) {
     </svg>
   );
 }
+
+export function Share({ size = 20, className }: IconProps) {
+  return (
+    <svg {...base(size, className)}>
+      <circle cx="6" cy="12" r="2.4" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="17.5" cy="5.5" r="2.4" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="17.5" cy="18.5" r="2.4" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M8.2 10.8l7-4M8.2 13.2l7 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function Biometria({ size = 20, className }: IconProps) {
+  return (
+    <svg {...base(size, className)}>
+      <path
+        d="M6.5 3.8a8 8 0 0111 0c1.4 1.3 2 3 2 5.2v2.6M17.5 3.8a8 8 0 00-11 0C5.1 5.1 4.5 6.8 4.5 9v3"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M8.2 6.4a5.2 5.2 0 017.6 0c.9.9 1.2 2 1.2 3.4v3.4M6.7 9.8c0 2.6-.3 4.6-.9 6.6M12 8c1.6 0 2.6.5 3.2 1.5.5.9.8 2 .8 3.5v3M9.4 9.6c-.6 1-1 2.6-1 5M12 11.8v5.4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
