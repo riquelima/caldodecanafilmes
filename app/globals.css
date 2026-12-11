@@ -684,6 +684,37 @@ img {
   color: var(--verde-escuro);
 }
 
+.notificacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notificacoes__estado {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+.notificacoes__estado svg {
+  flex: 0 0 auto;
+  color: var(--verde);
+}
+
+.notificacoes__acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.notificacoes__aviso {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--verde-escuro);
+}
+
 /* ---------- topo do app ---------- */
 
 .topo {

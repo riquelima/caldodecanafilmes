@@ -25,7 +25,7 @@ export default async function AjustesPage() {
         </div>
         <span style={{ width: 44 }} aria-hidden />
       </header>
-      <Ajustes studio={studio} />
+      <Ajustes studio={studio} chavePush={process.env.VAPID_PUBLICO || ""} />
     </>
   );
 }

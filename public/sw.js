@@ -64,3 +64,40 @@ self.addEventListener("fetch", (evento) => {
     );
   }
 });
+
+/* ---------- notificações push ---------- */
+
+self.addEventListener("push", (evento) => {
+  let dados = {};
+  try {
+    dados = evento.data ? evento.data.json() : {};
+  } catch {
+    dados = { corpo: evento.data ? evento.data.text() : "" };
+  }
+  const titulo = dados.titulo || "Caldo de Cana Filmes";
+  evento.waitUntil(
+    self.registration.showNotification(titulo, {
+      body: dados.corpo || "Tem novidade no sistema de propostas.",
+      icon: "/icones/icon-192.png",
+      badge: "/icones/icon-192.png",
+      data: { url: dados.url || "/" },
+      vibrate: [80, 40, 80],
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (evento) => {
+  evento.notification.close();
+  const url = (evento.notification.data && evento.notification.data.url) || "/";
+  evento.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((janelas) => {
+      for (const janela of janelas) {
+        if (janela.url.startsWith(self.location.origin)) {
+          janela.navigate(url);
+          return janela.focus();
+        }
+      }
+      return self.clients.openWindow(url);
+    }),
+  );
+});

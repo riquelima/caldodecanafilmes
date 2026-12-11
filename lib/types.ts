@@ -69,6 +69,14 @@ export type Equipamento = {
   valor: number;
 };
 
+/** Inscrição de push (Web Push) de um aparelho do administrador. */
+export type PushInscricao = {
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  agente?: string;
+};
+
 export type Studio = {
   nome: string;
   tagline: string;

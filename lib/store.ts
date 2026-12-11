@@ -2,7 +2,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { del, get, put } from "@vercel/blob";
-import type { DB, Equipamento, Profissional, Proposta, Studio } from "./types";
+import type { DB, Equipamento, Profissional, Proposta, PushInscricao, Studio } from "./types";
 import { criarProposta, proximoNumero, STUDIO_PADRAO } from "./defaults";
 
 /* ============================================================
@@ -570,6 +570,56 @@ export async function excluirEquipamento(id: string): Promise<void> {
     return;
   }
   await api(`caldo_equipamentos?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
+/* ---------- push (notificações) ---------- */
+
+export async function listarPushInscricoes(): Promise<PushInscricao[]> {
+  if (!usaBanco()) {
+    try {
+      const texto = await fs.readFile(path.join(DATA_DIR, "push.json"), "utf8");
+      return JSON.parse(texto) as PushInscricao[];
+    } catch {
+      return [];
+    }
+  }
+  const rs = await selecionar("caldo_push_inscricoes?select=*&order=criado_em.asc");
+  return rs.map((r) => ({
+    endpoint: r.endpoint,
+    p256dh: r.p256dh,
+    auth: r.auth,
+    agente: r.agente || undefined,
+  }));
+}
+
+export async function salvarPushInscricao(i: PushInscricao): Promise<void> {
+  const limpo = {
+    endpoint: String(i.endpoint).slice(0, 500),
+    p256dh: String(i.p256dh).slice(0, 200),
+    auth: String(i.auth).slice(0, 100),
+    agente: i.agente ? String(i.agente).slice(0, 200) : null,
+  };
+  if (!usaBanco()) {
+    const lista = (await listarPushInscricoes()).filter((x) => x.endpoint !== limpo.endpoint);
+    lista.push({ ...limpo, agente: limpo.agente || undefined });
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.writeFile(path.join(DATA_DIR, "push.json"), JSON.stringify(lista, null, 2));
+    return;
+  }
+  await api("caldo_push_inscricoes", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify([limpo]),
+  });
+}
+
+export async function excluirPushInscricao(endpoint: string): Promise<void> {
+  if (!usaBanco()) {
+    const lista = (await listarPushInscricoes()).filter((x) => x.endpoint !== endpoint);
+    await fs.writeFile(path.join(DATA_DIR, "push.json"), JSON.stringify(lista, null, 2)).catch(() => {});
+    return;
+  }
+  await api(`caldo_push_inscricoes?endpoint=eq.${encodeURIComponent(endpoint)}`, { method: "DELETE" });
 }
 
 /* ---------- fallback local (desenvolvimento) ---------- */

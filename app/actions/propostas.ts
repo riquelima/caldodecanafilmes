@@ -19,10 +19,12 @@ import {
   salvarMidia,
   salvarProfissional,
   salvarProposta,
+  salvarPushInscricao,
   salvarStudio,
 } from "@/lib/store";
 import { gerarComIA } from "@/lib/ia";
-import type { Equipamento, Profissional, Proposta, Studio } from "@/lib/types";
+import { enviarPush } from "@/lib/push";
+import type { Equipamento, Profissional, Proposta, PushInscricao, Studio } from "@/lib/types";
 
 export async function criarPropostaAction() {
   await exigirSessao();
@@ -71,11 +73,41 @@ export async function aprovarAction(slug: string, nome: string) {
   if (!proposta) return { ok: false as const };
   revalidatePath(`/p/${slug}`);
   revalidatePath("/");
+
+  const aprovacao = proposta.aprovacao;
+  const agora = aprovacao && Date.now() - Date.parse(aprovacao.em) < 60_000;
+  if (agora) {
+    await enviarPush(
+      `Proposta nº ${proposta.numero} aprovada`,
+      `${nome.trim() || "O cliente"} aprovou${proposta.cliente ? ` o trabalho da ${proposta.cliente}` : " a proposta"}.`,
+      `/propostas/${proposta.slug}/proposta`,
+    ).catch(() => {});
+  }
+
   return {
     ok: true as const,
     aprovacao: proposta.aprovacao,
     status: proposta.status,
   };
+}
+
+export async function salvarPushAction(inscricao: PushInscricao) {
+  await exigirSessao();
+  if (!inscricao?.endpoint || !inscricao.p256dh || !inscricao.auth) {
+    return { ok: false as const, erro: "Inscrição de notificação inválida." };
+  }
+  await salvarPushInscricao(inscricao);
+  return { ok: true as const };
+}
+
+export async function testarPushAction() {
+  await exigirSessao();
+  const resultado = await enviarPush(
+    "Caldo de Cana Filmes",
+    "Notificação de teste: se você está vendo isso, o push está funcionando.",
+    "/",
+  );
+  return resultado;
 }
 
 export async function salvarStudioAction(studio: Studio) {
