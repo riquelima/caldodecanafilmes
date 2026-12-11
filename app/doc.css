@@ -380,9 +380,14 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  height: 21px;
+  min-height: 21px;
   font-size: 13px;
-  line-height: 21px;
+  line-height: 17px;
+  padding: 2px 0;
+}
+
+.doc-linhas li > span {
+  min-width: 0;
 }
 
 .doc-linhas em {
@@ -396,17 +401,21 @@
 
 .doc-sinal {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin: 5px 0 0;
-  padding: 0 8px;
-  height: 25px;
+  margin: 7px 0 0;
+  padding: 4px 8px;
+  min-height: 25px;
   border-radius: 4px;
   background: var(--creme);
   font-size: 14px;
-  line-height: 25px;
+  line-height: 1.2;
   font-weight: 700;
+}
+
+.doc-sinal > span {
+  min-width: 0;
 }
 
 .doc-sinal strong {
