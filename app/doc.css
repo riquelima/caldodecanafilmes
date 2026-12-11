@@ -797,6 +797,90 @@
   border-radius: 50%;
 }
 
+
+/* ---------- paletas e arranjos dos modelos fixos ---------- */
+
+.doc--traco {
+  --verde: #22303a;
+  --creme: #f5f2e9;
+  --laranja: #c4703b;
+  --amarelo: #e8dcc0;
+  --tinta: #1a2228;
+}
+
+.doc--traco .doc-colunas {
+  flex-direction: row-reverse;
+}
+
+.doc--traco .doc-pessoa__foto {
+  border-radius: 4px;
+}
+
+.doc--editorial {
+  --verde: #1f3557;
+  --creme: #f8f2e4;
+  --laranja: #c9962c;
+  --amarelo: #ead9a8;
+  --tinta: #1b2430;
+}
+
+.doc--editorial .doc-pill {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.doc--editorial .doc-equipe {
+  justify-content: flex-start;
+  gap: 26px;
+}
+
+.doc--editorial .doc-pessoa__foto {
+  border-radius: 2px;
+}
+
+.doc--bloco {
+  --verde: #23482e;
+  --creme: #fff4e0;
+  --laranja: #e4572e;
+  --amarelo: #f2b33d;
+  --tinta: #1b211a;
+}
+
+.doc--bloco .doc-crono {
+  margin-top: 16px;
+  padding-top: 20px;
+  padding-bottom: 8px;
+}
+
+.doc--bloco .doc-crono__lista {
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+}
+
+.doc--bloco .doc-crono__lista li {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.doc--bloco .doc-crono__data {
+  min-width: 44px;
+  font-size: 11.5px;
+  line-height: 13px;
+}
+
+.doc--bloco .doc-crono__label {
+  font-size: 11px;
+  line-height: 13px;
+}
+
+.doc--bloco .doc-pessoa__foto,
+.doc--bloco .doc-pessoa__foto img {
+  border-radius: 50%;
+}
+
 /* ---------- impressão ---------- */
 
 @page {

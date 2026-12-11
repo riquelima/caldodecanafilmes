@@ -1611,7 +1611,15 @@ img {
 
 .modelo__mini--traco::before {
   background: transparent;
-  box-shadow: inset 0 0 0 1px var(--verde);
+  box-shadow: inset 0 0 0 1px #22303a;
+}
+
+.modelo__mini--editorial::before {
+  background: #1f3557;
+}
+
+.modelo__mini--bloco::before {
+  background: #e4572e;
 }
 
 .modelo__mini--editorial::before {
