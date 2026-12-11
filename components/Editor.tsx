@@ -25,6 +25,11 @@ const ETAPAS = [
 const PARCELAS = ["à vista", "2x", "3x", "4x"];
 const QUANDO = ["na entrega", "na captação", "50% na captação e 50% na entrega"];
 
+const MODELOS_DOC = [
+  { id: "", nome: "Padrão" },
+  { id: "traco", nome: "Traço" },
+];
+
 const horaCurta = (iso: string) =>
   new Intl.DateTimeFormat("pt-BR", {
     hour: "2-digit",
@@ -491,6 +496,35 @@ export function Editor({
                     valor={p.validadeEm}
                     onChange={(valor) => alterar("validadeEm", valor)}
                   />
+                </div>
+
+                <div className="campo">
+                  <span className="campo__rotulo">Modelo do documento</span>
+                  <div className="chips">
+                    {MODELOS_DOC.map((modelo) => (
+                      <button
+                        key={modelo.id}
+                        type="button"
+                        className={`chip ${p.modelo === modelo.id ? "chip--ativo" : ""}`}
+                        onClick={() => alterar("modelo", modelo.id)}
+                        aria-pressed={p.modelo === modelo.id}
+                      >
+                        {modelo.nome}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      className="chip chip--sorteio"
+                      onClick={() =>
+                        alterar(
+                          "modelo",
+                          MODELOS_DOC[Math.floor(Math.random() * MODELOS_DOC.length)].id,
+                        )
+                      }
+                    >
+                      Aleatório
+                    </button>
+                  </div>
                 </div>
               </section>
 

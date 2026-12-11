@@ -632,6 +632,41 @@
   background: var(--creme);
 }
 
+/* ---------- modelo Traço (contorno) ---------- */
+
+.doc--traco .doc-id {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--verde);
+  color: var(--verde);
+}
+
+.doc--traco .doc-pill {
+  background: #fff;
+  color: var(--verde);
+  box-shadow: inset 0 0 0 1px var(--laranja);
+}
+
+.doc--traco .doc-card--pagamento {
+  background: #fff;
+  color: var(--verde);
+  box-shadow: inset 0 0 0 1.5px var(--laranja);
+}
+
+.doc--traco .doc-card--pagamento .doc-pill {
+  background: var(--verde);
+  color: var(--creme);
+  box-shadow: none;
+}
+
+.doc--traco .doc-card--pagamento .doc-subtitulo {
+  color: var(--laranja-escuro);
+}
+
+.doc--traco .doc-sinal {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--verde);
+}
+
 /* ---------- impressão ---------- */
 
 @page {

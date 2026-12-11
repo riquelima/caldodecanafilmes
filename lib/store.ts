@@ -104,6 +104,7 @@ function mapear(r: any, linhas: any[], servicos: any[], cronograma: any[], equip
     cronograma: cronograma.map((c) => ({ id: c.id, label: c.etapa, data: c.data || "" })),
     equipe: equipe.map((e) => ({ id: e.id, nome: e.nome, pronomes: e.pronomes, funcao: e.funcao, foto: e.foto })),
     aprovacao: r.aprovada_em ? { em: r.aprovada_em, por: r.aprovada_por || "" } : null,
+    modelo: r.modelo || "",
   };
 }
 
@@ -317,6 +318,7 @@ export async function salvarProposta(
       parcelas: entrada.parcelas ?? "",
       pagamento_quando: entrada.pagamentoQuando ?? "",
       pix: entrada.pix ?? "",
+      modelo: entrada.modelo || "",
       atualizado_em: agora,
     }),
   });

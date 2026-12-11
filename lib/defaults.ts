@@ -100,6 +100,7 @@ export function criarProposta(numero: string, studio: Studio): Proposta {
       { id: uid(), label: CRONOGRAMA_PADRAO[4], data: addDaysISO(hoje, 21) },
     ],
     equipe: [],
+    modelo: "",
     aprovacao: null,
   };
 }

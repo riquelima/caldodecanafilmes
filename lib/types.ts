@@ -49,6 +49,8 @@ export type Proposta = {
   pix: string;
   cronograma: Etapa[];
   equipe: Pessoa[];
+  /** modelo visual do documento: "" (padrão) ou "traco" */
+  modelo: string;
   aprovacao: Aprovacao | null;
 };
 
