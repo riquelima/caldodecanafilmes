@@ -1,7 +1,8 @@
-import type { Equipamento, Etapa, Linha, Pessoa, Profissional, Proposta, Studio } from "./types";
+import type { Equipamento, Etapa, Linha, Pessoa, Profissional, Proposta, Studio, ModeloTema } from "./types";
 import { brl, totalDasLinhas } from "./money";
 import { pontoDate, todayISO } from "./dates";
 import { uid } from "./defaults";
+import { CORES_PADRAO, hexValido, temaLegivel } from "./modelos";
 
 /* ============================================================
    IA da proposta: OpenCode Go (OpenAI Responses API)
@@ -332,29 +333,48 @@ function validar(
   return { mudancas: m, resumo };
 }
 
-/* ---------- sorteio de modelo visual ---------- */
+/* ---------- tema visual gerado pela IA ---------- */
 
-const MODELOS_VISUAIS = ["padrao", "traco", "editorial", "bloco"];
-const ACENTOS = ["nenhum", "laranja", "amarelo"];
-
-/** A IA escolhe uma combinação de modelo + acento; null se não der. */
-export async function sortearModeloComIA(): Promise<string | null> {
+export async function gerarTemaComIA(): Promise<ModeloTema | null> {
   if (!process.env.OPENCODE_API_KEY) return null;
   try {
     const resposta = await conversar(
-      `Você sorteia o visual da proposta da Caldo de Cana Filmes. Responda só com JSON, sem markdown: {"modelo":"...","acento":"..."}. modelo deve ser um de: ${MODELOS_VISUAIS.join(", ")}. acento deve ser um de: ${ACENTOS.join(", ")}. Seja imprevisível e varie bastante.`,
-      "sorteie um visual agora",
-      "low",
-      300,
+      `Você é diretor de arte da Caldo de Cana Filmes, produtora audiovisual de Recife. Crie um tema visual marcante para uma proposta comercial em A4, mantendo a logo e a legibilidade.
+Responda só com JSON, sem markdown:
+{"nome":"2 a 3 palavras","base":"padrao|traco|editorial|bloco","cores":{"verde":"#RRGGBB","creme":"#RRGGBB","laranja":"#RRGGBB","amarelo":"#RRGGBB","tinta":"#RRGGBB"},"raio":0,"fotoRedonda":false}
+Regras:
+- "base" define a estrutura: padrao (blocos cheios), traco (contornos), editorial (linhas finas), bloco (blocos fortes).
+- "verde" é a identidade/fundo principal, "creme" é o fundo claro dos textos, "laranja" é o destaque, "amarelo" é apoio.
+- Contraste alto: texto escuro sobre creme, creme sobre verde.
+- "raio" de 0 a 24 (0 = cantos retos, 24 = bem arredondado).
+- "fotoRedonda": true para fotos da equipe em círculo.
+- Varie bastante: cores quentes, frias, terrosas, monocromáticas. Não repita sempre o mesmo verde.`,
+      "crie um tema agora",
+      "high",
+      900,
     );
     const bruto = extrairJSON(resposta);
-    const modelo = MODELOS_VISUAIS.includes(String(bruto.modelo)) ? String(bruto.modelo) : "padrao";
-    const acento = ACENTOS.includes(String(bruto.acento)) ? String(bruto.acento) : "nenhum";
-    return [modelo === "padrao" ? "" : modelo, acento === "nenhum" ? "" : `acento-${acento}`]
-      .filter(Boolean)
-      .join(" ");
+    const bases = ["padrao", "traco", "editorial", "bloco"];
+    const base = bases.includes(String(bruto.base)) ? String(bruto.base) : "padrao";
+    const c = (bruto.cores || {}) as Record<string, unknown>;
+    const cores = {
+      verde: hexValido(c.verde) ? c.verde : CORES_PADRAO.verde,
+      creme: hexValido(c.creme) ? c.creme : CORES_PADRAO.creme,
+      laranja: hexValido(c.laranja) ? c.laranja : CORES_PADRAO.laranja,
+      amarelo: hexValido(c.amarelo) ? c.amarelo : CORES_PADRAO.amarelo,
+      tinta: hexValido(c.tinta) ? c.tinta : CORES_PADRAO.tinta,
+    };
+    if (!temaLegivel(cores)) return null;
+    return {
+      id: uid(),
+      nome: limpar(bruto.nome, 40) || "Tema da IA",
+      base: (base === "padrao" ? "" : base) as ModeloTema["base"],
+      cores,
+      raio: Math.max(0, Math.min(24, Math.round(Number(bruto.raio) || 0))),
+      fotoRedonda: Boolean(bruto.fotoRedonda),
+    };
   } catch (erro) {
-    console.error("[ia-sorteio]", erro instanceof Error ? erro.message : erro);
+    console.error("[ia-tema]", erro instanceof Error ? erro.message : erro);
     return null;
   }
 }

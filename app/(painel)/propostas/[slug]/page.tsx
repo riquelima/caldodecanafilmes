@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import {
   listarEquipamentos,
+  listarModelos,
   listarProfissionais,
   obterProposta,
   obterStudio,
@@ -16,11 +17,12 @@ export default async function EditarPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [proposta, studio, profissionais, equipamentos] = await Promise.all([
+  const [proposta, studio, profissionais, equipamentos, modelos] = await Promise.all([
     obterProposta(slug),
     obterStudio(),
     listarProfissionais(),
     listarEquipamentos(),
+    listarModelos(),
   ]);
   if (!proposta) notFound();
   return (
@@ -29,6 +31,7 @@ export default async function EditarPage({
       studio={studio}
       profissionais={profissionais}
       equipamentos={equipamentos}
+      modelos={modelos}
     />
   );
 }

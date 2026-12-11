@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { Equipamento, Pessoa, Profissional, Proposta, Studio } from "@/lib/types";
+import type { Equipamento, ModeloTema, Pessoa, Profissional, Proposta, Studio } from "@/lib/types";
 import type { MudancasIA, ResumoIA } from "@/lib/ia";
 import { brl, totalDasLinhas, valorDoSinal } from "@/lib/money";
 import { uid } from "@/lib/defaults";
+import { lerTema } from "@/lib/modelos";
 import { pontoDate } from "@/lib/dates";
 import { comprimirImagem } from "@/lib/imagem";
 import { salvarPropostaAction, enviarFotoAction, gerarComIAAction, sortearModeloAction } from "@/app/actions/propostas";
@@ -32,6 +33,18 @@ const MODELOS_DOC = [
   { id: "bloco", nome: "Bloco" },
 ];
 
+const primeiroNome = (nome: string) => (nome || "").trim().split(/\s+/)[0] || "";
+
+const iniciaisPessoa = (nome: string) =>
+  (nome || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase() || "?";
+
 const horaCurta = (iso: string) =>
   new Intl.DateTimeFormat("pt-BR", {
     hour: "2-digit",
@@ -44,14 +57,17 @@ export function Editor({
   studio,
   profissionais,
   equipamentos,
+  modelos,
 }: {
   proposta: Proposta;
   studio: Studio;
   profissionais: Profissional[];
   equipamentos: Equipamento[];
+  modelos: ModeloTema[];
 }) {
   const router = useRouter();
   const [p, setP] = useState<Proposta>(proposta);
+  const [listaModelos, setListaModelos] = useState<ModeloTema[]>(modelos);
   const [etapa, setEtapa] = useState(0);
   const [direcao, setDirecao] = useState<"frente" | "tras">("frente");
   const [estado, setEstado] = useState<"salvo" | "salvando" | "erro">("salvo");
@@ -140,6 +156,7 @@ export function Editor({
 
   const total = totalDasLinhas(p.linhas);
   const sinal = valorDoSinal(p.linhas, p.sinalPct);
+  const fotoMini = p.equipe.find((x) => x.foto)?.foto;
 
   const validar = (indice: number) => {
     const problemas: Record<string, string> = {};
@@ -317,7 +334,10 @@ export function Editor({
     setSorteando(true);
     try {
       const r = await sortearModeloAction();
-      if (r.ok) alterar("modelo", r.modelo);
+      if (r.ok) {
+        alterar("modelo", r.modelo);
+        setListaModelos((atual) => [r.tema, ...atual.filter((m) => m.id !== r.tema.id)].slice(0, 24));
+      }
     } catch {
       /* mantém o modelo atual */
     } finally {
@@ -490,7 +510,7 @@ export function Editor({
               <section className="bloco">
                 <div className="bloco__topo">
                   <h2>Documento</h2>
-                  <span>O número sai automático. A validade é contada de hoje.</span>
+                  <span className="agora-uma-linha">O número sai automático. A validade é contada de hoje.</span>
                 </div>
                 <div className="grade grade--documento">
                   <CampoTexto
@@ -545,11 +565,46 @@ export function Editor({
                             className={`modelo__mini modelo__mini--${modelo.id || "padrao"}`}
                             aria-hidden
                           >
+                            <em
+                              className="modelo__foto"
+                              style={fotoMini ? { backgroundImage: `url(${fotoMini})` } : undefined}
+                            />
                             <i />
                             <i />
                             <i />
                           </span>
                           <span className="modelo__nome">{modelo.nome}</span>
+                        </button>
+                      );
+                    })}
+                    {listaModelos.map((tema) => {
+                      const ativo = lerTema(p.modelo || "")?.id === tema.id;
+                      return (
+                        <button
+                          key={tema.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={ativo}
+                          className={`modelo ${ativo ? "modelo--ativo" : ""}`}
+                          onClick={() => alterar("modelo", JSON.stringify(tema))}
+                        >
+                          <span
+                            className="modelo__mini modelo__mini--tema"
+                            style={{ background: tema.cores.creme }}
+                            aria-hidden
+                          >
+                            <b className="modelo__cabeca" style={{ background: tema.cores.verde }} />
+                            <b
+                              className="modelo__pill"
+                              style={{
+                                background: tema.cores.laranja,
+                                borderRadius: `${Math.min(tema.raio, 12) / 2}px`,
+                              }}
+                            />
+                            <i style={{ background: tema.cores.verde }} />
+                            <i style={{ background: tema.cores.verde }} />
+                          </span>
+                          <span className="modelo__nome">{tema.nome || "Tema"}</span>
                         </button>
                       );
                     })}
@@ -726,7 +781,15 @@ export function Editor({
                               onClick={() => alternarDiaria(pessoa)}
                               aria-pressed={ativo}
                             >
-                              <span>{pessoa.nome || "Sem nome"}</span>
+                              <span className="avatar-mini" aria-hidden>
+                                {pessoa.foto ? (
+                                  // eslint-disable-next-line @next/next/no-img-element
+                                  <img src={pessoa.foto} alt="" />
+                                ) : (
+                                  iniciaisPessoa(pessoa.nome)
+                                )}
+                              </span>
+                              <span>{primeiroNome(pessoa.nome) || "Sem nome"}</span>
                               <b>{brl(pessoa.diaria)}</b>
                             </button>
                           );
@@ -1020,7 +1083,15 @@ export function Editor({
                           disabled={jaEntrou || p.equipe.length >= 3}
                           onClick={() => puxarDaEquipe(pessoa)}
                         >
-                          {pessoa.nome || "Sem nome"}
+                          <span className="avatar-mini" aria-hidden>
+                            {pessoa.foto ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={pessoa.foto} alt="" />
+                            ) : (
+                              iniciaisPessoa(pessoa.nome)
+                            )}
+                          </span>
+                          {primeiroNome(pessoa.nome) || "Sem nome"}
                           {pessoa.funcao ? <em> · {pessoa.funcao}</em> : null}
                         </button>
                       );

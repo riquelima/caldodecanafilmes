@@ -774,6 +774,29 @@
   color: var(--creme);
 }
 
+
+/* ---------- tema gerado (paleta/raio/foto) ---------- */
+
+.doc--tema .doc-card,
+.doc--tema .doc-hero,
+.doc--tema .doc-id {
+  border-radius: var(--raio-modelo, 14px);
+}
+
+.doc--tema .doc-pill {
+  border-radius: calc(var(--raio-modelo, 14px) + 2px);
+}
+
+.doc--tema .doc-sinal,
+.doc--tema .doc-caixa {
+  border-radius: calc(var(--raio-modelo, 14px) / 2);
+}
+
+.doc--foto-redonda .doc-pessoa__foto,
+.doc--foto-redonda .doc-pessoa__foto img {
+  border-radius: 50%;
+}
+
 /* ---------- impressão ---------- */
 
 @page {

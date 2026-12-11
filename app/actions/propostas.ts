@@ -17,12 +17,14 @@ import {
   obterStudio,
   salvarEquipamento,
   salvarMidia,
+  salvarModelo,
   salvarProfissional,
   salvarProposta,
   salvarPushInscricao,
   salvarStudio,
 } from "@/lib/store";
-import { gerarComIA, sortearModeloComIA } from "@/lib/ia";
+import { gerarComIA, gerarTemaComIA } from "@/lib/ia";
+import { temaAleatorioLocal } from "@/lib/modelos";
 import { enviarPush } from "@/lib/push";
 import type { Equipamento, Profissional, Proposta, PushInscricao, Studio } from "@/lib/types";
 
@@ -112,19 +114,10 @@ export async function testarPushAction() {
 
 export async function sortearModeloAction() {
   await exigirSessao();
-  const daIA = await sortearModeloComIA();
-  if (daIA !== null) return { ok: true as const, modelo: daIA, origem: "ia" as const };
-
-  // reserva: sorteio local se a IA não estiver disponível
-  const bases = ["", "traco", "editorial", "bloco"];
-  const acentos = ["", "acento-laranja", "acento-amarelo"];
-  const base = bases[Math.floor(Math.random() * bases.length)];
-  const acento = acentos[Math.floor(Math.random() * acentos.length)];
-  return {
-    ok: true as const,
-    modelo: [base, acento].filter(Boolean).join(" "),
-    origem: "local" as const,
-  };
+  const daIA = await gerarTemaComIA();
+  const tema = daIA || temaAleatorioLocal();
+  await salvarModelo(tema);
+  return { ok: true as const, modelo: JSON.stringify(tema), tema };
 }
 
 export async function salvarStudioAction(studio: Studio) {

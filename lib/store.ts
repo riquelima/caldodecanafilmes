@@ -2,7 +2,15 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { del, get, put } from "@vercel/blob";
-import type { DB, Equipamento, Profissional, Proposta, PushInscricao, Studio } from "./types";
+import type {
+  DB,
+  Equipamento,
+  ModeloTema,
+  Profissional,
+  Proposta,
+  PushInscricao,
+  Studio,
+} from "./types";
 import { criarProposta, proximoNumero, STUDIO_PADRAO } from "./defaults";
 
 /* ============================================================
@@ -574,6 +582,29 @@ export async function excluirEquipamento(id: string): Promise<void> {
   await api(`caldo_equipamentos?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
 }
 
+/* ---------- modelos de documento (temas) ---------- */
+
+export async function listarModelos(): Promise<ModeloTema[]> {
+  if (!usaBanco()) return (await lerDB()).modelos;
+  const rs = await selecionar("caldo_modelos?select=*&order=criado_em.desc&limit=24");
+  return rs.map((r) => ({ ...(r.definicao as ModeloTema), id: r.id, nome: r.nome || "" }));
+}
+
+export async function salvarModelo(modelo: ModeloTema): Promise<ModeloTema> {
+  if (!usaBanco()) {
+    const db = await lerDB();
+    db.modelos = [modelo, ...db.modelos.filter((x) => x.id !== modelo.id)].slice(0, 24);
+    await gravarDB(db);
+    return modelo;
+  }
+  await api("caldo_modelos", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify([{ id: modelo.id, nome: modelo.nome, definicao: modelo }]),
+  });
+  return modelo;
+}
+
 /* ---------- push (notificações) ---------- */
 
 export async function listarPushInscricoes(): Promise<PushInscricao[]> {
@@ -633,6 +664,7 @@ function seed(): DB {
     studio: { ...STUDIO_PADRAO },
     profissionais: [],
     equipamentos: [],
+    modelos: [],
   };
 }
 
@@ -644,6 +676,7 @@ function normalizar(db: Partial<DB> | null): DB {
     studio: { ...STUDIO_PADRAO, ...(db.studio || {}) },
     profissionais: Array.isArray(db.profissionais) ? db.profissionais : [],
     equipamentos: Array.isArray(db.equipamentos) ? db.equipamentos : [],
+    modelos: Array.isArray(db.modelos) ? db.modelos : [],
   };
 }
 

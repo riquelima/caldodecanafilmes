@@ -79,6 +79,22 @@ export type PushInscricao = {
   agente?: string;
 };
 
+/** Tema visual gerado para o documento (guardado em caldo_modelos). */
+export type ModeloTema = {
+  id: string;
+  nome: string;
+  base: "" | "traco" | "editorial" | "bloco";
+  cores: {
+    verde: string;
+    creme: string;
+    laranja: string;
+    amarelo: string;
+    tinta: string;
+  };
+  raio: number;
+  fotoRedonda: boolean;
+};
+
 export type Studio = {
   nome: string;
   tagline: string;
@@ -99,4 +115,5 @@ export type DB = {
   studio: Studio;
   profissionais: Profissional[];
   equipamentos: Equipamento[];
+  modelos: ModeloTema[];
 };
