@@ -9,7 +9,7 @@ import { brl, totalDasLinhas, valorDoSinal } from "@/lib/money";
 import { uid } from "@/lib/defaults";
 import { pontoDate } from "@/lib/dates";
 import { comprimirImagem } from "@/lib/imagem";
-import { salvarPropostaAction, enviarFotoAction, gerarComIAAction } from "@/app/actions/propostas";
+import { salvarPropostaAction, enviarFotoAction, gerarComIAAction, sortearModeloAction } from "@/app/actions/propostas";
 import { Campo, CampoArea, CampoData, CampoDinheiro, CampoTexto } from "@/components/Campos";
 import { ArrowLeft, ArrowRight, Camera, Check, ChevronDown, Close, Eye, Plus, Sparkles, Trash } from "@/components/Icons";
 import { Marca } from "@/components/Marca";
@@ -28,6 +28,8 @@ const QUANDO = ["na entrega", "na captação", "50% na captação e 50% na entre
 const MODELOS_DOC = [
   { id: "", nome: "Padrão" },
   { id: "traco", nome: "Traço" },
+  { id: "editorial", nome: "Editorial" },
+  { id: "bloco", nome: "Bloco" },
 ];
 
 const horaCurta = (iso: string) =>
@@ -62,6 +64,7 @@ export function Editor({
   const [gerandoIA, setGerandoIA] = useState(false);
   const [erroIA, setErroIA] = useState("");
   const [previaIA, setPreviaIA] = useState<{ mudancas: MudancasIA; resumo: ResumoIA[] } | null>(null);
+  const [sorteando, setSorteando] = useState(false);
 
   const pRef = useRef(p);
   pRef.current = p;
@@ -309,6 +312,19 @@ export function Editor({
     setErroIA("");
   };
 
+  const sortearModelo = async () => {
+    if (sorteando) return;
+    setSorteando(true);
+    try {
+      const r = await sortearModeloAction();
+      if (r.ok) alterar("modelo", r.modelo);
+    } catch {
+      /* mantém o modelo atual */
+    } finally {
+      setSorteando(false);
+    }
+  };
+
   useEffect(() => {
     document
       .querySelector(".passo-botao--ativo")
@@ -500,30 +516,43 @@ export function Editor({
 
                 <div className="campo">
                   <span className="campo__rotulo">Modelo do documento</span>
-                  <div className="chips">
-                    {MODELOS_DOC.map((modelo) => (
-                      <button
-                        key={modelo.id}
-                        type="button"
-                        className={`chip ${p.modelo === modelo.id ? "chip--ativo" : ""}`}
-                        onClick={() => alterar("modelo", modelo.id)}
-                        aria-pressed={p.modelo === modelo.id}
-                      >
-                        {modelo.nome}
-                      </button>
-                    ))}
+                  <div className="modelos" role="radiogroup" aria-label="Modelo do documento">
                     <button
                       type="button"
-                      className="chip chip--sorteio"
-                      onClick={() =>
-                        alterar(
-                          "modelo",
-                          MODELOS_DOC[Math.floor(Math.random() * MODELOS_DOC.length)].id,
-                        )
-                      }
+                      role="radio"
+                      aria-checked={false}
+                      className="modelo modelo--sorteio"
+                      onClick={() => void sortearModelo()}
+                      disabled={sorteando}
                     >
-                      Aleatório
+                      <span className="modelo__mini modelo__mini--sorteio" aria-hidden>
+                        <Sparkles size={17} />
+                      </span>
+                      <span className="modelo__nome">{sorteando ? "Sorteando…" : "Aleatório"}</span>
                     </button>
+                    {MODELOS_DOC.map((modelo) => {
+                      const ativo = p.modelo === modelo.id;
+                      return (
+                        <button
+                          key={modelo.id || "padrao"}
+                          type="button"
+                          role="radio"
+                          aria-checked={ativo}
+                          className={`modelo ${ativo ? "modelo--ativo" : ""}`}
+                          onClick={() => alterar("modelo", modelo.id)}
+                        >
+                          <span
+                            className={`modelo__mini modelo__mini--${modelo.id || "padrao"}`}
+                            aria-hidden
+                          >
+                            <i />
+                            <i />
+                            <i />
+                          </span>
+                          <span className="modelo__nome">{modelo.nome}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </section>

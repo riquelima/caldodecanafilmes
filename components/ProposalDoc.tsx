@@ -17,7 +17,7 @@ export function ProposalDoc({ p, studio }: { p: Proposta; studio: Studio }) {
   const linhas = p.linhas.filter((linha) => linha.label.trim() || linha.valor > 0);
 
   return (
-    <article className={`doc${p.modelo ? ` doc--${p.modelo}` : ""}`} aria-label={`Proposta ${p.numero} da Caldo de Cana Filmes`}>
+    <article className={`doc${(p.modelo || "").split(/\s+/).filter(Boolean).map((t) => ` doc--${t}`).join("")}`} aria-label={`Proposta ${p.numero} da Caldo de Cana Filmes`}>
       <header className="doc-topo">
         <div className="doc-id">
           <p className="doc-id__titulo">

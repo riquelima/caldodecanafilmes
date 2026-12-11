@@ -593,7 +593,7 @@
 
 .doc-rodape {
   margin-top: auto;
-  padding-top: 40px;
+  padding-top: 28px;
 }
 
 .doc-rodape p {
@@ -665,6 +665,113 @@
 .doc--traco .doc-sinal {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--verde);
+}
+
+/* ---------- acentos do sorteio ---------- */
+
+.doc--acento-laranja .doc-pill {
+  background: var(--laranja);
+  color: var(--tinta);
+}
+
+.doc--acento-laranja .doc-id {
+  background: var(--laranja-escuro);
+}
+
+.doc--acento-laranja .doc-sinal {
+  background: var(--laranja);
+  color: var(--tinta);
+}
+
+.doc--acento-amarelo .doc-pill {
+  background: var(--amarelo);
+  color: var(--verde-escuro);
+}
+
+.doc--acento-amarelo .doc-id {
+  background: var(--verde-escuro);
+}
+
+.doc--acento-amarelo .doc-sinal {
+  background: var(--amarelo);
+  color: var(--verde-escuro);
+}
+
+/* ---------- modelo Editorial ---------- */
+
+.doc--editorial .doc-id {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: inset 0 -1.5px 0 var(--verde);
+  color: var(--verde);
+}
+
+.doc--editorial .doc-pill {
+  height: auto;
+  padding: 0 0 3px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--verde);
+  border-bottom: 1.5px solid var(--laranja);
+}
+
+.doc--editorial .doc-card {
+  border-radius: 4px;
+}
+
+.doc--editorial .doc-card--pagamento {
+  background: var(--creme);
+  color: var(--verde-escuro);
+  border-radius: 4px;
+}
+
+.doc--editorial .doc-card--pagamento .doc-pill {
+  background: var(--verde);
+  color: var(--creme);
+  padding: 0 14px;
+  border-bottom: 0;
+}
+
+.doc--editorial .doc-card--pagamento .doc-subtitulo {
+  color: var(--laranja-escuro);
+}
+
+.doc--editorial .doc-sinal {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--verde);
+}
+
+/* ---------- modelo Bloco ---------- */
+
+.doc--bloco .doc-id {
+  background: var(--laranja);
+  color: var(--tinta);
+}
+
+.doc--bloco .doc-pill {
+  background: var(--laranja);
+  color: var(--tinta);
+}
+
+.doc--bloco .doc-card--pagamento {
+  background: var(--laranja);
+  color: var(--tinta);
+}
+
+.doc--bloco .doc-card--pagamento .doc-pill {
+  background: var(--verde);
+  color: var(--creme);
+  border-color: var(--verde);
+}
+
+.doc--bloco .doc-card--pagamento .doc-subtitulo {
+  color: var(--verde-escuro);
+}
+
+.doc--bloco .doc-sinal {
+  background: var(--verde);
+  color: var(--creme);
 }
 
 /* ---------- impressão ---------- */

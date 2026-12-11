@@ -1535,6 +1535,116 @@ img {
   margin-bottom: 14px;
 }
 
+/* carrossel de modelos do documento */
+.modelos {
+  display: flex;
+  gap: 10px;
+  margin: 2px -2px 0;
+  padding: 2px 2px 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.modelos::-webkit-scrollbar {
+  display: none;
+}
+
+.modelo {
+  flex: 0 0 96px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--linha-forte);
+  border-radius: 12px;
+  background: var(--branco);
+  text-align: left;
+}
+
+.modelo--ativo {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 2px rgba(28, 111, 69, 0.16);
+}
+
+.modelo:disabled {
+  opacity: 0.6;
+}
+
+.modelo__mini {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 7px 6px;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.modelo__mini::before {
+  content: "";
+  display: block;
+  width: 58%;
+  height: 16%;
+  border-radius: 2px;
+  background: var(--verde);
+}
+
+.modelo__mini i {
+  display: block;
+  height: 3px;
+  margin-top: 5px;
+  border-radius: 2px;
+  background: rgba(28, 111, 69, 0.16);
+}
+
+.modelo__mini i:nth-child(2) {
+  width: 80%;
+}
+
+.modelo__mini i:nth-child(3) {
+  width: 62%;
+}
+
+.modelo__mini--traco::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--verde);
+}
+
+.modelo__mini--editorial::before {
+  width: 70%;
+  height: 5%;
+  border-radius: 0;
+  background: var(--laranja);
+}
+
+.modelo__mini--bloco::before {
+  background: var(--laranja);
+}
+
+.modelo__mini--sorteio {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--creme), var(--amarelo));
+  color: var(--verde-escuro);
+}
+
+.modelo__mini--sorteio::before {
+  display: none;
+}
+
+.modelo__nome {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--verde-escuro);
+}
+
 .chip {
   min-height: 38px;
   padding: 0 14px;

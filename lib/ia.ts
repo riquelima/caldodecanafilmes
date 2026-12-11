@@ -136,7 +136,12 @@ Inclua apenas as chaves que vão mudar. Nunca devolva numero, slug, status, apro
 
 /* ---------- chamada ---------- */
 
-async function conversar(prompt: string, texto: string): Promise<string> {
+async function conversar(
+  prompt: string,
+  texto: string,
+  esforco: "low" | "high" = "high",
+  maxSaida = 6000,
+): Promise<string> {
   const chave = process.env.OPENCODE_API_KEY;
   if (!chave) throw new Error("SEM_CHAVE");
 
@@ -154,8 +159,8 @@ async function conversar(prompt: string, texto: string): Promise<string> {
         { role: "system", content: prompt },
         { role: "user", content: texto },
       ],
-      reasoning: { effort: "high" },
-      max_output_tokens: 6000,
+      reasoning: { effort: esforco },
+      max_output_tokens: maxSaida,
     }),
     signal: AbortSignal.timeout(55_000),
   });
@@ -325,6 +330,33 @@ function validar(
   }
 
   return { mudancas: m, resumo };
+}
+
+/* ---------- sorteio de modelo visual ---------- */
+
+const MODELOS_VISUAIS = ["padrao", "traco", "editorial", "bloco"];
+const ACENTOS = ["nenhum", "laranja", "amarelo"];
+
+/** A IA escolhe uma combinação de modelo + acento; null se não der. */
+export async function sortearModeloComIA(): Promise<string | null> {
+  if (!process.env.OPENCODE_API_KEY) return null;
+  try {
+    const resposta = await conversar(
+      `Você sorteia o visual da proposta da Caldo de Cana Filmes. Responda só com JSON, sem markdown: {"modelo":"...","acento":"..."}. modelo deve ser um de: ${MODELOS_VISUAIS.join(", ")}. acento deve ser um de: ${ACENTOS.join(", ")}. Seja imprevisível e varie bastante.`,
+      "sorteie um visual agora",
+      "low",
+      300,
+    );
+    const bruto = extrairJSON(resposta);
+    const modelo = MODELOS_VISUAIS.includes(String(bruto.modelo)) ? String(bruto.modelo) : "padrao";
+    const acento = ACENTOS.includes(String(bruto.acento)) ? String(bruto.acento) : "nenhum";
+    return [modelo === "padrao" ? "" : modelo, acento === "nenhum" ? "" : `acento-${acento}`]
+      .filter(Boolean)
+      .join(" ");
+  } catch (erro) {
+    console.error("[ia-sorteio]", erro instanceof Error ? erro.message : erro);
+    return null;
+  }
 }
 
 /* ---------- entrada ---------- */
